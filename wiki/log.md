@@ -201,3 +201,8 @@
 ## [2026-11-13 17:30] filing-back | talk の手順書に 3 行: 骨組みの段の尺の見込みが台本で 1.5 倍に、aarch64 で puppeteer の Chrome が動かず Playwright の headless shell、Mac の外の字体（CyEC2 の LLM Wiki / Project Logos の解説動画から）
 
 ## [2026-11-14 04:42] filing-back | talk の手順書 5 に 1 行: 撮影の終わりを pgrep -f で待つとループ自身に当たって抜けない。PID を控えて wait（CyEC2 の Project Logos の解説動画から）
+
+## [2026-11-22 16:20] filing-back | Gyazo の 47 秒動画を先に見せて場面ごとに作り方を解説する analyses ページ
+
+- 西尾の依頼「動画を示してから「これはこうやって作った」と解説してるページを作って」。動画は YouTube のサムネイルと時刻つきリンクで示し、hype.html・audio_hype2.py・README から場面ごとの作り方を書いた
+- Mac の複製で書いた

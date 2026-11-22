@@ -262,3 +262,4 @@
 - [explainer-script-factcheck-2026-11](analyses/explainer-script-factcheck-2026-11.md) — 「動画の作り方の解説動画」の台本草稿の 15 の主張を原典で確かめた結果。そのまま可 1、言い方を直す 14（直した文の案付き）。wiki のずれは各ページの Updates に
 - [talk-video-making-2026-11](analyses/talk-video-making-2026-11.md) — 解説動画（talk）を台本 → 事実確認 → 声 → 時刻表 → 描画 → 引用の重ね → 検査 → レビューの受け取り → 公開の順に作る手順。2026-11-09 の 3 本の作業場のファイルから書き、各手順に何本で確かめたかと、経験のページから集めた「踏んだ失敗と直し方」を付けた。skill video-making から最初に読まれるページ
 - [talk-three-videos-2026-11](analyses/talk-three-videos-2026-11.md) — 解説動画 3 本（本編・プロセス動画・tsugigami のメイキング）の比較。使い回せたもの（コードは写して使う・声・語ごとのイントネーション・原稿の受け渡し・投稿の書式）と、毎回直しが入った所（読み・引用の選び方と見せ方・言い方・音量）
+- [gyazo-visual-jev-47s-how-it-was-made](analyses/gyazo-visual-jev-47s-how-it-was-made.md) — YouTube の 47 秒動画「Visual Jev 4BでGyazoを仕分ける」を先に見せ、場面ごとに「ここはこうやって作った」を描画と音のコードから解説するページ
