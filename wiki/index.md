@@ -264,3 +264,4 @@
 - [talk-video-making-2026-11](analyses/talk-video-making-2026-11.md) — 解説動画（talk）を台本 → 事実確認 → 声 → 時刻表 → 描画 → 引用の重ね → 検査 → レビューの受け取り → 公開の順に作る手順。2026-11-09 の 3 本の作業場のファイルから書き、各手順に何本で確かめたかと、経験のページから集めた「踏んだ失敗と直し方」を付けた。skill video-making から最初に読まれるページ
 - [talk-three-videos-2026-11](analyses/talk-three-videos-2026-11.md) — 解説動画 3 本（本編・プロセス動画・tsugigami のメイキング）の比較。使い回せたもの（コードは写して使う・声・語ごとのイントネーション・原稿の受け渡し・投稿の書式）と、毎回直しが入った所（読み・引用の選び方と見せ方・言い方・音量）
 - [gyazo-visual-jev-47s-how-it-was-made](analyses/gyazo-visual-jev-47s-how-it-was-made.md) — YouTube の 47 秒動画「Visual Jev 4BでGyazoを仕分ける」を先に見せ、場面ごとに「ここはこうやって作った」を描画と音のコードから解説するページ
+- [external-use-dojocast-2026-12](analyses/external-use-dojocast-2026-12.md) — CoderDojo Japan の DojoCast 第 36 回の制作ノートを、この wiki を外の人が使った最初の記録として読んだ。使われたのは検査のページ 4 つ（どれも未検証と書いていたもの）の注意の一文で、コマンドではなかった。抜けていたのは Mac（Homebrew の ffmpeg に libass が無い）、書き出す形ごとの測り直し、台本の無い収録ものの字幕、部分だけ焼き直す作り

@@ -214,3 +214,8 @@
 - Updates: sources/web-check-subs-ffmpeg-libass-youtube-caption-files（Mac の注意が抜けていた）、web-check-loudness-ffmpeg-loudnorm-ebur128（mp3 も測る）、web-check-subs-budoux、concepts/checks-and-finishing、concepts/ai-editing、sources/origin-2026-11-09
 - 書いていないもの: ScreenFlow の色・差し替えは手順書に入れず、ソースのページだけに残した
 
+
+## [2026-12-01 17:13] filing-back | 外の 1 本で使われて分かったこと（DojoCast 第 36 回の制作ノートとこの wiki の突き合わせ）
+
+- 新規: analyses/external-use-dojocast-2026-12（使われたのは検査のページ 4 つの注意の一文で、コマンドではなかった。抜けていたのは Mac の注意・書き出す形ごとの測り直し・台本の無い収録ものの字幕・部分だけ焼き直す作り・編集ソフトの保存ファイルを読む形。Open Questions に西尾が決めること 4 つ: 「機械の準備」の節を作るか、「未検証」の書き直し、収録ものの型、外から届く記録の置き場所）
+- Updates: analyses/ready-to-start-2026-11-10（5・6 が外の 1 本で使われた。本文の「未検証」はそのまま）
