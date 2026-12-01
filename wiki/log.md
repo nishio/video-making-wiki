@@ -219,3 +219,7 @@
 
 - 新規: analyses/external-use-dojocast-2026-12（使われたのは検査のページ 4 つの注意の一文で、コマンドではなかった。抜けていたのは Mac の注意・書き出す形ごとの測り直し・台本の無い収録ものの字幕・部分だけ焼き直す作り・編集ソフトの保存ファイルを読む形。Open Questions に西尾が決めること 4 つ: 「機械の準備」の節を作るか、「未検証」の書き直し、収録ものの型、外から届く記録の置き場所）
 - Updates: analyses/ready-to-start-2026-11-10（5・6 が外の 1 本で使われた。本文の「未検証」はそのまま）
+
+## [2026-12-01 18:53] filing-back | DojoCast の制作ノートのソースのページから突き合わせの analyses へのリンク
+
+- sources/web-coderdojo-dojocast-36-making-note: Updates に [[external-use-dojocast-2026-12]] へのリンク。ほかにこのセッションで file back していないものは無い

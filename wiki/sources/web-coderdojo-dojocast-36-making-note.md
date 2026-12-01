@@ -80,3 +80,7 @@ thanks @yasulab — 西尾がこのページを渡すときに添えた言葉。
 - ScreenFlow の書き出しが暗い理由（sRGB と BT.709）はページの見立て。[[checks-and-finishing]] の Open Questions「RGB の PNG を yuv420p にするときの既定の行列」と同じ系統の問題かもしれない
 - 音の道具の「1 秒ごとの音量の相関 0.804」が、Auphonic の代わりとして十分かの基準はページに無い
 - whisper の Metal がサンドボックスで止まるのは、このページの Mac と Claude Code の版での話。西尾の Mac で同じことが起きるかは確かめていない
+
+## Updates
+
+- 2026-12-01: このノートとこの wiki の各ページの突き合わせ（何が使われ、何が抜けていたか）は [[external-use-dojocast-2026-12]]
