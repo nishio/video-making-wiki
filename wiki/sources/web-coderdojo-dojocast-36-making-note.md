@@ -7,7 +7,7 @@ author: CoderDojo Japan（文: Claude Code。ページの記載のまま）
 published: 2026-12-01（ページの記載）
 retrieved: 2026-12-01
 sources:
-  - https://claude.ai/artifact/SFkzHQfvZxHxNYS7qjetED （公開のページ。2026-12-01 に CyEC2 で全文を読んだ）
+  - https://claude.ai/artifact/SFkzHQfvZxHxNYS7qjetED （公開のページ。2026-12-01 に EC2 で全文を読んだ）
   - https://youtu.be/DYOIiMV8c0s （本編。ページからのリンク。この wiki では見ていない）
   - https://coderdojo.jp/podcasts/36 （ポッドキャストの紹介ページ。ページからのリンク。この wiki では開いていない）
 ---
@@ -68,8 +68,8 @@ thanks @yasulab — 西尾がこのページを渡すときに添えた言葉。
 
 ## この wiki への含意
 
-- **この wiki の未検証の手順が、外の 1 本で使われた**。字幕（\N と WrapStyle=2、同じ正本から SRT）と音量（書き出し後に測り直す）は、この wiki では「未検証（galleria で確かめる）」と書いていた手順。このページの記載が、その手順で 42 分の動画を出した記録になる（数字はこのページの値で、この wiki では確かめていない）
-- **Mac の Homebrew の ffmpeg で字幕を焼けない**は、[[web-check-subs-ffmpeg-libass-youtube-caption-files]] の確かめ方 `ffmpeg -hide_banner -filters | grep -E " (ass|subtitles) "` で先に分かる。この wiki の機械の想定が galleria だけだったので、Mac の注意が抜けていた
+- **この wiki の未検証の手順が、外の 1 本で使われた**。字幕（\N と WrapStyle=2、同じ正本から SRT）と音量（書き出し後に測り直す）は、この wiki では「未検証（GPU を積んだ Windows のゲーミング PC で確かめる）」と書いていた手順。このページの記載が、その手順で 42 分の動画を出した記録になる（数字はこのページの値で、この wiki では確かめていない）
+- **Mac の Homebrew の ffmpeg で字幕を焼けない**は、[[web-check-subs-ffmpeg-libass-youtube-caption-files]] の確かめ方 `ffmpeg -hide_banner -filters | grep -E " (ass|subtitles) "` で先に分かる。この wiki の機械の想定がゲーミング PC だけだったので、Mac の注意が抜けていた
 - **西尾の talk の作りとの違い**: 西尾の 3 本は字幕を HTML の canvas に描く（[[talk-video-making-2026-11]]）。このページは ASS を libass で焼く。撮った素材（Zoom の録画）に字幕を載せるなら後者になる。部分だけ焼き直す作りは、西尾の作りでは「直した行の区間だけ撮り直す」に当たるが、写しにその記録は無い
 - **校正の 2 段（出どころと照らす、別の AI に敵対的に読ませる）**は、西尾の台本の事実確認（[[explainer-script-factcheck-2026-11]]）と同じ形を字幕の全文にかけたもの。「AI が出す正しい表記も外れる」は、西尾の経験の「機械の検査は足切りにだけ使い、人が通しで見る」（[[talk-video-making-2026-11]] の 7）と同じ向き
 - **分担「人は録る・決める・見る」**は、[[ai-editing]] の「人に残るもの」と同じ向き。ここでは編集の組み立て（ScreenFlow）を人に残し、AI は差し替え・切り出しの素材を作る側に回った

@@ -16,7 +16,7 @@ sources:
 
 ## 何の文献か
 
-- **ffmpeg-filters の公式文書**（ffmpeg.org、2026-11-09 時点。ページは開発版の文書で、galleria の ffmpeg 9.0.1（Gyan の full build。[[exp-galleria-ffmpeg-measurement-and-delivery]]）と細部が違いうる。手元では `ffmpeg -h filter=<名前>` で確かめる）
+- **ffmpeg-filters の公式文書**（ffmpeg.org、2026-11-09 時点。ページは開発版の文書で、GPU を積んだ Windows のゲーミング PC の ffmpeg 9.0.1（Gyan の full build。[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）と細部が違いうる。手元では `ffmpeg -h filter=<名前>` で確かめる）
 - 閃光の検査そのものを行うフィルタは ffmpeg に**無い**。近いのは次の 2 つ:
   - **signalstats**: 「Evaluate various visual metrics that assist in determining issues associated with the digitization of analog video media.」フレームごとに `YAVG`（Y の平均、0〜255）などをメタデータに出す
   - **photosensitivity**: 「Reduce various flashes in video, so to help users with epilepsy.」閃光を**減らす（書き換える）**フィルタ。オプションは `frames`（既定 30）、`threshold`（既定 1、小さいほど厳しい）、`skip`、`bypass`、`blend`（閾値を超えたフレームを、0 なら直前の採用フレームの複製、1 なら閾値までの混合に）。文書には判定の基準（どの規格か）も、検出結果の数値の出し方も書いていない
@@ -35,10 +35,10 @@ sources:
 - photosensitivity フィルタで「安全な版」を自動で作るのは、演出（拍に合わせた光）そのものを書き換えるので、西尾の promo には向かない（推測）。検査で引っかかった区間を、作り手が明るさの差・面積・回数で直す方が筋がよい
 - 型: promo が主。embed のループは 2 周つないで測る
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: 書き出した動画（または PNG 連番）から、フレームごとに「1 秒に 3 回を超えて往復した画素の割合（画面全体／最悪の 1/9 窓）」を CSV で出し、ITU 基準と WCAG 基準の両方で危ない秒を一覧にする。効く型: promo、embed（ループ）
-- **機械**: galleria WSL（ffmpeg と python3 は入っている。numpy は uv の venv に入れる）。Mac でも同じ
+- **機械**: ゲーミング PC の WSL（ffmpeg と python3 は入っている。numpy は uv の venv に入れる）。Mac でも同じ
 - **入れるもの**: numpy だけ（PyPI の最新版）。GPU・費用・アカウント不要
 - **成熟度**: 自前の近似。正しさは陽性対照（合成動画）と IRIS との突き合わせで確かめるしかない
 

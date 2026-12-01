@@ -63,17 +63,17 @@ Comfy Org の記事（2026-08-03）の作例プロンプトには、製品広告
 ## この wiki への含意
 
 - **promo（作品の紹介）**: 西尾の作品（ソフトウェア・研究・本）を紹介する promo で、丸ごと生成を使うなら費用は小さい。秒単価から計算すると、15 秒の H3 768P は API で $1.2、LTX-2.3 fast 720p の 10 秒は $0.3（選び直しの回数を掛ける。下の [[web-genvid2-niq-system1-ai-generated-ads]] の Coca-Cola は 7 万 clip から組んだと報じられている）。費用より、[[web-genvid2-t2vtextbench-design-video-eval]] の「画面の文字・レイアウトを守れない」が先に効く。作品の実画面（UI・図・数値）は生成でなく実際の画面の収録かコードで描くことになる
-- **ローカルで回せるか（galleria の RTX 5080 16GB）**: 公式の数字で 16GB に収まると言えるのは HunyuanVideo 1.5（14GB、オフロード込み）だけ。Wan2.2 A14B の公式は 80GB だが、[[exp-galleria-local-video-generation]] では fp8・lightx2v 4 steps で 832x480・49 frames を peak 15,807 MiB で回した。**公式の最低要件と、量子化・蒸留したコミュニティ版での実測は 5 倍ほど違う**。LTX-2.5 の公式最低 32GB も同じ関係かもしれない（未測定）
-- **H3 は galleria で一体生成した記録がある**（[[exp-qualia-h3-live2d-galleria]]、component 39.55 GiB）。公式 README の配備例（GPU 4 枚）とは違い、Comfy Org の量子化・オフロード版で動かしたと読める（どの版かは exp に書かれていない）
-- **H3 で公開する動画は「機械生成」の開示が要る**（ライセンスの Exhibit A の 12）。[[exp-qualia-h3-live2d-galleria]] の「公開制作に使うなら、品質評価より前に現行の公式規約を一次情報で確かめる（第 0 の関門）」の答えの一部はこれ。日本は H3 と Hunyuan の除外地域に入っていない。一方、米国が H3 の重みの除外地域に入っているので、米国の視聴者に向けた配信が「除外地域での表示」に当たるかは条文から読み切れない
+- **ローカルで回せるか（GPU を積んだ Windows のゲーミング PC の RTX 5080 16GB）**: 公式の数字で 16GB に収まると言えるのは HunyuanVideo 1.5（14GB、オフロード込み）だけ。Wan2.2 A14B の公式は 80GB だが、[[exp-gaming-pc-local-video-generation]] では fp8・lightx2v 4 steps で 832x480・49 frames を peak 15,807 MiB で回した。**公式の最低要件と、量子化・蒸留したコミュニティ版での実測は 5 倍ほど違う**。LTX-2.5 の公式最低 32GB も同じ関係かもしれない（未測定）
+- **H3 はゲーミング PC で一体生成した記録がある**（[[exp-qualia-h3-live2d-gaming-pc]]、component 39.55 GiB）。公式 README の配備例（GPU 4 枚）とは違い、Comfy Org の量子化・オフロード版で動かしたと読める（どの版かは exp に書かれていない）
+- **H3 で公開する動画は「機械生成」の開示が要る**（ライセンスの Exhibit A の 12）。[[exp-qualia-h3-live2d-gaming-pc]] の「公開制作に使うなら、品質評価より前に現行の公式規約を一次情報で確かめる（第 0 の関門）」の答えの一部はこれ。日本は H3 と Hunyuan の除外地域に入っていない。一方、米国が H3 の重みの除外地域に入っているので、米国の視聴者に向けた配信が「除外地域での表示」に当たるかは条文から読み切れない
 - grasp-nishio の「動画ではモデル名を明示する」は、H3 の UI 表示義務（商用製品の場合）・開示義務と向きが同じ
-- **Wan は 2.2 が実質最後の公開世代**という [[exp-galleria-local-video-generation]] の整理は、2026-11-09 時点でも公式の org と一致する（2.2 系の派生が 2026-07〜08 に出たことが追加）。Wan2.7 を Apache-2.0 とする記事は公式で確かめられない
+- **Wan は 2.2 が実質最後の公開世代**という [[exp-gaming-pc-local-video-generation]] の整理は、2026-11-09 時点でも公式の org と一致する（2.2 系の派生が 2026-07〜08 に出たことが追加）。Wan2.7 を Apache-2.0 とする記事は公式で確かめられない
 - 文字: H3 のプロンプトガイドと Comfy の作例は「文字をモデルに描かせる」方向で、[[exp-qualia-video]]・[[exp-local-scene-studio]] の「生成モデルに文字を描かせず後で合成する」と逆。日本語の文字をどこまで正しく描くかを測った資料は見つけていない
 
 ## Open Questions
 
 - LTX-2.x の年間売上 1,000 万ドルの線と、H3 の 2,000 万ドルの線に、西尾の所属先での制作が当たるか。個人の制作と組織の制作のどちらとして扱うかで変わる（この wiki には所属先の情報を書かないので、使う前に本人が確かめる）
 - H3 の「機械生成の開示」は、動画内の表示か、投稿文での表示で足りるか。条文は「明確かつ目立つように」としか書いていない
-- 16GB で LTX-2.5（公式最低 32GB）が回るか。[[exp-galleria-local-video-generation]] の記録では LTX-2.3 は「Windows local 最低線が VRAM 16GB」とされていたが、出典は二次情報
-- H3 の日本語の画面文字・日本語の台詞の正確さ。[[exp-qualia-h3-live2d-galleria]] では日本語の台詞の一部が壊れた
+- 16GB で LTX-2.5（公式最低 32GB）が回るか。[[exp-gaming-pc-local-video-generation]] の記録では LTX-2.3 は「Windows local 最低線が VRAM 16GB」とされていたが、出典は二次情報
+- H3 の日本語の画面文字・日本語の台詞の正確さ。[[exp-qualia-h3-live2d-gaming-pc]] では日本語の台詞の一部が壊れた
 - HunyuanVideo 1.5 の公式 API の価格（Tencent Cloud）は確かめていない

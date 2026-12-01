@@ -43,7 +43,7 @@ sources:
 ## この wiki への含意
 
 - **promo（作品の紹介）**: 両者の食い違いは、NIQ 自身の「生成モデルはブランドの既存の表象を引き出す」で説明がつく。Coca-Cola のトラックとサンタは学習データに大量にあり、System1 も成功を数十年の資産に帰している。**西尾の作品（新しいソフトウェア・研究・本）には学習データ中の表象がほとんど無い**ので、丸ごと生成は作品そのものを描けず、Coca-Cola の型の成功は当てはまりにくい（担当の推論、未検証）。作品を見せるには実画面・実物が要る（[[web-genvid2-t2vtextbench-design-video-eval]]）
-- **選別の量**: Coca-Cola の 7 万 clip（報道）、NIQ の「見抜かれなかった唯一の広告は専門家の大きな編集」、[[web-genvid2-sora-air-head-toysrus]] の 300:1 は、どれも「生成した素材の大半を捨て、人が選んで編集する」ことを示す。[[exp-galleria-local-video-generation]] の「静止画で keeper を選んでから動画モデル」、[[exp-qualia-h3-live2d-galleria]] の「複数生成して人が生命感で選ぶ」と同じ向き
+- **選別の量**: Coca-Cola の 7 万 clip（報道）、NIQ の「見抜かれなかった唯一の広告は専門家の大きな編集」、[[web-genvid2-sora-air-head-toysrus]] の 300:1 は、どれも「生成した素材の大半を捨て、人が選んで編集する」ことを示す。[[exp-gaming-pc-local-video-generation]] の「静止画で keeper を選んでから動画モデル」、[[exp-qualia-h3-live2d-gaming-pc]] の「複数生成して人が生命感で選ぶ」と同じ向き
 - **開示との緊張**: System1 は「広告の中で AI に触れない方が賢明」と書く。一方 MiniMax H3 のライセンスは公開する内容に機械生成の開示を求め（[[web-genvid2-wan-ltx-hunyuanvideo-minimax-h3]]）、grasp-nishio の決まりは「動画ではモデル名を明示する」。西尾の promo では開示する前提になるので、System1 の示唆は採れない。開示が受け手の評価をどう変えるかは、この 2 件では測っていない
 - **奇妙な部分が認知の負荷を上げる**は、[[exp-qualia-video]] の「解説動画でゆっくり動くの気持ち悪い」「どこが変わったのかわからん」と近い。意味の無い動きや破綻は、見る人の注意を奪う
 

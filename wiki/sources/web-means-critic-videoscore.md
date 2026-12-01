@@ -61,12 +61,12 @@ sources:
 - **「汎用の大きなモデルに採点させれば人に近い」は、動画では支持されない**: 2024 の GPT-4o・Gemini 1.5 で ρ 0.17〜0.23、2025 の GPT-5・Gemini 2.5 Pro・Claude Sonnet 4 で完全一致 3 割弱。点数を付けさせて「全項目 8 点以上まで回す」hculap の批評ループ（[[web-opus-hculap-skill-motion-graphic]]）や movez 型の 7 軸 10 点（[[web-opus-howseen-claude-motion-design]] §8）の点は、人の評価の代わりとしての裏付けが無い、と読むべき
 - **点より「どこが・なぜ」**: 専用モデルでも分布の外で崩れる。西尾の作品（canvas で描く解説・ショーリール）は、これらの学習データ（実写風の T2V 1〜6 秒）の外にある。VideoScore2 を西尾の作品の採点に使っても、数字の意味は保証されない
 - **人どうしも割れる**: VideoScore v1 の試行 2 では「プロンプトとの一致」「事実との一致」で α が 0.2 以下〜負。西尾の制作で評価が「西尾の一言」だった（[[exp-gyazo-resumption-video]]、[[exp-polis-magi-op]]）ことは、複数の人の平均より一人の判断者の基準に合わせる運用だった、と言える。機械の採点を合わせる相手も「西尾の一言」にするのが筋（このページの推論）
-- **promo の生成素材の足切りには使える可能性**: [[exp-galleria-local-video-generation]] のように動画生成モデルの出力を複数本から選ぶ場面は、VideoScore2 の学習分布に近い（短い実写風）。Best-of-N の選別（論文 §4.5 は n=5 で使った）として試す価値はある
+- **promo の生成素材の足切りには使える可能性**: [[exp-gaming-pc-local-video-generation]] のように動画生成モデルの出力を複数本から選ぶ場面は、VideoScore2 の学習分布に近い（短い実写風）。Best-of-N の選別（論文 §4.5 は n=5 で使った）として試す価値はある
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
-- **何ができるようになるか**: 動画生成モデル（Wan・LTX など、[[exp-galleria-local-video-generation]]）で作った数秒の候補を、画質・プロンプトとの一致・物理の破綻の 3 つで採点し、理由の文つきで並べる。型: promo（生成素材を使う場合）。解説の画面（canvas・スライド）には学習分布の外なので使わない
-- **機械**: galleria WSL。**GPU 要・VRAM の見込み 16〜20GB（根拠: Qwen2.5-VL-7B の BF16 の重み約 15GB に動画のコマの分を足した推測。16GB では足りない可能性があり、その場合は fps を下げるか 8 bit 読み込みを試す）**
+- **何ができるようになるか**: 動画生成モデル（Wan・LTX など、[[exp-gaming-pc-local-video-generation]]）で作った数秒の候補を、画質・プロンプトとの一致・物理の破綻の 3 つで採点し、理由の文つきで並べる。型: promo（生成素材を使う場合）。解説の画面（canvas・スライド）には学習分布の外なので使わない
+- **機械**: ゲーミング PC の WSL。**GPU 要・VRAM の見込み 16〜20GB（根拠: Qwen2.5-VL-7B の BF16 の重み約 15GB に動画のコマの分を足した推測。16GB では足りない可能性があり、その場合は fps を下げるか 8 bit 読み込みを試す）**
 - 入れるもの: カードのとおり `torch==2.6.0 torchvision==0.21.0`、`transformers==4.53.2`、`qwen-vl-utils`、`accelerate`、`opencv-python-headless`、`numpy==2.2.6`。**RTX 5080（Blackwell）は torch 2.6 の配布版の対象外の可能性がある（推測）**ので、torch は 2.7 以後の CUDA 12.8 版に替えて試すことになる。費用なし。モデル・データとも Apache-2.0（データ VideoFeedback の元プロンプトは VidProM で CC BY-NC 4.0 と v1 の付録 C）
 - **成熟度**: VideoScore2 は 2025-09 公開。その後の更新は確かめていない（GitHub API が制限で読めなかった）
 - **最小の手順**（WSL。カードの推論コードをそのまま `vs2_infer.py` として保存して使う。torch の差し替えは推測）:

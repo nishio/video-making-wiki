@@ -1,6 +1,6 @@
 ---
 type: source
-summary: three.js の場面を render(t) の時刻の純関数として描き、headless Chrome で 1 コマずつ撮るための一次資料。WebGL の描画バッファは合成のあと消えるので「撮る直前に描く」か preserveDrawingBuffer を使う（WebGL 仕様・three.js manual）。headless の Chromium は GPU を切ることが多く、Remotion は --gl=angle を勧める。SwiftShader（CPU）への自動の逃げ道は廃止方向で --enable-unsafe-swiftshader が要る。WSL の GPU は WSLg の vGPU 経由の OpenGL で、galleria では Windows 側の Chrome で撮るのが確かめやすい
+summary: three.js の場面を render(t) の時刻の純関数として描き、headless Chrome で 1 コマずつ撮るための一次資料。WebGL の描画バッファは合成のあと消えるので「撮る直前に描く」か preserveDrawingBuffer を使う（WebGL 仕様・three.js manual）。headless の Chromium は GPU を切ることが多く、Remotion は --gl=angle を勧める。SwiftShader（CPU）への自動の逃げ道は廃止方向で --enable-unsafe-swiftshader が要る。WSL の GPU は WSLg の vGPU 経由の OpenGL で、ゲーミング PC では Windows 側の Chrome で撮るのが確かめやすい
 video_types: [promo, talk, embed]
 url: https://github.com/mrdoob/three.js/blob/dev/manual/pages/tips.html
 author: three.js（mrdoob ほか、manual・WebGLRenderer のソース）、Khronos（WebGL 1.0 仕様）、Remotion AG（GPU・--gl の docs、open-browser.ts）、Chromium（swiftshader.md）、Google（Chrome headless の docs）、Microsoft（WSL の docs）、NVIDIA（CUDA on WSL User Guide）
@@ -67,15 +67,15 @@ sources:
 
 - **西尾の方式はほぼそのまま使える**: [[exp-html-capture-pipeline]] は `page.evaluate` の中で `renderFrame(f)` を呼んで、同じ評価の中で `canvas.toDataURL` している。three.js の manual の「撮る直前に描く」と同じ形なので、`preserveDrawingBuffer` 無しでも撮れる可能性が高い（推測。仕様は「描画の関数が戻った後」を未定義としている）。迷ったら `preserveDrawingBuffer: true` を付ける（性能の代価は測っていない）。
 - **違うのは GPU**: 西尾の 2D canvas は CPU でも回ったが、three.js の場面は headless で GPU が切れていると極端に遅いか、WebGL 自体が作れない（SwiftShader の自動の逃げ道の廃止）。撮影の最初に「どの GPU で描いているか」をログに出すのが要る。
-- **galleria では Windows 側で撮るのが近道**: [[exp-polis-magi-op]] で `capture.mjs` を Windows の Chrome に合わせた前例がある（commit 6b587ad）。[[exp-puppetloom]] も Windows・Node.js 24・WebGL2 で動く設計だった。WSL の中の Chrome は vGPU 経由の OpenGL になるはずだが、確かめた記録が無い。
+- **GPU を積んだ Windows のゲーミング PC では Windows 側で撮るのが近道**: [[exp-polis-magi-op]] で `capture.mjs` を Windows の Chrome に合わせた前例がある（commit 6b587ad）。[[exp-puppetloom]] も Windows・Node.js 24・WebGL2 で動く設計だった。WSL の中の Chrome は vGPU 経由の OpenGL になるはずだが、確かめた記録が無い。
 - **増える表現**: 3D の場面（カメラの移動、光と影、多数の粒子を GPU で）。粒子 2400 個で 1 分に約 10 分かかった showreel（[[exp-html-capture-pipeline]]）の重い描画を、GPU の点群（`THREE.Points`）で書き直せば速くなる可能性がある（推測、測っていない）。
 - **型ごと**: promo（立体のロゴ、空間を飛ぶカメラ）、talk・embed（立体の構造の説明: 分子・建物・ネットワークを回して見せる）。流しっぱなしの embed では回転の速さが見る時間を決める（[[embed]]）。
 - 流行の作品 168 件で Three.js / WebGL の名前が出たのは 10 件、教育の解説 27 件では 0 件（[[web-opus2-awesome-claude-5-5-videos]]）。3D は promo 側で使われている。
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 立体の場面・カメラワーク・GPU の粒子。promo・talk・embed
-- **機械**: **galleria Windows**（GPU 要。VRAM の見込みは簡単な場面なら 1GB 未満〈推測〉。RTX 5080 16GB を他のローカルモデルと取り合うなら、先に `nvidia-smi` で空きを確かめる〈[[exp-local-scene-studio]] の運用〉）。WSL でも試せるが GPU の経路が未確認。入れるもの: `three@0.187.0`、`puppeteer-core`（既存）＋ Windows の Chrome、または `puppeteer`（Chrome for Testing）。費用 0、アカウント不要。MIT
+- **機械**: **ゲーミング PC の Windows**（GPU 要。VRAM の見込みは簡単な場面なら 1GB 未満〈推測〉。RTX 5080 16GB を他のローカルモデルと取り合うなら、先に `nvidia-smi` で空きを確かめる〈[[exp-local-scene-studio]] の運用〉）。WSL でも試せるが GPU の経路が未確認。入れるもの: `three@0.187.0`、`puppeteer-core`（既存）＋ Windows の Chrome、または `puppeteer`（Chrome for Testing）。費用 0、アカウント不要。MIT
 - **成熟度**: r187（2026-10-30）。毎月版が出ている
 - **最小の手順（Windows の PowerShell。推測を含む）**:
   ```powershell

@@ -44,7 +44,7 @@ sources:
 - **talk も多数作られた**: 公開後 2 週間で 1〜12 分のナレーション付き解説（導関数、VAE、Transformer、パスキー、大気循環など）が作者本人の投稿で 17 本読めた。長い解説では Manim と Remotion が名指しされている。手で選んだ 168 件のうち教育の解説は 27 件で、尺の中央値 102 秒（他の経路は 25〜52 秒）（[[web-opus2-opus-5-5-explainer-posts-on-x]]、[[web-opus2-awesome-claude-5-5-videos]]）
 - 日本語の talk の例: 研修動画 2〜3 分を Opus 5.5 と GPT-6 Astra に作らせ、差は見た目でなく説明の順序に出た、と著者は書く。Opus 5.5 は TTS の読みの誤りを文字起こしで自分で確かめていた（[[web-opus2-tatebayashi-opus-5-5-vs-gpt-6-astra-training-video]]）。各ショットに「次のショットへのつながり」を書かせて「スライドを 9 枚切り替えるだけ」を避けた例（[[web-opus2-zenn-acntechjp-opus-5-5-jev-explainer]]）
 - **ナレーションを時計にする**: 声の実際の長さで各ショットの切れ目を決め、動作を句に掛ける。HyperFrames の解説ガイドは「~60 秒」と書き、尺はナレーションが決めるとする（[[web-opus2-opus-5-5-explainer-posts-on-x]]、[[web-opus2-hyperframes-after-2026-09-22]]）。西尾の democracy-river 英語版は字幕版の時間を先に作ってナレーションに合わせて伸ばす順で、逆だった（[[exp-democracy-river-video]]）
-- **作り手自身が「モデルは聞けない・通しで見られない」と書く**。対処はラウドネス・同期・空白コマの機械検査、コンタクトシート、TTS を文字起こしして読みを照合すること。最後は人が聞く（同）。[[exp-galleria-tts-and-singing]] の「最後は耳」と一致
+- **作り手自身が「モデルは聞けない・通しで見られない」と書く**。対処はラウドネス・同期・空白コマの機械検査、コンタクトシート、TTS を文字起こしして読みを照合すること。最後は人が聞く（同）。[[exp-gaming-pc-tts-and-singing]] の「最後は耳」と一致
 - **embed（流しっぱなしで発表に埋め込む）として作った例は見つからなかった**。HyperFrames の公式ガイドは「誰も話さず最初から最後まで流すならデッキでなく動画」と分けている（[[web-opus2-hyperframes-after-2026-09-22]]）。話し手が送る動くスライド（Remotion Player）は ebibibi の例がある（[[web-opus2-ebibibi-presentations-web]]）が、これは西尾の embed の前提（流しっぱなし）ではない
 - Anthropic の公式の Claude Motion（2026-10-08、Team・Enterprise のベータ）は、動画生成モデルを使わずコードで描き、例は「全社集会の 30 秒の解説」「取締役会の資料のグラフに動き」「顧客向けの手順」。talk・embed 寄りで、助言は「誰が見るか、どこで流すか、だいたいの長さ」を言うこと（[[web-opus-anthropic-claude-motion]]）。西尾の「型を決めたのは流す場所」と同じ軸
 

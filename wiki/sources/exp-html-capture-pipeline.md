@@ -106,7 +106,7 @@ ffmpeg -i ../out/video_noaudio.mp4 -i ../out/audio.wav -c:v copy -c:a aac -b:a 2
 
 ## Open Questions
 
-- この型は Mac の Chrome と Hiragino フォントに依存している。galleria や CyEC2（Linux）で同じ絵が出るかは試していない。
+- この型は Mac の Chrome と Hiragino フォントに依存している。GPU を積んだ Windows のゲーミング PC や会社の AWS EC2（Ubuntu・aarch64・GPU なし）で同じ絵が出るかは試していない。
 - 撮るのは 1 コマずつ PNG を経由するので遅い。粒子系で 1 分に約 10 分かかった。WebCodecs や canvas の録画など速い経路は試していない。
 - 音の合成は毎回 Claude が関数を書き直している（showreel → 60s → gyazo で別ファイル）。共通の部品にまとめてはいない。
 

@@ -54,16 +54,16 @@ sources:
 ## この wiki への含意
 
 - **「映像と音を一緒に見せる」ができる、Gemini 以外の選択肢**: API の `qwen3.8-omni-flash` は動画ファイルを音声トラックごと受け、日本語の音声にも対応すると書く。Gemini（[[web-means-critic-gemini-video-understanding]]）との違いは、公式が「議事録・字幕の生成」を推す音声寄りの設計であること、地域に東京があること。批評に使った場合の精度は誰も測っていない（Omni-Judge は公開版の Qwen3-Omni で測った。[[web-means-critic-omni-judge-audiojudge]]）
-- **galleria の 16GB では「丸ごと」はほぼ無理**: Qwen3-Omni は 15 秒でも 70GB 台。16GB に載る公式の見込みがあるのは Qwen2.5-Omni-7B-AWQ の **15 秒（11.77GB）だけ**で、30 秒（17.84GB）は超える。公式は「実際は 1.2 倍以上」とも書くので 15 秒でも際どい。西尾の promo（15 秒のショーリール、[[exp-nishio-showreel]]）なら 1 本、talk（1〜6 分、[[exp-qualia-video]]）は 15 秒ずつに切って見せることになる。切ると「通しで見る」の意味が薄れる
-- **音だけの批評役として Captioner**: Qwen3-Omni-30B-A3B-Captioner は音声専用の詳しいキャプション。BGM の雰囲気・効果音の有無・声の調子を言葉にさせる用途が考えられる。ただし 30B-A3B で、16GB に載る記述は無い。[[exp-galleria-tts-and-singing]] の「機械の数値は耳の代わりにならない」は、キャプションでも同じだと思っておくべき
-- 声の権利（[[exp-galleria-tts-and-singing]]）: Omni 系は音声を出力もできるが、ここでは批評（入力して文章を返す）だけに使う
+- **GPU を積んだ Windows のゲーミング PC の 16GB では「丸ごと」はほぼ無理**: Qwen3-Omni は 15 秒でも 70GB 台。16GB に載る公式の見込みがあるのは Qwen2.5-Omni-7B-AWQ の **15 秒（11.77GB）だけ**で、30 秒（17.84GB）は超える。公式は「実際は 1.2 倍以上」とも書くので 15 秒でも際どい。西尾の promo（15 秒のショーリール、[[exp-nishio-showreel]]）なら 1 本、talk（1〜6 分、[[exp-qualia-video]]）は 15 秒ずつに切って見せることになる。切ると「通しで見る」の意味が薄れる
+- **音だけの批評役として Captioner**: Qwen3-Omni-30B-A3B-Captioner は音声専用の詳しいキャプション。BGM の雰囲気・効果音の有無・声の調子を言葉にさせる用途が考えられる。ただし 30B-A3B で、16GB に載る記述は無い。[[exp-gaming-pc-tts-and-singing]] の「機械の数値は耳の代わりにならない」は、キャプションでも同じだと思っておくべき
+- 声の権利（[[exp-gaming-pc-tts-and-singing]]）: Omni 系は音声を出力もできるが、ここでは批評（入力して文章を返す）だけに使う
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 ### A. API（qwen3.8-omni-flash）
 
 - **何ができるようになるか**: 書き出した mp4 を音声つきで丸ごと見せ、要旨・分かりにくい箇所・字幕と音声の食い違いを聞く。Gemini と同じ問いを投げて答えを比べる（批評役を 2 つにする）。型: talk・embed・promo
-- **機械**: どこでも（API）。galleria WSL から `openai` の Python SDK で（OpenAI 互換）
+- **機械**: どこでも（API）。ゲーミング PC の WSL から `openai` の Python SDK で（OpenAI 互換）
 - **要: API キー・費用（西尾が決める）**。Alibaba Cloud のアカウント、地域の選択（東京あり）。データの扱いの規約は未読（入れてよい素材かは西尾が決める）
 - **最小の手順**（公式の Chat Completions の例を元に。ファイルは公開 URL か base64（10MB 未満）で渡す。ローカルの mp4 を base64 で渡す書き方は推測）:
   ```bash
@@ -85,10 +85,10 @@ sources:
 - **動いたと言える確かめ方**: 一文の要旨と時刻付きの指摘が返る。最後のチャンクの `usage.prompt_tokens_details` に `audio_tokens` があれば、音声トラックも読まれている
 - **所要（推測）**: キーがあれば 1 時間
 
-### B. 公開モデル（Qwen2.5-Omni-7B-AWQ、galleria のローカル）
+### B. 公開モデル（Qwen2.5-Omni-7B-AWQ、ゲーミング PC のローカル）
 
 - **何ができるようになるか**: 未公開の素材を外に出さずに、15 秒以内のクリップを音声つきで批評させる。型: promo（15 秒）、talk は区間ごと
-- **機械**: galleria WSL。**GPU 要・VRAM の見込み 12〜14GB（根拠: 公式の AWQ の表で 15 秒 11.77GB、「実際は 1.2 倍以上」の注記からの推測）**
+- **機械**: ゲーミング PC の WSL。**GPU 要・VRAM の見込み 12〜14GB（根拠: 公式の AWQ の表で 15 秒 11.77GB、「実際は 1.2 倍以上」の注記からの推測）**
 - 入れるもの: 公式 README の手順は `transformers` の特定のブランチ（`v4.51.3-Qwen2.5-Omni-preview`）、`autoawq==0.2.9`、`accelerate`、`qwen-omni-utils[decord]`、repo の `low-VRAM-mode/low_VRAM_demo_awq.py`。RTX 50 系（Blackwell）で、この古い固定版の torch・autoawq が動くかは不明（推測: 動かない可能性がある）
 - ライセンス: Apache-2.0。商用可
 - **成熟度**: AWQ 版のカードは 2025-05-15 から更新なし。新しい Omni の公開は Qwen3-Omni（2025-09）以後見当たらない（2026-11-09 に Hugging Face の Qwen の一覧で確認）

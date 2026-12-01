@@ -61,15 +61,15 @@ sources:
 
 ## この wiki への含意
 
-- [[exp-galleria-tts-and-singing]]・[[exp-qualia-video]] で使った **AivisSpeech の声（まお）は、中身が Style-Bert-VITS2 系のモデル**（AivisSpeech Engine が対応するアーキテクチャが SBV2 / SBV2 JP-Extra だけ）。Style-Bert-VITS2 を直接使うことは「別のエンジンに替える」より「AivisSpeech の下の層を触る」ことに近い。増えるのは主に (1) モーラごとの高低を台本で指定する、(2) 自分の声・許諾を得た声の学習、の二つ
+- [[exp-gaming-pc-tts-and-singing]]・[[exp-qualia-video]] で使った **AivisSpeech の声（まお）は、中身が Style-Bert-VITS2 系のモデル**（AivisSpeech Engine が対応するアーキテクチャが SBV2 / SBV2 JP-Extra だけ）。Style-Bert-VITS2 を直接使うことは「別のエンジンに替える」より「AivisSpeech の下の層を触る」ことに近い。増えるのは主に (1) モーラごとの高低を台本で指定する、(2) 自分の声・許諾を得た声の学習、の二つ
 - **モーラ単位の高低（moraToneList）は、[[exp-sutra-sync-subtitles]] の「表示ルビ／音声への入力（speech）」の分離と相性がよい**。speech 欄にカタカナと高低を持たせれば、TTS の推定読みを表示に戻す失敗（行者問答）と逆向きに、人が決めた読みだけを TTS に渡せる。ただし `g2p` が返す読みは推定なので、それを正本にしない点は経験と同じ
-- ライセンスの面: [[exp-galleria-tts-and-singing]] は「license で在庫が二分される」「配布物に載せるなら license が閉じている順」と書いた。SBV2 は**コードと事前学習の重みが AGPL-3.0**で、合成したナレーション入り動画を出すだけなら配布物にコードは入らないが、合成をサービスとして公開する・改造したコードを配る場合は AGPL の条件がかかる。MIT の Irodori-TTS-v4.1-Small より条件は重い
+- ライセンスの面: [[exp-gaming-pc-tts-and-singing]] は「license で在庫が二分される」「配布物に載せるなら license が閉じている順」と書いた。SBV2 は**コードと事前学習の重みが AGPL-3.0**で、合成したナレーション入り動画を出すだけなら配布物にコードは入らないが、合成をサービスとして公開する・改造したコードを配る場合は AGPL の条件がかかる。MIT の Irodori-TTS-v4.1-Small より条件は重い
 - 型: 解説のナレーション（talk）と、流しっぱなしの embed のナレーション。promo の声にも使えるが、感情の強いスタイルは学習データ次第
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: (a) 読み違いをアクセントごと台本で固定したナレーション、(b) 自分の声（または許諾を得た声）のローカル TTS。効く型は talk・embed（流しっぱなしのナレーション）
-- **機械**: galleria Windows（README の zip＋bat が Windows 前提）。WSL2 も動作確認ありとされる。入れるもの: Style-Bert-VITS2 2.7.0（`sbv2.zip`）、内部で Python・torch（README の手順では `torch<2.4` の cu118）。費用 0、アカウント不要（初回に HF から既定モデルを落とす）。利用条件: AGPL-3.0、既定モデルごとの規約（あみたろはクレジット必須）
+- **機械**: ゲーミング PC の Windows（README の zip＋bat が Windows 前提）。WSL2 も動作確認ありとされる。入れるもの: Style-Bert-VITS2 2.7.0（`sbv2.zip`）、内部で Python・torch（README の手順では `torch<2.4` の cu118）。費用 0、アカウント不要（初回に HF から既定モデルを落とす）。利用条件: AGPL-3.0、既定モデルごとの規約（あみたろはクレジット必須）
 - **成熟度**: 最新リリース 2.7.0（2025-08-24）、以後リリースなし。star 約 1,400（参考）。**RTX 5080（Blackwell）で README の `torch<2.4` cu118 が動くかは不明**（推測では Blackwell は新しい CUDA の torch を要するので、合成だけ CPU 版で始めるのが安全）
 - **最小の手順**（Windows。README の手順そのまま、引数は推測なし）:
   1. `sbv2.zip`（https://github.com/litagin02/Style-Bert-VITS2/releases/latest/download/sbv2.zip ）を日本語・空白を含まないパス（例 `<アプリの置き場>\sbv2`）に展開
@@ -83,7 +83,7 @@ sources:
      ```
      （「空」を常に「から」と読ませる登録は他の文脈を壊すので、実際には「空の吹き出し」のような複合で登録する方がよい、と推測）
   5. 自分の声の学習は GPU 版（`Install-Style-Bert-VITS2.bat`）が要る。録音は西尾が決める（[[web-means-voice-elevenlabs-google-openai-voice-clone-consent]]）
-- **動いたと言える確かめ方**: (1) エディタが開き既定モデルで WAV が出る。(2) `/api/g2p` の返り値で「空の吹き出し」の最初の 2 モーラが `カ`・`ラ` になる（辞書が効いた）。(3) 同じ原稿を AivisSpeech（まお）と並べ、[[exp-qualia-video]] と同じく発話中 RMS を -22 dBFS に揃えた試聴用コピーで人が聴く。採否は耳で決める（[[exp-galleria-tts-and-singing]]）
+- **動いたと言える確かめ方**: (1) エディタが開き既定モデルで WAV が出る。(2) `/api/g2p` の返り値で「空の吹き出し」の最初の 2 モーラが `カ`・`ラ` になる（辞書が効いた）。(3) 同じ原稿を AivisSpeech（まお）と並べ、[[exp-qualia-video]] と同じく発話中 RMS を -22 dBFS に揃えた試聴用コピーで人が聴く。採否は耳で決める（[[exp-gaming-pc-tts-and-singing]]）
 - **所要の見込み（推測）**: CPU 版の導入と既定モデルでの試聴 1〜2 時間。自分の声の学習はデータ作りを含めて半日〜1 日（Blackwell と torch の版が合わなければそれ以上）
 
 ## Open Questions

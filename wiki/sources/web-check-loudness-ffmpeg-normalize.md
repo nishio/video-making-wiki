@@ -23,7 +23,7 @@ sources:
 ## 何の文献か
 
 - オープンソースの道具の README と公式文書（作者のサイト slhck.info）。作者 Werner Robitza は README の貢献者表から 24 名とともに保守している。効果の測定ではなく、機能と既定値の説明
-- GitHub の API は CyEC2 からは rate limit で読めず、star 数・最終 push 日は取れていない。版と日付は PyPI による（**v1.43.0、2026-10-14 アップロード**）。README の What's New は 1.42.0 までを書いている
+- GitHub の API は会社の AWS EC2（Ubuntu・aarch64・GPU なし）からは rate limit で読めず、star 数・最終 push 日は取れていない。版と日付は PyPI による（**v1.43.0、2026-10-14 アップロード**）。README の What's New は 1.42.0 までを書いている
 - ライセンス: リポジトリの LICENSE は MIT（「Copyright (c) Werner Robitza」）。PyPI の license_expression も MIT
 
 ## 書いてあること
@@ -69,10 +69,10 @@ sources:
 - **映像はコピー**なので、HTML から撮った mp4（[[exp-html-capture-pipeline]]）の仕上げに最後にかけても画は変わらない。ただし出力の既定が MKV＋PCM なので、`-o out.mp4 -c:a aac -b:a 192k` を付ける
 - 声と BGM の釣り合い（ダッキング）は扱わない。全体を揃える道具で、ステムごとの差は [[web-check-loudness-ffmpeg-loudnorm-ebur128]] の手順 4 で測る
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 書き出した動画の音量を 1 行で配信向けの値に揃える。複数本（シリーズ・embed で続けて流す動画）を同じ大きさに揃える（any。embed は流しっぱなしで続けて流すとき特に）
-- **機械・入れるもの**: galleria WSL。`uvx ffmpeg-normalize`（uv は WSL にある。v1.43.0、MIT、費用・アカウントなし）。ffmpeg は既存のもの（7.x 以上を推奨と文書）
+- **機械・入れるもの**: ゲーミング PC の WSL。`uvx ffmpeg-normalize`（uv は WSL にある。v1.43.0、MIT、費用・アカウントなし）。ffmpeg は既存のもの（7.x 以上を推奨と文書）
 - **成熟度**: 2026-10 に 1.43.0。README の What's New に 1.34〜1.42 の機能追加が並び、更新は続いている（star 数は今回取れず）
 - **最小の手順**（WSL、`~/video-tools-trial/loud`）:
   ```sh

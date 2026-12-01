@@ -71,16 +71,16 @@ sources:
 
 ## この wiki への含意
 
-- **自分の声をローカルで複製する経路として、Irodori-TTS の参照（[[exp-galleria-tts-and-singing]]）と同じ「参照音声で話者を決める」型に、微調整（1 分〜）を足せるもの**。経験の「話者を固定するのは参照音声だけ」「参照は 30 秒の束が目安」に対し、GPT-SoVITS の推論の参照は 1 本 3〜10 秒に制限され、補助参照（`aux_ref_audio_paths`）で混ぜる設計。束の作り方の経験はそのままは移らない
-- 経験の「F0 の統計も Whisper の一致も良し悪しの判定にならなかった」（[[exp-galleria-tts-and-singing]]）は GPT-SoVITS でも同じはずで、採否は耳。`seed` を記録して同じ声を取り出せるようにするのは経験の Irodori の運用と同じ
-- [[exp-galleria-tts-and-singing]] の CosyVoice と Seed-VC は 2026-09-15 に退役している（galleria-wiki raw の題名から）。中国発の多言語ゼロショット TTS を日本語のナレーションに使って満足しなかった前例があるので、GPT-SoVITS も**まず 15〜30 秒の共通原稿で AivisSpeech と比べる**（[[exp-qualia-video]] の手順）のが順当
-- ライセンスが MIT で閉じているので、[[exp-galleria-tts-and-singing]] の「license が閉じている順」では在庫の上位に入る。ただし声の権利（本人の同意、他人の声に似ていないか）は license の外で、[[web-means-voice-elevenlabs-google-openai-voice-clone-consent]] にまとめた
+- **自分の声をローカルで複製する経路として、Irodori-TTS の参照（[[exp-gaming-pc-tts-and-singing]]）と同じ「参照音声で話者を決める」型に、微調整（1 分〜）を足せるもの**。経験の「話者を固定するのは参照音声だけ」「参照は 30 秒の束が目安」に対し、GPT-SoVITS の推論の参照は 1 本 3〜10 秒に制限され、補助参照（`aux_ref_audio_paths`）で混ぜる設計。束の作り方の経験はそのままは移らない
+- 経験の「F0 の統計も Whisper の一致も良し悪しの判定にならなかった」（[[exp-gaming-pc-tts-and-singing]]）は GPT-SoVITS でも同じはずで、採否は耳。`seed` を記録して同じ声を取り出せるようにするのは経験の Irodori の運用と同じ
+- [[exp-gaming-pc-tts-and-singing]] の CosyVoice と Seed-VC は 2026-09-15 に退役している（ゲーミング PC 側の wiki の raw の題名から）。中国発の多言語ゼロショット TTS を日本語のナレーションに使って満足しなかった前例があるので、GPT-SoVITS も**まず 15〜30 秒の共通原稿で AivisSpeech と比べる**（[[exp-qualia-video]] の手順）のが順当
+- ライセンスが MIT で閉じているので、[[exp-gaming-pc-tts-and-singing]] の「license が閉じている順」では在庫の上位に入る。ただし声の権利（本人の同意、他人の声に似ていないか）は license の外で、[[web-means-voice-elevenlabs-google-openai-voice-clone-consent]] にまとめた
 - 型: talk・embed で「西尾本人の声のナレーション」を作る手段。promo で本人の声を使う場合も同じ。voice principle の研究（[[web-mayer-2003-voice-principle-tts]]）に本人の声の複製と TTS を比べたものは無い
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 西尾本人の声（または許諾を得た声）の日本語ナレーションをローカルで。型は talk・embed（流しっぱなしの embed のナレーションを本人の声にする）、promo の語り
-- **機械**: galleria WSL（`install.sh` が Linux 向け）。入れるもの: GPT-SoVITS main（V5 は `cuda_graph_accel_v5` ブランチ、README 指示）、conda の Python 3.10、`--device CU128`（RTX 5080 は CUDA 12.8 系が要ると推測）、事前学習の重み（V5 で約 1.6 GB＋共通部分）、日本語 ASR 用の Faster Whisper Large V3。費用 0、アカウント不要（HF から取得）。利用条件: MIT。GPU 要・VRAM の見込み: 推論は数 GB 程度（推測。公式の数値なし）、学習は不明
+- **機械**: ゲーミング PC の WSL（`install.sh` が Linux 向け）。入れるもの: GPT-SoVITS main（V5 は `cuda_graph_accel_v5` ブランチ、README 指示）、conda の Python 3.10、`--device CU128`（RTX 5080 は CUDA 12.8 系が要ると推測）、事前学習の重み（V5 で約 1.6 GB＋共通部分）、日本語 ASR 用の Faster Whisper Large V3。費用 0、アカウント不要（HF から取得）。利用条件: MIT。GPU 要・VRAM の見込み: 推論は数 GB 程度（推測。公式の数値なし）、学習は不明
 - **成熟度**: star 約 64,500、最終 push 2026-10-31、V5 は 2026-10-05。更新は続いているが、タグ付きリリースは 2025-06 で止まっていて、Windows 統合パッケージも 2025-02 の版
 - **最小の手順**（WSL。README のコマンドを元に、ブランチ指定とディレクトリは推測）:
   ```bash

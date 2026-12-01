@@ -27,12 +27,12 @@ sources:
 - 型は talk（[[talk]]）。描き方は [[exp-html-capture-pipeline]] と同じ: canvas に時刻の関数 `renderFrame(f)` で描き、headless Chrome で 1 コマずつ撮って ffmpeg へ。
 - 時刻表はナレーションの wav の実際の長さから作る（行間 0.45 秒、節の間 1.2 秒）。場面の切り替えも字幕もこの表に従う。
 - 引用した西尾の動画（Gyazo の 47 秒版、THINKLET のデモ、tsugigami の宣伝動画）は、canvas に枠だけ描き、中身は ffmpeg の overlay で重ねた。
-- 一本の手順を make.sh にした: galleria の合成音声を持ち帰る → 時刻表 → 描画 → 引用と音を重ねる → スマホ用。古い wav のまま書き出した事故（二回目）のあとに作った。
+- 一本の手順を make.sh にした: GPU を積んだ Windows のゲーミング PC の合成音声を持ち帰る → 時刻表 → 描画 → 引用と音を重ねる → スマホ用。古い wav のまま書き出した事故（二回目）のあとに作った。
 - 台本の言い切っている主張 15 個は、原典を開いて確かめた（[[explainer-script-factcheck-2026-11]]）。そのまま使えたのは 1 個。
 
 ## 声と読み
 
-- 声は AivisSpeech「まお／おちつき」（[[exp-galleria-tts-and-singing]]）。読みの確かめは二つ:
+- 声は AivisSpeech「まお／おちつき」（[[exp-gaming-pc-tts-and-singing]]）。読みの確かめは二つ:
   - faster-whisper large-v3 で文字に起こして台本と照合する
   - `/audio_query` の accent_phrases の拍を並べる（`kana` の欄は入力をそのまま返すので使えない）
 - 誤読は H.264、2026、「ある時刻」など。どれも narration 側の表記を変えて直した（caption と narration を分ける）。
@@ -42,8 +42,8 @@ sources:
 - 西尾「Aivis と VOICEVOX(ずんだもん) と Irodori とで比較したい」。全 33 行を三つの声で焼き、行ごとに再生して選べるページで比べた。
   - まお（AivisSpeech）
   - ずんだもん（VOICEVOX 0.25.2 CPU、ノーマル）
-  - Irodori-TTS v4.1-Small（galleria の参照の束、seed 1）
-- Irodori は galleria の venv が torch 2.10.0+cpu だったので CPU で回り、1 行 20〜80 秒かかった。半数以上の行でピークが 1.0 に触れた。全文の尺は、まお 6:26、ずんだもん 6:45、Irodori 7:05。
+  - Irodori-TTS v4.1-Small（ゲーミング PC の参照の束、seed 1）
+- Irodori はゲーミング PC の venv が torch 2.10.0+cpu だったので CPU で回り、1 行 20〜80 秒かかった。半数以上の行でピークが 1.0 に触れた。全文の尺は、まお 6:26、ずんだもん 6:45、Irodori 7:05。
 - 西尾「まおがいいな」。
 
 ### イントネーションの指定（AivisSpeech）

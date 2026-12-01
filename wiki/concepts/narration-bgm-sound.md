@@ -48,7 +48,7 @@ sources:
 
 - voice principle: Mayer ら 2003 で機械の声は人の声より劣った。2017〜2019 年の Craig & Schroeder では当時の現代的 TTS（Neospeech）が一般の人の録音と学習成果で同等。Siegle & Craig 2024 ではプロの声優が現代の合成音声より保持・トランスファーとも上（[[web-mayer-2003-voice-principle-tts]]。多くは abstract のみ）
 - 2024 年以降の生成系 TTS と、日本語で測った研究は見つからなかった（同）
-- 経験の「SAPI は古臭い、問題は速度より読みと声質」（[[exp-qualia-video]]、[[exp-galleria-tts-and-singing]]）は研究の向きと一致する。読み違い（「こえつき」が「こわつき」）のような問題は研究の範囲外
+- 経験の「SAPI は古臭い、問題は速度より読みと声質」（[[exp-qualia-video]]、[[exp-gaming-pc-tts-and-singing]]）は研究の向きと一致する。読み違い（「こえつき」が「こわつき」）のような問題は研究の範囲外
 
 ## 無音で見られる前提との兼ね合い
 

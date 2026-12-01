@@ -51,10 +51,10 @@ Observable, Inc. の OSS。Plot（ISC、star 約 5,400、v0.6.19 が 2026-11-05�
 - **Framework は embed の道具ではない**: 静的サイトのダッシュボードを作る道具で、動画とは別。talk で「ページを見せる」なら使えるが、この wiki の問いからは外れる
 - Plot の簡潔さは、Claude Code に「このデータでこの図を」と書かせるときに効く（D3 で一から書くより短い。推測）。[[web-layout-tufte-data-ink-chartjunk]] の「データでないインクを減らす」に既定の見た目が近い（担当の印象）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **増える表現**: 年ごとに点が動く散布図、累積していく折れ線、並びが変わる棒グラフなどの 30〜60 秒の embed。Plot の既定の見た目のまま使える
-- **機械**: galleria WSL か Windows（既存の capture.mjs が動く側）。Mac でも可
+- **機械**: ゲーミング PC の WSL か Windows（既存の capture.mjs が動く側）。Mac でも可
 - **入れるもの**: `@observablehq/plot@0.6.19`・`d3@7`（ISC）、既存の puppeteer-core・ffmpeg。日本語は Noto Sans JP の web フォントをページで読む。費用 0、アカウント不要
 - **成熟度**: Plot は 0.x だが毎月のようにリリース。アニメの機能は「計画中」のまま
 - **最小の手順**（WSL）

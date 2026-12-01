@@ -98,12 +98,12 @@ sources:
 - **[[exp-thinklet-reading-demo-video]] と食い違う所**: THINKLET のデモで西尾は、実機の約 30 秒の処理待ちを削らずにナレーションで説明に変えた。無音で切る道具は、まさにその待ちを「dead space」として切る。画面も動かない待ちなら `motion` でも切られる（推測）。待ちを残すなら `--keep` でその区間を守るか、`-w:0 speed:N` で切らずに速める。**何が無駄で何が見せ場かは道具には分からない**
 - **[[exp-thinklet-reading-demo-video]] と一致する所**: 西尾は Premiere で編集した。auto-editor は荒切りを Premiere の XML で渡せるので、「荒切りは自動、仕上げは Premiere」の分担がそのまま作れる（素材 1 本ならキー不要）
 - **talk の収録（LT・講演の録画、画面収録の解説）に一番効く**。言いよどみの「間」を詰める用途。promo の切り抜きの「どこを選ぶか」には効かない（それは [[web-edit-auto-opusclip]]、[[web-edit-auto-openshorts-ai-youtube-shorts-generator-supoclip-autoclip]]）
-- 字幕の時刻: 31.8.0 の `burn` は「切っても速めても字幕が語に付いていく」と書く。台本を正にした字幕（[[web-check-subs-whisperx-stable-ts-faster-whisper]]）を作ってから auto-editor で切る順か、切ってから字幕を作る順かは、galleria で確かめる
+- 字幕の時刻: 31.8.0 の `burn` は「切っても速めても字幕が語に付いていく」と書く。台本を正にした字幕（[[web-check-subs-whisperx-stable-ts-faster-whisper]]）を作ってから auto-editor で切る順か、切ってから字幕を作る順かは、GPU を積んだ Windows のゲーミング PC で確かめる
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **表現できるようになること**: 画面収録・講演の録画の無音・止まった所を自動で詰めた版を、数分で作る。Premiere / Resolve に荒切りのタイムラインとして渡す。効く型: talk（主）、embed・promo の素材の下ごしらえ
-- **機械**: galleria WSL（`auto-editor-linux-x86_64`）か galleria Windows（`auto-editor-windows-x86_64.exe`）。GPU 不要（whisper も `--threads` の CPU。GPU を使うかは docs に記述なし）
+- **機械**: ゲーミング PC の WSL（`auto-editor-linux-x86_64`）かゲーミング PC の Windows（`auto-editor-windows-x86_64.exe`）。GPU 不要（whisper も `--threads` の CPU。GPU を使うかは docs に記述なし）
 - **入れるもの・費用**: auto-editor 31.8.0 のバイナリ 1 つ。費用 0、アカウント不要。Public Domain（ただし上のキーの制限: 1 本の素材で 3200×1800 以下なら効かない。4K の収録は縮められる）。字幕で切るなら ggml の Whisper モデル（Hugging Face の ggerganov/whisper.cpp）
 - **成熟度**: 2026 年は月 1〜2 回のリリース。v3 のタイムラインは「partially-stable」
 - **最小の手順（WSL）**:

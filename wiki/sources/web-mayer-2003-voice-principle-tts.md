@@ -81,9 +81,9 @@ sources:
 
 - **2024〜2026 年の生成系 TTS で学習を測った研究は、今回読んだ中に無い**。研究の「現代的な TTS」は 2017〜2019 年の Neospeech、2022 年の Amazon Alexa。西尾の経験の声（OpenAI `gpt-4o-mini-tts`、AivisSpeech、VOICEVOX、Irodori-TTS）はそれより後の世代で、どの研究の条件にも入っていない。日本語の学習者・日本語の TTS の研究も読んでいない
 - **[[exp-qualia-video]] との一致**: 試作版で使った Windows の SAPI の声は「古臭い」と評価され、評価された問題は「速度でなく読みと声質だった」。Craig & Schroeder の古い TTS（Microsoft の音声エンジン）が劣るという結果、Siegle & Craig の「clear articulation」が効くという書き方と同じ向き。人間の聞き比べで AivisSpeech を選んだのは、研究の言う「声の質」を人の耳で選んだことにあたる
-- **研究が扱っていない落とし穴**: [[exp-qualia-video]] の読み違い（「空」を「から」と読まない、中黒で切れる）は、声の質ではなく**読みの正しさ**の問題で、voice principle の研究は英語の正しく読まれた原稿を前提にしている。[[exp-galleria-tts-and-singing]] の「機械の数値は耳の判定の代わりにならない」と合わせ、TTS の採否は研究の結論より手元の聴取で決める必要がある
+- **研究が扱っていない落とし穴**: [[exp-qualia-video]] の読み違い（「空」を「から」と読まない、中黒で切れる）は、声の質ではなく**読みの正しさ**の問題で、voice principle の研究は英語の正しく読まれた原稿を前提にしている。[[exp-gaming-pc-tts-and-singing]] の「機械の数値は耳の判定の代わりにならない」と合わせ、TTS の採否は研究の結論より手元の聴取で決める必要がある
 - **熱意・演技の指示**: [[exp-democracy-river-video]] は `gpt-4o-mini-tts` に「Calm, warm documentary narrator…」と指示している。Liew ら（2022）は TTS の熱意の表現が学習成果を上げなかった（感情・負荷の自己評価は動いた）と報告していて、声の演技の指示が学習を上げる根拠は今のところ無い
-- **声の権利は研究の外**: [[exp-galleria-tts-and-singing]]・[[exp-qualia-video]] にある声の license（AivisSpeech の ACML が台本の言い回しを縛る、出力が実在の人の声に似ていないかを人が聴く関門）は、どの学習研究も扱っていない。研究が「プロの声優が最も良い」と言っても、声優の声を TTS で模すことは別の問題
+- **声の権利は研究の外**: [[exp-gaming-pc-tts-and-singing]]・[[exp-qualia-video]] にある声の license（AivisSpeech の ACML が台本の言い回しを縛る、出力が実在の人の声に似ていないかを人が聴く関門）は、どの学習研究も扱っていない。研究が「プロの声優が最も良い」と言っても、声優の声を TTS で模すことは別の問題
 - **grasp-nishio の決まり「動画ではモデル名を明示する」**: 研究でもエンジン名で結果が変わる（Microsoft と Neospeech）ので、動画の説明欄に TTS のモデル名・声の名前を書くことは、後で「どの世代の合成音声だったか」を辿る記録にもなる
 - **型ごと**: talk と embed はナレーションが学習の主経路なので直接効く。字幕だけの promo（声なし）には当たらない
 

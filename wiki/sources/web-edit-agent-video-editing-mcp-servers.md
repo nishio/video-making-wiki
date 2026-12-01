@@ -25,7 +25,7 @@ sources:
 
 ## 何の文献か
 
-GitHub の検索（「davinci resolve mcp」「premiere mcp」「ffmpeg mcp」「video editing mcp」「fcpxml mcp」「otio mcp」、star 順）で出た repo の README と、GitHub API の数字（star・作成日・最終 push・最新リリース・ライセンス）。star 数は参考程度。**どれもインストール・実行していない**（CyEC2 では動かさない決まり）。README の「できる」「実測した」は作者の申告で、このページでは確かめていない。Resolve 21.1 の組み込みの MCP（Blackmagic 製）は [[web-edit-agent-davinci-resolve-premiere-scripting]] に書いた。
+GitHub の検索（「davinci resolve mcp」「premiere mcp」「ffmpeg mcp」「video editing mcp」「fcpxml mcp」「otio mcp」、star 順）で出た repo の README と、GitHub API の数字（star・作成日・最終 push・最新リリース・ライセンス）。star 数は参考程度。**どれもインストール・実行していない**（Ubuntu・aarch64・GPU なしの会社の AWS EC2 では動かさない決まり）。README の「できる」「実測した」は作者の申告で、このページでは確かめていない。Resolve 21.1 の組み込みの MCP（Blackmagic 製）は [[web-edit-agent-davinci-resolve-premiere-scripting]] に書いた。
 
 ## 書いてあること
 
@@ -105,13 +105,13 @@ GitHub の検索（「davinci resolve mcp」「premiere mcp」「ffmpeg mcp」�
 ## この wiki への含意
 
 - **西尾の経験の方式（コードで描いて 1 コマずつ撮る、[[exp-html-capture-pipeline]]）では編集ソフトを使っていない**。編集ソフトの MCP が効くのは「実物を撮って編集する」側（[[work-promotion-video]] の暫定の答えの 1）と、THINKLET のように人が編集ソフトで組む場合（[[exp-thinklet-reading-demo-video]]）
-- **galleria で最初に試すなら ffmpeg 系**: 素材を外に出さず、費用もアカウントも要らない。ffmpeg-skill は WSL の ffmpeg と python3 だけで動くと書く。編集ソフト系は Resolve Studio の購入か Premiere の契約が先に要る
+- **GPU を積んだ Windows のゲーミング PC で最初に試すなら ffmpeg 系**: 素材を外に出さず、費用もアカウントも要らない。ffmpeg-skill は WSL の ffmpeg と python3 だけで動くと書く。編集ソフト系は Resolve Studio の購入か Premiere の契約が先に要る
 - **shortmovie-draft-generator との対応**: [[exp-shortmovie-draft-generator]] の 1 は「エージェントがツールで企画案・カットを追加・更新・削除する」形で、MCP の形に近い（ただし自前のツールで、MCP ではない）。字幕の時刻を正にして LLM に触らせない、という経験の設計は、MCP の作者たちの「journal・sha256・プレビューしてから適用」と同じ「LLM に壊させない」側の工夫
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: Claude Code に ffmpeg の道具を MCP で渡し、「無音を詰める」「9:16 にする」「ラウドネスを -14 LUFS に」を頼み、出力を道具自身の検査で確かめる。効く型: promo（縦の切り抜き）、talk（講演の録画の詰め）
-- **機械**: galleria WSL。入れるもの: `ffmpeg-skill`（npm、v3.2.3）。ffmpeg と python3 は既にある。Node は `~/.local/bin` にある。費用 0、アカウント不要。素材は外に出ない
+- **機械**: ゲーミング PC の WSL。入れるもの: `ffmpeg-skill`（npm、v3.2.3）。ffmpeg と python3 は既にある。Node は `~/.local/bin` にある。費用 0、アカウント不要。素材は外に出ない
 - **成熟度**: 2026-09-03 作成、2 か月で v3.2.3。star 4,826。更新は続いているが若い
 - **最小の手順**（README の Quick start と MCP の設定例を元にした。WSL）:
   ```bash

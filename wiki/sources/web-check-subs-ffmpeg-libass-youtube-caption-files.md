@@ -17,7 +17,7 @@ sources:
 
 ## 何の文献か
 
-- **ffmpeg-filters の公式文書**の ass / subtitles フィルタの節（2026-11-09 時点の ffmpeg.org。開発版の文書なので、galleria の ffmpeg 9.0.1 では `ffmpeg -h filter=subtitles` で手元の版のオプションを確かめる）
+- **ffmpeg-filters の公式文書**の ass / subtitles フィルタの節（2026-11-09 時点の ffmpeg.org。開発版の文書なので、GPU を積んだ Windows のゲーミング PC の ffmpeg 9.0.1 では `ffmpeg -h filter=subtitles` で手元の版のオプションを確かめる）
 - **Aegisub の ASS タグの文書**（ASS 形式の上書きタグの解説。ASS の仕様書そのものではない）
 - **YouTube ヘルプ**の 2 ページ（2026-11-09 時点）。配信先ごとの仕様の表は別の担当（check-spec）。ここは形式と手順だけ
 
@@ -65,20 +65,20 @@ sources:
 - **焼き込みか、別ファイルか**: 西尾の動画は字幕を絵として描いて焼き込む作りが多い（HTML Canvas で描く。[[exp-html-capture-pipeline]]、[[exp-democracy-river-video]]）。X は無音で自動再生されるので焼き込みが前提（同）。一方、学会（UIST・CHI）は字幕を**別ファイル（.srt / .sbv）で必須**にする（[[web-promo2-uist-chi-video-guides]]）。YouTube も別ファイルを出せば、視聴者が消せる・大きさを変えられる・自動翻訳が効く（BBC の closed 字幕の前提。[[web-type-bbc-subtitle-guidelines]]）。**同じ時間正本から、焼き込み用（ASS か HTML）と配信用（SRT / VTT）の両方を出す**のが筋（[[exp-sutra-sync-subtitles]] の Open Question「YouTube の字幕ファイルを同じ正本から作る範囲は未決」への答えの候補）
 - **YouTube の Auto-sync** は「台本（時刻なし）を上げると YouTube が音声に合わせる」機能。公開後に字幕ファイルを足すだけなら、ローカルで整列（[[web-check-subs-whisperx-stable-ts-faster-whisper]]）をしなくても済む。ただし合わせた結果は YouTube の中にあり、焼き込みには使えない。日本語が対象か、精度はどうかは書いていない
 - **日本語の改行は libass に任せない**: `wrap_unicode` の Unicode 改行規則では日本語はほぼどの字の間でも切れる（推測。UAX #14 の CJK の扱い）。BudouX で文節に分けて `\N` を入れ（[[web-check-subs-budoux]]）、ASS の `WrapStyle: 2`（自動で折り返さない）にする
-- **galleria の Windows パスの落とし穴**: filter の引数の中では `\` と `:` が特別な意味を持つ（[[exp-galleria-ffmpeg-measurement-and-delivery]]）。`subtitles=` と `fontsdir=` にはカレントからの相対名を渡す
+- **ゲーミング PC の Windows パスの落とし穴**: filter の引数の中では `\` と `:` が特別な意味を持つ（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）。`subtitles=` と `fontsdir=` にはカレントからの相対名を渡す
 - 型: any。embed（会場で音を出さずに流すことがある）は焼き込みが前提。talk は焼き込み＋YouTube 用の別ファイル。promo（X）は焼き込み
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: 時刻付きの字幕データ（整列の結果や時間正本）から、(1) 日本語フォントを指定した ASS を作って ffmpeg で焼き込む、(2) 同じデータから YouTube・学会用の SRT / VTT を出す。効く型: any
-- **機械**: galleria WSL（ffmpeg は入っている）か Windows の ffmpeg 9.0.1（Gyan の full build。libass を含むはず、推測）
+- **機械**: ゲーミング PC の WSL（ffmpeg は入っている）か Windows の ffmpeg 9.0.1（Gyan の full build。libass を含むはず、推測）
 - **入れるもの**: 日本語フォント（例: Noto Sans JP。SIL Open Font License。フォントの利用条件は使う前に条文を読む）。費用 0、アカウント不要
 - **成熟度**: ffmpeg・libass とも安定
 
 ### 最小の手順
 
 ```bash
-# galleria WSL
+# ゲーミング PC の WSL
 mkdir -p ~/video-tools-trial/subs/fonts && cd ~/video-tools-trial/subs
 ffmpeg -hide_banner -filters | grep -E " (ass|subtitles) "     # 2 行出れば libass 入り
 ffmpeg -hide_banner -h filter=subtitles | grep -E "fontsdir|wrap_unicode|force_style"
@@ -122,7 +122,7 @@ ffmpeg -y -i sub.ass sub.srt && ffmpeg -y -i sub.srt sub.vtt
 
 ## Open Questions
 
-- galleria の Windows 版 ffmpeg 9.0.1 の libass が `wrap_unicode`（libunibreak）付きか、fontconfig がどのフォントを見るか
+- ゲーミング PC の Windows 版 ffmpeg 9.0.1 の libass が `wrap_unicode`（libunibreak）付きか、fontconfig がどのフォントを見るか
 - YouTube の Auto-sync が日本語で使えるか、精度はどうか（ヘルプは「speech recognition が対応する言語」としか書かない）
 - 焼き込み字幕と YouTube の字幕ファイルを両方出すと、字幕を有効にした視聴者には二重に出る。焼き込みのある版で別ファイルを出すべきか（学会の必須要件は満たす必要がある）
 - WebVTT の位置指定を使って、焼き込みのテロップと重ならない位置に配信用の字幕を出せるか

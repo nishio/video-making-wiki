@@ -42,10 +42,10 @@ sources:
 - **Remotion・HyperFrames・OpenFilm も「人が後から直せる編集画面」を足した**（[[web-opus2-remotion-openfilm-manim-after-2026-09-22]]）。Theatre.js はその考えを 2021 年ごろから持っていた道具だが、2024 年から公開の開発が止まっている。
 - **リスク**: 0.7.2 から 2 年半、版が出ていない。1.0 の告知は 2024-04。three.js の新しい版（r187）との組み合わせで壊れていないかは分からない。新しく覚える道具としては、止まっている前提で扱う。
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: three.js（または DOM・SVG・任意の JS の値）の動きを、グラフエディタでキーフレームとイージング曲線を手で詰める。カメラワーク・物体の入りの細かな間合い。promo（作り込み）に一番効く。talk・embed では「AI の書いた動きの間合いを人が直す」用途
-- **機械**: 編集は画面が要るので **galleria Windows のブラウザ**か **Mac**。撮影は [[web-means-3d-threejs-headless-webgl]] と同じ（galleria Windows、GPU）。入れるもの: `@theatre/core@0.7.2`・`@theatre/studio@0.7.2`（`@theatre/r3f@0.7.2` は React Three Fiber のとき）、`three`、Vite。費用 0、アカウント不要。ライセンス: core は Apache-2.0、studio は AGPL-3.0（編集時だけ使う）
+- **機械**: 編集は画面が要るので **ゲーミング PC の Windows のブラウザ**か **Mac**。撮影は [[web-means-3d-threejs-headless-webgl]] と同じ（ゲーミング PC の Windows、GPU）。入れるもの: `@theatre/core@0.7.2`・`@theatre/studio@0.7.2`（`@theatre/r3f@0.7.2` は React Three Fiber のとき）、`three`、Vite。費用 0、アカウント不要。ライセンス: core は Apache-2.0、studio は AGPL-3.0（編集時だけ使う）
 - **成熟度**: 公開の最新 0.7.2（2024-05-19）。公開の開発は止まっている（README の 1.0 告知のまま）
 - **最小の手順（Windows の PowerShell。公式の始め方に沿う）**:
   ```powershell

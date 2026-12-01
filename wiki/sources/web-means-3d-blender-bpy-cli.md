@@ -100,15 +100,15 @@ sources:
 
 - **西尾の方式との差**: 西尾の HTML 方式は「1 コマを JS の関数で描く」。Blender は「場面（物体・光・カメラ・キーフレーム）を Python で組み、描画はエンジンに任せる」。純関数の契約は「.blend と Python のスクリプトとコマ番号で絵が決まる」に置き換わる。`-f <番号>` で 1 コマだけ描けるので、`capture.mjs stills` に当たる確認はそのまま作れる。
 - **増える表現**: 写実的な光・影・質感（Cycles の光線追跡）、物理（剛体・布・流体）、立体の文字（押し出し・ベベル）。promo の「質感」（[[exp-polis-magi-op]] で「腰を据えないとできない」とされた所）に効く可能性がある。talk・embed では立体の構造を回して見せる図。
-- **galleria では Windows 版**: Linux の headless の EGL の逃げ道は WSL で働くか分からない。Windows には EGL の逃げ道が無いが、Windows の Blender はデスクトップの GPU（RTX 5080）の文脈を普通に作れるはず（推測）。Cycles は CUDA/OptiX なので表示の文脈が要らず、WSL でも動く可能性が高い（NVIDIA の CUDA on WSL、[[web-means-3d-threejs-headless-webgl]]）。
+- **GPU を積んだ Windows のゲーミング PC では Windows 版**: Linux の headless の EGL の逃げ道は WSL で働くか分からない。Windows には EGL の逃げ道が無いが、Windows の Blender はデスクトップの GPU（RTX 5080）の文脈を普通に作れるはず（推測）。Cycles は CUDA/OptiX なので表示の文脈が要らず、WSL でも動く可能性が高い（NVIDIA の CUDA on WSL、[[web-means-3d-threejs-headless-webgl]]）。
 - **LLM に書かせるときの落とし穴**: 5.0 の `BLENDER_EEVEE`・`media_type`、4.3 の Grease Pencil の書き直しは、モデルが 4.x 以前の書き方で書きやすい所（推測）。`--python-exit-code 1` を付けて例外で止まるようにし、終了コードで失敗を拾う。
-- **pip の bpy は Python 3.13 専用**: galleria の Windows 側の Python は 3.12（共通の決まり）なので合わない。uv で 3.13 の venv を作るか、Blender の本体（同梱の Python）を `-b -P` で使う。
+- **pip の bpy は Python 3.13 専用**: ゲーミング PC の Windows 側の Python は 3.12（共通の決まり）なので合わない。uv で 3.13 の venv を作るか、Blender の本体（同梱の Python）を `-b -P` で使う。
 - 費用は 0（GPL、登録不要、ネット接続不要）。会社の機械で作る発信物でも、作ったものは作者のもの、と公式が書く。
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 写実的な 3D の場面（光線追跡の光・影・質感）、物理、立体の日本語タイトル。promo に一番効く。talk・embed では立体の図
-- **機械**: **galleria Windows**（GPU 要。Cycles の OptiX は driver 575 以上。VRAM は簡単な場面で数 GB の見込み〈推測〉。ローカルの LLM・ComfyUI と同時に使わない〈[[exp-local-scene-studio]]〉）。入れるもの: Blender 5.2.3 LTS の Windows x64 の **portable の zip**（管理者権限の要るインストーラーを避ける。推測）、日本語フォントのファイル。費用 0、アカウント不要。GPL、出力は作者のもの
+- **機械**: **ゲーミング PC の Windows**（GPU 要。Cycles の OptiX は driver 575 以上。VRAM は簡単な場面で数 GB の見込み〈推測〉。ローカルの LLM・ComfyUI と同時に使わない〈[[exp-local-scene-studio]]〉）。入れるもの: Blender 5.2.3 LTS の Windows x64 の **portable の zip**（管理者権限の要るインストーラーを避ける。推測）、日本語フォントのファイル。費用 0、アカウント不要。GPL、出力は作者のもの
 - **成熟度**: 5.2 LTS（2026-07-14）、5.2.3。3 か月ごとに版が出る
 - **最小の手順（Windows の PowerShell。Python の中身は推測を含む）**:
   ```powershell

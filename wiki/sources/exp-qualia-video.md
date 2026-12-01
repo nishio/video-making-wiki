@@ -1,19 +1,19 @@
 ---
 type: source
-summary: galleria の Codex が作った「クオリアさん」が解説する動画 3 本（パイロット 93 秒、メイキング 109 秒、制作ジャーニー 6 分 33 秒）。Pillow の静止スライド＋TTS＋PyAV の決定論的な組み立てで作り、人間の評価のたびに「静止が既定」「表示文と読み上げ文を分ける」「飾りより証拠を大きく」という規則へ直していった
+summary: ゲーミング PC の Codex が作った「クオリアさん」が解説する動画 3 本（パイロット 93 秒、メイキング 109 秒、制作ジャーニー 6 分 33 秒）。Pillow の静止スライド＋TTS＋PyAV の決定論的な組み立てで作り、人間の評価のたびに「静止が既定」「表示文と読み上げ文を分ける」「飾りより証拠を大きく」という規則へ直していった
 video_types: [talk, embed]
 sources:
-  - galleria の作業場の qualia-video-pilot の README.md, script.json, render_video.py, generate_voice.ps1
-  - galleria の作業場の qualia-video-makingof の README.md, comparison.md, AIVISSPEECH-LICENSE.md, motion-comparison\README.md, motion-comparison\WAN22_RUNNER.md
-  - galleria の作業場の qualia-video-journey の README.md, script.json, render_video.py, generate_aivis_voice.ps1
-  - 3 ディレクトリとも git 管理されていない（commit hash なし）。日付は README と galleria-wiki raw による
-  - galleria-wiki raw/2026-08-12-qualia-san-explainer-video-pilot-feedback.md, -tts-feedback-followup.md, -motion-feedback-followup.md
-  - galleria-wiki raw/2026-09-26-qualia-san-explainer-video-conversation-closeout.md
+  - ゲーミング PC の作業場の qualia-video-pilot の README.md, script.json, render_video.py, generate_voice.ps1
+  - ゲーミング PC の作業場の qualia-video-makingof の README.md, comparison.md, AIVISSPEECH-LICENSE.md, motion-comparison\README.md, motion-comparison\WAN22_RUNNER.md
+  - ゲーミング PC の作業場の qualia-video-journey の README.md, script.json, render_video.py, generate_aivis_voice.ps1
+  - 3 ディレクトリとも git 管理されていない（commit hash なし）。日付は README とゲーミング PC 側の wiki の raw による
+  - ゲーミング PC 側の wiki の raw/2026-08-12-qualia-san-explainer-video-pilot-feedback.md, -tts-feedback-followup.md, -motion-feedback-followup.md
+  - ゲーミング PC 側の wiki の raw/2026-09-26-qualia-san-explainer-video-conversation-closeout.md
 ---
 
 # クオリアさん解説動画（pilot / makingof / journey）
 
-2026-08-11〜12 に、galleria（RTX 5080 16GB の Windows 機）で Codex が作った解説動画のシリーズ。題材は「クオリアさん」（CC BY 4.0 で公開されているキャラクター。出典 https://scrapbox.io/qualia-san/Qualia-san ）の画像をローカルで生成した経験そのもの。MacBook から Codex Remote で指示して作った（journey README「伝える中心」）。
+2026-08-11〜12 に、ゲーミング PC（RTX 5080 16GB の Windows 機）で Codex が作った解説動画のシリーズ。題材は「クオリアさん」（CC BY 4.0 で公開されているキャラクター。出典 https://scrapbox.io/qualia-san/Qualia-san ）の画像をローカルで生成した経験そのもの。MacBook から Codex Remote で指示して作った（journey README「伝える中心」）。
 
 フィードバックは記録上どれも「人間」の発言として書かれている（発言者の名前は記録に無い）。以下でもそのまま「人間」と書く。
 
@@ -38,7 +38,7 @@ sources:
 
 ```powershell
 Start-Process '<AivisSpeech Engine 1.2.0 の置き場>\run.exe' -WindowStyle Hidden
-Set-Location <galleria の作業場>\qualia-video-journey
+Set-Location <ゲーミング PC の作業場>\qualia-video-journey
 .\generate_aivis_voice.ps1
 & '<ComfyUI portable の置き場>\python_embeded\python.exe' .\render_video.py --validate-only
 & '<ComfyUI portable の置き場>\python_embeded\python.exe' .\render_video.py
@@ -97,16 +97,16 @@ Set-Location <galleria の作業場>\qualia-video-journey
 - `qualia-video-makingof/generate_http_tts_sample.ps1`: AivisSpeech / VOICEVOX / VOICEVOX Nemo の話者一覧と比較用 WAV（`-ListSpeakers`、`-StyleId`）
 - `qualia-video-makingof/motion-comparison/`: 同じ 4 秒 cut で静止／局所 motion／Wan2.2 を比べる一式（`run_wan_micro.py --validate-only` `--preflight-only` で推論前に検査できる）
 
-## galleria-wiki 側の記録にだけあること（2026-11-09 統合）
+## ゲーミング PC 側の wiki 側の記録にだけあること（2026-11-09 統合）
 
-元 repo でなく galleria-wiki（`qualia-san-explainer-video-pilot.md`、`parts-animation-backends.md` ほか）から読んだ別の担当の抽出のうち、上と重ならない点。
+元 repo でなくゲーミング PC 側の wiki（`qualia-san-explainer-video-pilot.md`、`parts-animation-backends.md` ほか）から読んだ別の担当の抽出のうち、上と重ならない点。
 
 - メイキング本編から Wan2.2 と A/B/C 比較は外した（「v1 はどう作られたか」に焦点を保つ人間の編集判断）。画面の章番号は `06 / HUMAN FEEDBACK` の次を `08 / THE NEW RULES` とし、外した 07 を飛ばした。A/B/C の説明は続編に回した
 - AivisSpeech の声（ACML 1.0）は実在の製品への批判・攻撃目的の利用を禁じるので、「他の製品が古臭い」という批判をその声に読ませず、「今回の用途で求める声質と合わなかった」という実験結果として書いた。声の license が台本の言い回しを縛る例
 - journey 版のレイアウト: 字幕は y=890 以降、主な内容は y=860 以内に収め、説明対象と字幕を重ねない。字幕 40 件はすべて 1 行
 - 台本と音声を固定したまま画面だけを改稿できた（v3 → v4）。音声 segment 単位の timeline があったから
 - 同じ時期の旧デモ `PSDMaker-A/scripts/qualia_talk.py` の口パクは、音声の RMS（30fps で平滑化）を口の開きにする方式で、音素・母音には同期していない
-- 2026-09-26 の締めの時点で、`render_video.py --validate-only` に移行前の asset path が残り、`script.json` も v3 の方針のままで、そのまま再生成できる状態ではないと galleria-wiki は書いている
+- 2026-09-26 の締めの時点で、`render_video.py --validate-only` に移行前の asset path が残り、`script.json` も v3 の方針のままで、そのまま再生成できる状態ではないとゲーミング PC 側の wiki は書いている
 
 ## Open Questions
 

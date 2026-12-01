@@ -72,12 +72,12 @@ sources:
 - 型ごと: embed（図解・グラフの色分け）と talk（比較の色）で効く。promo の雰囲気の色は対象外になりがち
 - 動画全体を流して見たいときだけ ffmpeg の colorchannelmixer に Machado の行列を入れる。線形化しないので暗く出る近似で、判定には使わない
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 色分けの図・グラフが P 型・D 型・T 型の人にどう見えるかを、作る途中で並べて見る（embed・talk）
 - **機械・入れるもの**:
-  - A（静止画を正しく）: galleria WSL、`uvx --from daltonlens daltonlens-python`（0.1.5、MIT、費用なし）。依存（numpy・Pillow）は uv が入れる
-  - B（HTML のまま）: Mac か galleria（node と Chrome／Chromium が要る。capture.mjs と同じ puppeteer-core）
+  - A（静止画を正しく）: ゲーミング PC の WSL、`uvx --from daltonlens daltonlens-python`（0.1.5、MIT、費用なし）。依存（numpy・Pillow）は uv が入れる
+  - B（HTML のまま）: Mac かゲーミング PC（node と Chrome／Chromium が要る。capture.mjs と同じ puppeteer-core）
   - C（動画全体の近似）: ffmpeg だけ
 - **成熟度**: DaltonLens-Python は 2021-11 以降リリースなし（手法は 1997〜2009 の論文で固まっている）。Chrome の DevTools は継続更新
 - **最小の手順**:

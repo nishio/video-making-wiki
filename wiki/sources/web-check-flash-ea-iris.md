@@ -68,7 +68,7 @@ sources:
   - 差の画像に閾値をかけていないので、**圧縮のノイズでほぼ全画素が「変わった」ことになり、面積の条件はほとんど常に満たされる**
   - 明るさの条件は画面全体の平均で見るので、**画面の一部だけの閃光は薄められる**。たとえば画面の 30% が黒→白（相対輝度 1.0）に光れば平均の差は約 0.3 で数えられるが、画面の 10% だけが黒→白なら平均の差は約 0.1 で境目、25% が 0.3 だけ明るくなるなら約 0.075 で数えられない。ITU・WCAG は「光っている領域の中の明暗の差」で見るので、ここは基準と食い違う
   - 逆に、画面全体が少しずつ明るくなる・暗くなるだけの往復（大きな面のフェード）は累積で数えられる
-- 時刻: `FrameData` の時刻は `1000 × フレーム番号 ÷ fps`。fps は C++ 版が ffprobe 相当の `avg_frame_rate` を四捨五入、Python 版は `int(cv2.CAP_PROP_FPS)`（29.97fps は 29 になる）。**VFR の動画は時刻がずれる**（[[exp-galleria-ffmpeg-measurement-and-delivery]] の「秒は pts でしか取れない」と同じ問題）
+- 時刻: `FrameData` の時刻は `1000 × フレーム番号 ÷ fps`。fps は C++ 版が ffprobe 相当の `avg_frame_rate` を四捨五入、Python 版は `int(cv2.CAP_PROP_FPS)`（29.97fps は 29 になる）。**VFR の動画は時刻がずれる**（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]] の「秒は pts でしか取れない」と同じ問題）
 
 ### 入力と出力
 
@@ -93,28 +93,28 @@ sources:
 - promo（速いカット・拍に合わせた光）で一番効く。talk はほぼ当たらない。embed をループで流すなら、ループの継ぎ目を含めるために **2 周つないだ動画**を検査する（WCAG の「ループさせて評価」。[[web-motion-wcag-2-2-motion-flash-vestibular]]）
 - Polis の OP 様式の「回想フラッシュ」（[[exp-polis-magi-op]]）も、レンダリングしたらすぐこれに掛けられる
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: 書き出した動画を 1 本渡すと、PASS / 警告 / 失敗と、失敗したフレームの時刻が出る。公開前の機械の足切り（[[experience-lessons-2026-11]] の「機械の QA は足切り」）。効く型: promo（主）、embed（ループ）
-- **機械**: galleria WSL（Python 版）。C++ 版は galleria WSL か Windows（Visual Studio）。Mac でも Python 版は動くはず（推測）
+- **機械**: ゲーミング PC の WSL（Python 版）。C++ 版はゲーミング PC の WSL か Windows（Visual Studio）。Mac でも Python 版は動くはず（推測）
 - **入れるもの**: `iris-pse-detection` 1.1.2（PyPI、2026-01-22）＋ numpy・opencv-python・scipy。GPU 不要。費用 0、アカウント不要。MIT（元の IRIS は BSD-3）
 - **成熟度**: 元の IRIS は 2025-01 から更新なし。Python 版は 2026-01 に一日で出た個人の移植で、使用例・検証の記録は見つけていない
-- **素材**: 公開した動画をダウンロードしない。**書き出し元の mp4** を使う。アゲアゲ版は sutra-videos の `output/` 配下（Mac の `~/sutra-videos`。ファイル名は未確認。`output/<slug>-<edition>/` の決まり（[[exp-sutra-videos-overview]]）から `output/hannya-shingyo-hype*/` の中と推測）。galleria の作業場の `sutra-videos` には生成物が無いかもしれない（`build/` は gitignore）。無ければ Mac から scp で渡す。galleria で作り直す（`make_sutra_hype.py`）のは、ヒラギノ W9（macOS のフォント）を使うので避ける
+- **素材**: 公開した動画をダウンロードしない。**書き出し元の mp4** を使う。アゲアゲ版は sutra-videos の `output/` 配下（Mac の `~/sutra-videos`。ファイル名は未確認。`output/<slug>-<edition>/` の決まり（[[exp-sutra-videos-overview]]）から `output/hannya-shingyo-hype*/` の中と推測）。GPU を積んだ Windows のゲーミング PC の作業場の `sutra-videos` には生成物が無いかもしれない（`build/` は gitignore）。無ければ Mac から scp で渡す。ゲーミング PC で作り直す（`make_sutra_hype.py`）のは、ヒラギノ W9（macOS のフォント）を使うので避ける
 
 ### 最小の手順（般若心経アゲアゲ版の R3 を測る）
 
 ```bash
-# galleria WSL
+# ゲーミング PC の WSL
 mkdir -p ~/video-tools-trial/iris && cd ~/video-tools-trial/iris
 uv venv && . .venv/bin/activate
 uv pip install iris-pse-detection==1.1.2
 # 書き出し元の mp4 を置く（Mac から。ファイル名は手元で確かめる）
-#   Mac: scp ~/sutra-videos/output/<アゲアゲ版のディレクトリ>/<動画>.mp4 galleria:~/video-tools-trial/iris/hype.mp4
+#   Mac: scp ~/sutra-videos/output/<アゲアゲ版のディレクトリ>/<動画>.mp4 <ゲーミングPC>:~/video-tools-trial/iris/hype.mp4
 ffprobe -v error -show_entries stream=r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 hype.mp4
 iris hype.mp4 -j -o results/ ; echo "exit=$?"
 ```
 
-- `ffprobe` で `r_frame_rate` と `avg_frame_rate` が両方 30/1 なら CFR。食い違えば先に `ffmpeg -i hype.mp4 -vf fps=30 -c:v libx264 -crf 12 -an hype_cfr.mp4` で CFR にしてから測る（[[exp-galleria-ffmpeg-measurement-and-delivery]]）
+- `ffprobe` で `r_frame_rate` と `avg_frame_rate` が両方 30/1 なら CFR。食い違えば先に `ffmpeg -i hype.mp4 -vf fps=30 -c:v libx264 -crf 12 -an hype_cfr.mp4` で CFR にしてから測る（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）
 - 秒ごとにまとめる（R3 の区間を見るため。スクリプトは別ディレクトリに置き `python3 -I` で回す）:
 
 ```bash

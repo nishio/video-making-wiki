@@ -62,13 +62,13 @@ sources:
 - **「カーソルを録らずにデータで持つ」が、この種のアプリの核**。Playwright の showActions（[[web-means-capture-playwright-screencast]]）が録画の中にカーソルを描き込むのとは逆で、録った後に直せる。OSS の代替（OpenScreen の `--cursor editable-overlay`、screenstudio-alt の events-log）も同じ設計を取っている
 - **自動ズームの根拠はクリックだけ**。Screen Studio 自身が「クリックの無い所では寄らない」と書く。Playwright で CDP から操作すると OS のクリックが起きないので（推測）、Screen Studio の自動ズームは効かない。台本で動かすなら、寄る位置は台本の側から渡すしかない（[[web-means-capture-ffmpeg-zoompan-screenstudio-alt]]）
 - **「ループ用にカーソルを初めの位置に戻す」「止まっているカーソルを隠す」は embed（流しっぱなし）に効く**。会場で繰り返し流す 10〜20 秒のループを、継ぎ目でカーソルが飛ばずに作れる。howseen の「ループの継ぎ目を位置と速度の両方で確かめる」（[[web-opus-howseen-claude-motion-design]]）と同じ問題への、アプリ側の答え
-- **西尾の機械では Mac でしか使えない**。galleria（Windows）での自動ズームは OpenScreen・Recordly・FocuSee・Cap（[[web-means-capture-cap]]）から選ぶ
+- **西尾の機械では Mac でしか使えない**。ゲーミング PC（Windows）での自動ズームは OpenScreen・Recordly・FocuSee・Cap（[[web-means-capture-cap]]）から選ぶ
 - 手で操作して撮る方式なので、台本どおりの再現性はない。撮り直すと毎回カーソルの道筋が変わる。「作品が変わったら撮り直す」promo には、操作を台本にする Playwright・VHS のほうが向く（[[web-promo2-vhs-shot-scraper-demos-as-code]]）。Screen Studio が向くのは、手で触って見せたい一回きりのデモ（デスクトップアプリ、iPhone のミラーリング）
 
 ## 着手の仕方（未検証。Mac で確かめる）
 
 - **表現できるようになること**: 手で操作した画面収録に、クリック位置への滑らかなズーム、平滑化したカーソル、背景と枠、カメラの重ねを、録った後の編集で付ける。効く型: promo（作品の実画面）、embed（ループ）、talk（話し手のカメラ付き）
-- **機械**: Mac（Apple Silicon の MacBook）。galleria では使えない
+- **機械**: Mac（Apple Silicon の MacBook）。GPU を積んだ Windows のゲーミング PC では使えない
 - **入れるもの・費用**: Screen Studio の現行版（サイトの Download for Mac）。**要: 費用（月 $29 か年 $108）とアカウント（購入のメール）**。西尾が決める。利用規約（Terms of Service）は読んでいない。撮った動画の商用利用の制限の記述は、読んだページには無かった
 - **成熟度**: changelog の先頭が 4.1（3.0.0 → 4.1）。開発は続いている
 - **最小の手順**: 公式ガイドの順（GUI）: 権限（画面収録・アクセシビリティ）を許可 → New Recording でウィンドウを選ぶ → 操作 → 停止 → タイムラインの Zoom を Auto のまま確認 → Export で MP4・1080p・30fps（X に出すなら 30fps。[[web-x-video-ads-best-practices]]）

@@ -57,10 +57,10 @@ OpenAI と Anthropic の公式 API ドキュメント（ガイド・モデルペ
 - **日本語の画面文字は OpenAI 自身が弱いと書いている**: 西尾の動画は日本語の字幕・ラベルが多い（[[exp-qualia-video]]、[[exp-words-as-public-goods-video]]）。OpenAI で字幕の読み取りを批評させるのは公式の注意書きに反する使い方。Claude の docs には言語の注意書きは無い（できるとも書いていない）
 - **音は別の道具で**: 読み・聞き違いの確認は、OpenAI なら `gpt-audio-1.5`、または文字起こし（Whisper 系）で台本と照合する。round 2 の作り手のやり方（TTS を文字起こしして読みを照合）と同じ。声の質・BGM の釣り合いを判定できるとは、どちらの docs も書いていない（音の判定の実測は [[web-means-critic-omni-judge-audiojudge]]）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: いまの Claude Code の制作ループの中で、コマから批評させる段を「作る者と別のエージェント」に分ける（howseen の §9c の形、[[web-opus-howseen-claude-motion-design]]）。API キーなしで、Claude Code の中だけで始められる。型: talk・embed（静止の多い画面）に向く。promo の動きの評価には向かない
-- **機械**: galleria WSL（ffmpeg で切り出し）→ Claude Code（Mac か galleria の Claude Code）が画像を読む。入れるもの: なし（ffmpeg は既にある）。費用: Claude Code の枠の中。OpenAI を使うなら **要: API キー・費用（西尾が決める）**
+- **機械**: ゲーミング PC の WSL（ffmpeg で切り出し）→ Claude Code（Mac か GPU を積んだ Windows のゲーミング PC の Claude Code）が画像を読む。入れるもの: なし（ffmpeg は既にある）。費用: Claude Code の枠の中。OpenAI を使うなら **要: API キー・費用（西尾が決める）**
 - **成熟度**: 画像入力は両社とも安定（Claude は「stable」と表示）。動画入力は両社とも無い
 - **最小の手順**（WSL。ffmpeg のフィルタは一般的な書き方で、このページの提案）:
   ```bash

@@ -68,7 +68,7 @@ sources:
 | 60fps で書き出し | Apple のプレビューは 30fps まで、X のウェブは 40fps まで | 出す場所ごとに確認 |
 | 現在位置を橙だけで強調（[[exp-sutra-sync-subtitles]]） | WCAG 1.4.1、CUD | 色だけの強調に当たりうる。未計算 |
 | LT で新概念を終盤に入れない（[[exp-lt-20260909]]） | Duarte の sparkline は最後に「新しい至福」を描く | 型の違い。両方残す |
-| exp-galleria-local-video-generation の価格・VRAM の二次情報 | 公式（2026-11-09） | 古い。exp 側に Updates を足した |
+| exp-gaming-pc-local-video-generation の価格・VRAM の二次情報 | 公式（2026-11-09） | 古い。exp 側に Updates を足した |
 
 ## 次に調べること・すること
 

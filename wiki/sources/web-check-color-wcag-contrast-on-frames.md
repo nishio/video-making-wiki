@@ -50,10 +50,10 @@ sources:
 - **型ごと**: promo は文字が背景の映像に重なる（粒子・写真の上の字）ことが多く、(b) の対象。talk の字幕帯（[[exp-qualia-video]] の字幕）は帯の色が決まっていれば (a) で済む。embed は会場のプロジェクタで黒が浮き、コントラストが下がる（推測。測った例は wiki に無い）ので、基準より余裕を持たせる側
 - 縁取り（stroke）・影で文字を立たせる作りは、Understanding の規則で「細い縁取りは文字の色として測る」。粒子の上の白文字に黒の細い縁を付けたなら、縁の黒と背景で測る
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 背景が動く上の文字（promo）や字幕帯（talk）の読みやすさを、数字で場面ごとに洗い出す（any）
-- **機械・入れるもの**: galleria WSL。ffmpeg と Python（`uv run --with pillow --with numpy` で一時環境。Pillow は MIT-CMU 系、numpy は BSD。費用・アカウントなし）。道具を新しく入れずに書ける規模
+- **機械・入れるもの**: ゲーミング PC の WSL。ffmpeg と Python（`uv run --with pillow --with numpy` で一時環境。Pillow は MIT-CMU 系、numpy は BSD。費用・アカウントなし）。道具を新しく入れずに書ける規模
 - **成熟度**: 式は WCAG 2.0（2008）から同じ（閾値の表記だけ 2021-05 に修正）
 - **最小の手順**:
   1. 確かめたい秒のコマを PNG で抜く（HTML の作り方なら `node capture.mjs stills <秒>` の PNG がそのまま使える。符号化前の画素なので (a) に近い）:

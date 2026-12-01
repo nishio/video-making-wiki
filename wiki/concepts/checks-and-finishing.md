@@ -10,14 +10,14 @@ sources:
   - web-check-color-*.md（3）
   - web-check-spec-*.md（4）
   - web-means-critic-*.md
-  - exp-html-capture-pipeline.md、exp-sutra-hype-editions.md、exp-galleria-ffmpeg-measurement-and-delivery.md
+  - exp-html-capture-pipeline.md、exp-sutra-hype-editions.md、exp-gaming-pc-ffmpeg-measurement-and-delivery.md
 ---
 
 # 検査と仕上げ
 
 表現手段の一覧は [[expression-means]]、明日からやることは [[ready-to-start-2026-11-10]]。
 
-**読み方**: 手順はどれも各ページの「着手の仕方」の要約で、**未検証（galleria で確かめる）**。CyEC2 では何も入れず、何も動かしていない。
+**読み方**: 手順はどれも各ページの「着手の仕方」の要約で、**未検証（GPU を積んだ Windows のゲーミング PC で確かめる）**。会社の AWS EC2（Ubuntu・aarch64・GPU なし）では何も入れず、何も動かしていない。
 
 ## 一覧
 
@@ -33,7 +33,7 @@ sources:
 | コントラスト | WCAG 2.2 の相対輝度の式で、描画の指定色かコマの画素から計算する | 文字と背景のコントラスト比 | canvas の文字は Lighthouse・DevTools で測れない（推論） | [[web-check-color-wcag-contrast-on-frames]] |
 | 色覚 | DaltonLens（Brettel・Viénot・Machado）、Puppeteer の `emulateVisionDeficiency` | 色だけで区別していないか | Chrome は Machado の行列を使うが、2 色覚には Brettel・Viénot の方が当事者の評価が良かった（DaltonLens の 2021 の追記）。Puppeteer の模擬は `page.screenshot` にだけ乗り、`toDataURL` には乗らない（推論） | [[web-check-color-cvd-simulation-daltonlens-machado-chrome]] |
 | 色域・札 | ffprobe の color_space、signalstats の BRNG、limiter | BT.709 の札、範囲外の画素 | ネット動画で効くのは範囲より札（YouTube は札が無ければ BT.709 とみなす） | [[web-check-color-ffmpeg-signalstats-limiter-ebu-r103]] |
-| 見渡す | ffmpeg の select・fps・tile・drawtext（`%{pts\:hms}`、`%{n}`） | 全編を数枚で見る（人にも批評役のモデルにも渡せる） | 場面転換の閾値は動きの多い素材で効かない（[[exp-galleria-ffmpeg-measurement-and-delivery]]）。等間隔を主にする | [[web-check-spec-ffmpeg-contact-sheet-select-tile-drawtext]] |
+| 見渡す | ffmpeg の select・fps・tile・drawtext（`%{pts\:hms}`、`%{n}`） | 全編を数枚で見る（人にも批評役のモデルにも渡せる） | 場面転換の閾値は動きの多い素材で効かない（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）。等間隔を主にする | [[web-check-spec-ffmpeg-contact-sheet-select-tile-drawtext]] |
 | 止まり | ffmpeg の freezedetect | 2 秒以上止まった所 | — | [[web-nonscreen-cell-iop-nejm-video-abstract-guides]] の「2 秒以上止めない」に使う（担当の案） |
 | 中身が伝わるか | 批評役のモデル（Gemini の動画入力、ローカルの Qwen3-VL） | ナレーションの事実の誤り、分かりにくい時刻 | 点数は人と合わない。同期・停止・閃光は拾えない | [[expression-means]] の批評役の節 |
 
@@ -100,7 +100,7 @@ sources:
 
 - IRIS が画面の一部の閃光を見逃すかは、ソースを読んだ解釈にすぎない。合成動画で確かめるまでは、自前の近似と並べて読む。
 - 西尾の動画の色・コントラストは、描画コードの指定色から計算できるはずだが、まだしていない（[[exp-sutra-sync-subtitles]] の橙だけの強調も、[[design-fundamentals]] で未計算のまま）。
-- ffmpeg が RGB の PNG を yuv420p にするときの既定の行列は、文書に書かれていない。galleria で ffprobe の color_space を見れば分かる。
+- ffmpeg が RGB の PNG を yuv420p にするときの既定の行列は、文書に書かれていない。ゲーミング PC で ffprobe の color_space を見れば分かる。
 - 日本語字幕の速さの研究は 1 本だけで、人数が少ない。
 - 批評役のモデルと機械の検査の役割分担（どちらに何を任せるか）は、両方を回してみるまで決まらない。
 

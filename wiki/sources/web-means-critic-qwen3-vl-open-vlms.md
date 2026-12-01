@@ -1,6 +1,6 @@
 ---
 type: source
-summary: galleria（RTX 5080 16GB）で動かせる公開の映像理解モデルのモデルカード（2026-11-09 時点）。Qwen3-VL-8B は GGUF の Q8_0（8.71GB）＋ビジョン部（1.16GB）で llama.cpp から画像（コマ・コンタクトシート）を読ませられる。動画をそのまま入れるなら transformers / vLLM で FP8 版（10.6GB）。新しい Qwen3.8-27B・Qwen3.6 は画像と動画を受けるが 16GB には量子化なしで載らない。InternVL3.5・VideoLLaMA3 も Apache-2.0。どれも音声は入らない
+summary: ゲーミング PC（RTX 5080 16GB）で動かせる公開の映像理解モデルのモデルカード（2026-11-09 時点）。Qwen3-VL-8B は GGUF の Q8_0（8.71GB）＋ビジョン部（1.16GB）で llama.cpp から画像（コマ・コンタクトシート）を読ませられる。動画をそのまま入れるなら transformers / vLLM で FP8 版（10.6GB）。新しい Qwen3.8-27B・Qwen3.6 は画像と動画を受けるが 16GB には量子化なしで載らない。InternVL3.5・VideoLLaMA3 も Apache-2.0。どれも音声は入らない
 video_types: [promo, talk, embed]
 url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct
 author: Qwen チーム（Alibaba）／OpenGVLab（Shanghai AI Lab）／DAMO-NLP-SG（Alibaba DAMO）
@@ -19,11 +19,11 @@ sources:
   - https://arxiv.org/abs/2511.18102 （SPOTLIGHT、Qwen3-VL と Gemini 2.5 Pro の比較の数字だけ）
 ---
 
-# galleria で動かせる公開の映像理解モデル（Qwen3-VL ほか）
+# ゲーミング PC で動かせる公開の映像理解モデル（Qwen3-VL ほか）
 
 ## 何の文献か
 
-Hugging Face のモデルカード（README）とファイル一覧、llama.cpp のリリースページ。2026-11-09 に取得。性能の数字はモデルの作り手の自己申告で、批評役としての精度を測ったものではない。批評に近い課題で第三者が測った数字は SPOTLIGHT（[[web-means-critic-video-bench-spotlight]]）から 1 つだけ引く。**どのモデルもダウンロード・実行していない**（CyEC2 では動かさない決まり）。
+Hugging Face のモデルカード（README）とファイル一覧、llama.cpp のリリースページ。2026-11-09 に取得。性能の数字はモデルの作り手の自己申告で、批評役としての精度を測ったものではない。批評に近い課題で第三者が測った数字は SPOTLIGHT（[[web-means-critic-video-bench-spotlight]]）から 1 つだけ引く。**どのモデルもダウンロード・実行していない**（Ubuntu・aarch64・GPU なしの会社の AWS EC2 では動かさない決まり）。
 
 ## 書いてあること
 
@@ -55,16 +55,16 @@ AI 生成動画 600 本（Veo 3・Seedance・LTX-2）の誤り 1,604 個を、�
 
 ## この wiki への含意
 
-- **galleria で今日すぐ使える形は「コマを画像で見せる」**: llama.cpp ＋ Qwen3-VL-8B の Q8_0（約 10GB）は 16GB に収まり、Windows のビルド済みバイナリで動く見込み。これは Claude にコンタクトシートを見せるのと同じ形（[[web-means-critic-openai-claude-vision-docs]]）を、外に出さずにローカルでやるもの。未公開の作品・第三者の写る素材を API に出せないときの逃げ道になる
+- **GPU を積んだ Windows のゲーミング PC で今日すぐ使える形は「コマを画像で見せる」**: llama.cpp ＋ Qwen3-VL-8B の Q8_0（約 10GB）は 16GB に収まり、Windows のビルド済みバイナリで動く見込み。これは Claude にコンタクトシートを見せるのと同じ形（[[web-means-critic-openai-claude-vision-docs]]）を、外に出さずにローカルでやるもの。未公開の作品・第三者の写る素材を API に出せないときの逃げ道になる
 - **動画として入れる（時間の情報も使う）のは transformers / vLLM の道**: FP8 版 10.6GB は載る見込みだが、動画のトークンでさらに増える（量は未確認）。WSL の CUDA と RTX 50 系での vLLM の対応は、今回確かめていない
 - **ローカルの小さいモデルは「聞き方」で補う**: SPOTLIGHT では、誤りの種類ごとに分けて聞くだけで 8B が Gemini 2.5 Pro の zero-shot に並んだ。西尾の批評でいえば「要旨を一文で」「字幕と読み上げの食い違い」「画面の文字の読みにくさ」「1 秒を超えて止まる所」を 1 回ずつ別に聞く形になる（このページの応用案、未検証）。それでも人の半分
-- **音は入らない**: どのモデルも映像だけ。読み・声・BGM は別に（文字起こしで台本と照合、[[exp-galleria-tts-and-singing]] の運用）
+- **音は入らない**: どのモデルも映像だけ。読み・声・BGM は別に（文字起こしで台本と照合、[[exp-gaming-pc-tts-and-singing]] の運用）
 - 型: talk（[[exp-qualia-video]] のような静止の多い画面）はコマの画像で十分に近い。promo（[[exp-polis-magi-op]]）の動きの良し悪しは、コマの画像ではほぼ見えない
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: 外部に出さずに、ローカルの視覚モデルにコマ（またはコンタクトシート）から要旨・分かりにくさ・字幕の読みにくさを指摘させる。型: talk・embed（静止の多い画面）
-- **機械**: galleria Windows（llama.cpp のビルド済み CUDA 版）。**GPU 要・VRAM の見込み 10〜12GB（根拠: 公式の GGUF のファイルサイズ 8.71＋1.16GB に、コンテキストの分を足した推測）**
+- **機械**: ゲーミング PC の Windows（llama.cpp のビルド済み CUDA 版）。**GPU 要・VRAM の見込み 10〜12GB（根拠: 公式の GGUF のファイルサイズ 8.71＋1.16GB に、コンテキストの分を足した推測）**
 - 入れるもの: llama.cpp b12110 以後の Windows 用 CUDA 版、`Qwen3VL-8B-Instruct-Q8_0.gguf` と `mmproj-Qwen3VL-8B-Instruct-F16.gguf`（約 10GB のダウンロード）。費用なし、アカウント不要（Hugging Face からの取得はアカウントなしで可能な見込み）。ライセンス Apache-2.0
 - **成熟度**: Qwen3-VL は 2025-10 公開・2026-04 に関連モデル（Embedding・Reranker）の追加あり。llama.cpp は数日おきにリリース
 - **最小の手順**（Windows の PowerShell。llama.cpp のコマンドは GGUF のカードのとおり、問いの文とシートの作り方は提案）:

@@ -106,10 +106,10 @@ Free では Underlord・フィラー削除などは「Limited」。
 - **人に残る（公式がそう書いている）**: Edit for Clarity の結果の確認（Ignore として残るものを見て Remove／Discard を選ぶ）、フィラーの 1 件ずつの判断、Underlord の「regular check-ins」と出来の確認、生成物の適否・権利の確認（規約 8.4(d)「you are solely responsible for vetting」）
 - 実例で確かめたものはこの wiki に無い
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 英語の収録素材（英語の講演・英語ナレーションのデモ）を、文字起こしを消す操作と Underlord への会話で荒編集し、切り抜きと字幕を作る。日本語素材の編集には使えない（公式の記述）。日本語の動画の英語字幕・英語吹き替え版を作る用途は残る。効く型: talk（英語版）、promo（切り抜き）
-- **機械**: galleria Windows か Mac のデスクトップアプリ（ヘルプ「Download and install Descript」は macOS と Windows）、または Web 版。MCP は Claude Code から（どの機械でも。サーバーの URL は Descript の Settings → Descript MCP）
+- **機械**: ゲーミング PC の Windows か Mac のデスクトップアプリ（ヘルプ「Download and install Descript」は macOS と Windows）、または Web 版。MCP は Claude Code から（どの機械でも。サーバーの URL は Descript の Settings → Descript MCP）
 - **入れるもの・費用・アカウント**: **要: アカウント**。Free（60 分／月、720p、AI は Limited）で試せる。業務で使うなら Hobbyist $16〜（年払い）。**API トークン・MCP の接続は西尾が決める**。会社の素材を上げるなら、データ共有の設定（Profile → Share data with Descript）を切るかを先に決める
 - **成熟度**: Underlord は「Beta」と明記。ヘルプは 2026-11-06 にも更新されている
 - **最小の手順（GUI。推測で補った所あり）**:

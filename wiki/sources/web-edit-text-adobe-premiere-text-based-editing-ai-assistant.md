@@ -27,7 +27,7 @@ sources:
 ## 何の文献か
 
 - Adobe の Premiere（2026 年のヘルプでは製品名が「Adobe Premiere」。版は 26.0〜26.5）のヘルプページ群と、Adobe Community の公式告知（Community Manager の投稿、2026-06-23）
-- **helpx.adobe.com と adobe.com は CyEC2 からの取得が 403（Akamai の Access Denied）だった**。回避はせず、Internet Archive の保存版（各 URL の日付を sources に記載）で読んだ。保存版の日付より後の変更は反映されていない。Adobe の General Terms（素材の扱いの条文）と料金ページは保存版でも本文が JS で描画され読めなかった
+- **helpx.adobe.com と adobe.com は会社の AWS EC2（Ubuntu・aarch64・GPU なし）からの取得が 403（Akamai の Access Denied）だった**。回避はせず、Internet Archive の保存版（各 URL の日付を sources に記載）で読んだ。保存版の日付より後の変更は反映されていない。Adobe の General Terms（素材の扱いの条文）と料金ページは保存版でも本文が JS で描画され読めなかった
 - 2026-11-10〜12 に Adobe MAX 2026 がある（検索による。まだ開催前）。そこで発表される機能はこのページに入っていない
 
 ## 書いてあること
@@ -96,11 +96,11 @@ sources:
 - **人に残る（公式）**: AI Assistant は「leaving the creative judgment exactly where it belongs, with the editor」（告知の利用者の言葉を Adobe が引用）、出力は「fully editable」、許可モードで 1 手ずつ確認できる。Generative AI User Guidelines は「use your judgment when reviewing and validating generated outputs」。台本に沿った編集・版の作り分け・短縮（cut-downs）は AI Assistant の範囲外と告知が書く
 - 日本語のつなぎ言葉の検出は二次の記事（2023）でしか確かめられていない
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 日本語の講演・デモの録画を、文字起こしの上で切って荒つなぎし、つなぎ言葉と間を一括で消し、字幕を付ける。AI Assistant に素材の整理と荒つなぎを頼む。効く型: talk（講演の録画の短縮版）、promo（切り抜き）、embed（デモの短縮）
-- **機械**: galleria Windows（RTX 5080。Media Intelligence は GPU を使うと書く）または Mac。西尾の Mac には Premiere 25.0 の実績がある（[[exp-thinklet-reading-demo-video]]）。AI Assistant は **Premiere Pro (beta)** アプリで、Creative Cloud デスクトップから入れる（告知）
-- **入れるもの・費用・アカウント**: **要: Adobe アカウントと Premiere を含むプラン（西尾の Mac は契約がある可能性が高いが、galleria で使うかは西尾が決める）**。生成（Generative Extend・Generative Media Tool）は生成クレジットを使う。AI Assistant はベータ中は毎日の無料クレジット
+- **機械**: ゲーミング PC の Windows（RTX 5080。Media Intelligence は GPU を使うと書く）または Mac。西尾の Mac には Premiere 25.0 の実績がある（[[exp-thinklet-reading-demo-video]]）。AI Assistant は **Premiere Pro (beta)** アプリで、Creative Cloud デスクトップから入れる（告知）
+- **入れるもの・費用・アカウント**: **要: Adobe アカウントと Premiere を含むプラン（西尾の Mac は契約がある可能性が高いが、GPU を積んだ Windows のゲーミング PC で使うかは西尾が決める）**。生成（Generative Extend・Generative Media Tool）は生成クレジットを使う。AI Assistant はベータ中は毎日の無料クレジット
 - **成熟度**: Premiere 26.5（2026-09）。AI Assistant と Generative Media Tool はベータ
 - **最小の手順（GUI。メニュー名はヘルプと告知から。細部は推測）**:
   1. 新規プロジェクト → Import 画面右上の Import settings で「Automatic transcription」を入れ、Language を Japanese にして、日本語の 3〜5 分の録画を取り込む

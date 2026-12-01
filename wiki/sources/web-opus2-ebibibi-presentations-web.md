@@ -47,7 +47,7 @@ sources:
 ## この wiki への含意
 
 - **talk のもう一つの分担**: Opus 5.5 の流行の多くは「動画の全部（絵・声・音楽）を AI が描く」形だった（[[web-opus2-opus-5-5-explainer-posts-on-x]]）。このプラットフォームは「動くスライドを AI が Remotion で書き、語りと時間は人が持つ」形で、talk（解説プレゼン風）にそのまま当たる。西尾の LT（[[exp-lt-20260909]]）や 1 分解説シリーズ（[[exp-llm-wiki-explainer-series]]）の作り方の候補になる
-- **notes が台本を兼ねる**: スライドごとの話し言葉の notes は、[[exp-qualia-video]] の `script.json`（区間ごとに字幕用の caption と読み上げ用の narration）と同じ位置にある。違いは読み手が人であること。TTS の読み違いの問題（[[exp-galleria-tts-and-singing]]）は起きない代わりに、録音の手間が人に残る
+- **notes が台本を兼ねる**: スライドごとの話し言葉の notes は、[[exp-qualia-video]] の `script.json`（区間ごとに字幕用の caption と読み上げ用の narration）と同じ位置にある。違いは読み手が人であること。TTS の読み違いの問題（[[exp-gaming-pc-tts-and-singing]]）は起きない代わりに、録音の手間が人に残る
 - **「最初に答え」**: 作者の自己申告の視聴維持の改善は、[[talk]] の「冒頭で目的を示す」や [[exp-qualia-video]] の「冒頭 1 分で目的・失敗・見終わったらできること」と同じ向き。数字の根拠は公開されていない
 - **embed には当たらない**: スライドは話し手が送る前提で、流しっぱなしの動画ではない（[[embed]] の Updates の「流しっぱなしの前提」とは別）。ただし各スライドの中の Remotion のアニメ（`durationInFrames` を持つ）は、スライドの中で流しっぱなしになる数秒の部品で、embed を「スライドの中の短い動く部品」として作る一つの形と読める（推測）
 

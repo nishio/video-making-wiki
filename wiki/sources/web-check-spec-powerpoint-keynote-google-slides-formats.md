@@ -58,10 +58,10 @@ sources:
 - **字幕**: PowerPoint は動画に埋め込まれた字幕トラック、Keynote は macOS 26.4 以降で字幕。流しっぱなしの embed では、トラックの字幕を会場で表示させる操作に頼らず、焼き込みが確実（推論）
 - **音**: 3 つとも音量を下げる・消すことはできる（第 1 回のページ）。音量を揃えるのは書き出し時に（[[web-check-loudness-ffmpeg-loudnorm-ebur128]]）
 
-## 着手の仕方（未検証。Mac と galleria で確かめる）
+## 着手の仕方（未検証。Mac とゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: embed の動画を 3 つのソフトで確実に流れる形で渡す（embed）
-- **機械**: 書き出しは galleria WSL の ffmpeg。再生の確認は Mac（Keynote、PowerPoint for Mac）と、ブラウザ（Google Slides。要: Google アカウント、西尾が決めること）。galleria の Windows に PowerPoint があるかは未確認
+- **機械**: 書き出しはゲーミング PC の WSL の ffmpeg。再生の確認は Mac（Keynote、PowerPoint for Mac）と、ブラウザ（Google Slides。要: Google アカウント、西尾が決めること）。GPU を積んだ Windows のゲーミング PC の Windows に PowerPoint があるかは未確認
 - **最小の手順**:
   ```sh
   # embed 用の書き出し（1080p、H.264 High、AAC 48k、faststart、BT.709 の札。推測で組んだ設定）

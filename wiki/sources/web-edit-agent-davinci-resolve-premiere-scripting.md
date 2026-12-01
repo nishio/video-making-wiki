@@ -104,13 +104,13 @@ Blackmagic の一次資料（21.1 の release notes・Reference Manual）は今�
 
 - **Premiere で手編集した経験（[[exp-thinklet-reading-demo-video]]）をエージェントに渡す道は、今は Resolve の方が近い**: Resolve は Python で外から timeline を組め（Studio）、21.1 からは Claude Code をつなぐ MCP が Studio に組み込まれた。Premiere は UXP のプラグインを書いてプラグイン経由で話す形で、外からの API が無い。西尾の Premiere は 25.0（Mac）で、UXP の正式版（25.6）も OTIO（26.0）も無い版
 - **ただし外からの操作でなくてもよい**: LLM が OTIO を書き、人が手で読み込む（[[web-edit-agent-opentimelineio-edl-fcpxml]]）なら、Resolve 無料版・Premiere 26 のどちらでも API は要らない。API が要るのは「エージェントが自分で読み込み・書き出し・やり直しまで回す」とき
-- **headless の Resolve は galleria で回せる形**: `-nogui` で起動して Python で timeline を組み、Deliver で書き出す。ffmpeg だけの方式（[[web-edit-agent-moviepy-ffmpeg-concat]]）との違いは、出力が「編集ソフトで開ける timeline」として残ること
+- **headless の Resolve は GPU を積んだ Windows のゲーミング PC で回せる形**: `-nogui` で起動して Python で timeline を組み、Deliver で書き出す。ffmpeg だけの方式（[[web-edit-agent-moviepy-ffmpeg-concat]]）との違いは、出力が「編集ソフトで開ける timeline」として残ること
 - **CEP 前提のものは寿命が見えている**: Premiere の MCP の多くは CEP の橋（[[web-edit-agent-video-editing-mcp-servers]]）。Premiere では 2028-12 に既定で無効、2029-12 に同梱終了
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: LLM が書いた区間の一覧から、Resolve の timeline を API で組み、OTIO と mp4 で書き出す。効く型: promo・talk（収録の組み立て）
-- **機械**: galleria Windows（Resolve は Windows アプリ。WSL からは Windows の python.exe を呼ぶ形になる見込み、推測）。入れるもの: DaVinci Resolve 21（無料版で手の読み込み、Studio で API）。**要: Studio の購入 $236（西尾が決める）**。外部スクリプトの許可を Preferences > General > External scripting using = Local
+- **機械**: ゲーミング PC の Windows（Resolve は Windows アプリ。WSL からは Windows の python.exe を呼ぶ形になる見込み、推測）。入れるもの: DaVinci Resolve 21（無料版で手の読み込み、Studio で API）。**要: Studio の購入 $236（西尾が決める）**。外部スクリプトの許可を Preferences > General > External scripting using = Local
 - **別の道（Studio 21.1 以上）**: File > Setup AI Assistants で Claude Code を組み込みの MCP につなぎ、「cuts.json の区間で timeline を作って」と頼む（業界誌の記述による。手順は manual で確かめる）。下の Python は、MCP に頼らず再現できる形を残すための版
 - **成熟度**: README は 21.0.4（2026-07-24）。21.1 で無料版の Python が外れたという報告。Studio なら API は 15 系から続く
 - **最小の手順**（Windows の PowerShell。README の環境変数と例を元にし、clipInfo の組み方は README の表から。区間はコマ数）:

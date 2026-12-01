@@ -1,20 +1,20 @@
 ---
 type: source
-summary: galleria で試したナレーション用 TTS（SAPI、AivisSpeech、VOICEVOX の C API、Irodori-TTS v4.1-Small と v4-Large）と歌声合成（SoulX-Singer、終了）の実測と判断。話者を固定するのは参照音声だけ、license で在庫が二分される、機械の数値は耳の判定の代わりにならない
+summary: ゲーミング PC で試したナレーション用 TTS（SAPI、AivisSpeech、VOICEVOX の C API、Irodori-TTS v4.1-Small と v4-Large）と歌声合成（SoulX-Singer、終了）の実測と判断。話者を固定するのは参照音声だけ、license で在庫が二分される、機械の数値は耳の判定の代わりにならない
 video_types: [any]
 sources:
-  - galleria-wiki wiki/qualia-san-explainer-video-pilot.md（音声の節）
-  - galleria-wiki wiki/local-expressive-audio-synthesis.md
-  - galleria-wiki wiki/voice-reference-conditioning.md
-  - galleria-wiki wiki/irodori-tts-runtime-api.md
-  - galleria-wiki wiki/irodori-tts-v4-large.md
-  - galleria-wiki wiki/voicevox-offline-c-api.md
-  - galleria-wiki wiki/soulx-singer-english-singing.md
-  - galleria-wiki wiki/gemini-3-8-flash-tts.md、wiki/ai-voice-rights.md、wiki/ai-music-generation-rights.md
-  - galleria-wiki の raw（ページ内の出典表記）: 2026-08-12-qualia-san-explainer-video-tts-feedback-followup.md、2026-08-12-aivisspeech-license-review.md、2026-09-08-irodori-speaker-reference.md、2026-09-15-easy-irodori-tts-colab-notebook.md、2026-09-15-cosyvoice-and-seed-vc-retired.md、2026-09-26-voicevox-offline-c-api.md、2026-09-30-irodori-tts-v4-large-local-run.md、2026-10-06-soulx-singer-english-singing-ended.md
+  - ゲーミング PC 側の wiki の wiki/qualia-san-explainer-video-pilot.md（音声の節）
+  - ゲーミング PC 側の wiki の wiki/local-expressive-audio-synthesis.md
+  - ゲーミング PC 側の wiki の wiki/voice-reference-conditioning.md
+  - ゲーミング PC 側の wiki の wiki/irodori-tts-runtime-api.md
+  - ゲーミング PC 側の wiki の wiki/irodori-tts-v4-large.md
+  - ゲーミング PC 側の wiki の wiki/voicevox-offline-c-api.md
+  - ゲーミング PC 側の wiki の wiki/soulx-singer-english-singing.md
+  - ゲーミング PC 側の wiki の wiki/gemini-3-8-flash-tts.md、wiki/ai-voice-rights.md、wiki/ai-music-generation-rights.md
+  - ゲーミング PC 側の wiki の raw（ページ内の出典表記）: 2026-08-12-qualia-san-explainer-video-tts-feedback-followup.md、2026-08-12-aivisspeech-license-review.md、2026-09-08-irodori-speaker-reference.md、2026-09-15-easy-irodori-tts-colab-notebook.md、2026-09-15-cosyvoice-and-seed-vc-retired.md、2026-09-26-voicevox-offline-c-api.md、2026-09-30-irodori-tts-v4-large-local-run.md、2026-10-06-soulx-singer-english-singing-ended.md
 ---
 
-# galleria での TTS と歌声合成（2026-08〜10）
+# ゲーミング PC での TTS と歌声合成（2026-08〜10）
 
 ## ナレーションに使ったもの（完成動画まで行ったもの）
 
@@ -50,8 +50,8 @@ VOICEVOX Engine 配布版 0.25.2 CPU に入っている core 0.16.2 の DLL を 
 - 条件の強さは `cfg_scale_text` / `cfg_scale_caption` / `cfg_scale_speaker` = 3.0 / 3.0 / 5.0 で回した。
 - **F0（声の高さ）の統計は話者が揃っているかの代わりにならなかった。** 同じ文を読んだ他の seed と比べる正規化で seed の順位は出たが、耳は「揃っていない」と判定した。採用も棄却も耳で決める。機械が確実に効くのはピーク飽和のような欠陥だけ。
 - 落とし穴: 中立の平文でも 16 本中 5 本が peak ≥ 0.98。参照は −16 dB に正規化されるので、飽和した本を束に入れると毒になる。SilentCipher の透かしは常に入り、無効化の flag が無い。
-- 長さは既定でモデルが予測する（`seconds=None`）。`duration_scale` 0.5〜1.5 で伸縮、秒数を手で与えることもできる。尺を timeline に合わせたいときに効く（galleria ではこの挙動を意識せずに 66 本を焼いていた）。
-- プログラムから回すなら `irodori_tts.inference_runtime` でモデルを常駐させ、`num_candidates` で 1 リクエストから複数本を焼ける。seed は呼び出し側で振って記録する（後で同じ声を取り出すため）。これは第三者の Colab ノートブックを読んだ記録で、galleria では未実行。
+- 長さは既定でモデルが予測する（`seconds=None`）。`duration_scale` 0.5〜1.5 で伸縮、秒数を手で与えることもできる。尺を timeline に合わせたいときに効く（GPU を積んだ Windows のゲーミング PC ではこの挙動を意識せずに 66 本を焼いていた）。
+- プログラムから回すなら `irodori_tts.inference_runtime` でモデルを常駐させ、`num_candidates` で 1 リクエストから複数本を焼ける。seed は呼び出し側で振って記録する（後で同じ声を取り出すため）。これは第三者の Colab ノートブックを読んだ記録で、ゲーミング PC では未実行。
 
 ### v4-Large（3.29B）は動いたが音は未聴（2026-09-30）
 
@@ -61,11 +61,11 @@ VOICEVOX Engine 配布版 0.25.2 CPU に入っている core 0.16.2 の DLL を 
 
 ## license で在庫が二分される
 
-配布物に載せるなら、選ぶ順は「音が良い順」ではなく「license が閉じている順」から始まる、と galleria-wiki は書いている。Irodori-TTS-v4.1-Small は MIT、v4-Large は Gemma 規約、VoxCPM 本体は Apache-2.0。声の権利は license とは別の層で、日本では 2026-08-07 公表の法務省の解釈指針（「肖像、声等の無断利用による民事責任の在り方に関する検討会」報告書）がある。線は「出力が本人の声に似ていないこと」で、galleria-wiki の実務上の結論は「**公開前に誰かの声に聞こえないかを人間が聴く関門を置く。似ていたら捨てる**」。参照の束で話者を固定するなら、束を作ったときに一度聴けばよい。（ai-voice-rights.md、voice-reference-conditioning.md）
+配布物に載せるなら、選ぶ順は「音が良い順」ではなく「license が閉じている順」から始まる、とゲーミング PC 側の wiki は書いている。Irodori-TTS-v4.1-Small は MIT、v4-Large は Gemma 規約、VoxCPM 本体は Apache-2.0。声の権利は license とは別の層で、日本では 2026-08-07 公表の法務省の解釈指針（「肖像、声等の無断利用による民事責任の在り方に関する検討会」報告書）がある。線は「出力が本人の声に似ていないこと」で、ゲーミング PC 側の wiki の実務上の結論は「**公開前に誰かの声に聞こえないかを人間が聴く関門を置く。似ていたら捨てる**」。参照の束で話者を固定するなら、束を作ったときに一度聴けばよい。（ai-voice-rights.md、voice-reference-conditioning.md）
 
 ## 歌声: SoulX-Singer で英語の歌（2026-10-03〜06、終了）
 
-galleria の別 project、polis-magi-op の英語の歌声に試した（制作の側から見た記録は [[exp-polis-magi-op]]）。
+ゲーミング PC の別 project、polis-magi-op の英語の歌声に試した（制作の側から見た記録は [[exp-polis-magi-op]]）。
 
 - 参照の声は VOICEVOX 波音リツに旋律を「ら・る・れ…」で歌わせて作った。SoulX-Singer は日本語の音素を持たないので、参照のメタデータは英語の音素で近似した（ら → L-AA1 など）。目標は MIDI の旋律に英語の歌詞を 1 音節 1 音で割り付け、行ごとに最大 6 回生成して Whisper の書き起こしと歌詞の一致で版を選んだ。RTX 5080、CUDA・fp16 で動いた。
 
@@ -81,12 +81,12 @@ galleria の別 project、polis-magi-op の英語の歌声に試した（制作�
 
 ## 楽曲（BGM・主題歌）
 
-galleria には楽曲生成の実行記録が無い。2026-09-04 の調査で、楽曲は実用的なローカルモデルが無く Suno / Udio / ElevenLabs Music など外部 platform に頼ることになり、選定の律速は音質ではなく規約と訴訟の状況だと整理した。「収益化する作品の楽曲は ElevenLabs Music を第一候補にする」「Suno/Udio は検証用の scratch に留める」（Suno は有料 plan でも自らを author と称するため）。「台詞は local、楽曲は hosted」という非対称を意識して素材台帳を分ける、とされている。（ai-music-generation-rights.md。外部情報の整理で、galleria での検証ではない）
+ゲーミング PC には楽曲生成の実行記録が無い。2026-09-04 の調査で、楽曲は実用的なローカルモデルが無く Suno / Udio / ElevenLabs Music など外部 platform に頼ることになり、選定の律速は音質ではなく規約と訴訟の状況だと整理した。「収益化する作品の楽曲は ElevenLabs Music を第一候補にする」「Suno/Udio は検証用の scratch に留める」（Suno は有料 plan でも自らを author と称するため）。「台詞は local、楽曲は hosted」という非対称を意識して素材台帳を分ける、とされている。（ai-music-generation-rights.md。外部情報の整理で、ゲーミング PC での検証ではない）
 
 ## その他（呼んでいない・使っていない）
 
 - Gemini 3.8 Flash TTS（2026-09-23 公開、hosted）: 単発の既定出力は 24 kHz・mono・16 bit WAV、全クリップに SynthID。公開仕様を読んだだけで API は呼んでいない。
-- 出力はどれも mono。動画の音を空間に置くなら、生成の外で決定論的に空間化する（オブジェクトベース）と galleria-wiki は書いている（spatial-audio-object-vs-ambisonics.md）。実測済みのサンプリングレートは一部のモデルだけで、48kHz で納めたいなら出力レートが天井になる。
+- 出力はどれも mono。動画の音を空間に置くなら、生成の外で決定論的に空間化する（オブジェクトベース）とゲーミング PC 側の wiki は書いている（spatial-audio-object-vs-ambisonics.md）。実測済みのサンプリングレートは一部のモデルだけで、48kHz で納めたいなら出力レートが天井になる。
 
 ## 再利用できる部品
 
@@ -109,7 +109,7 @@ galleria には楽曲生成の実行記録が無い。2026-09-04 の調査で、
 
 ### 2026-11-09 解説動画で AivisSpeech・VOICEVOX・Irodori を聞き比べた（[[exp-explainer-video-2026-11]]）
 
-- Open Questions の「AivisSpeech と耳で比べた記録も無い」への答え。台本 33 行を三つで焼いて西尾が比べ、まおを選んだ（「まおがいいな」）。Irodori は galleria の venv が torch 2.10.0+cpu で、CPU で 1 行 20〜80 秒、半数以上の行でピークが 1.0 に触れた
+- Open Questions の「AivisSpeech と耳で比べた記録も無い」への答え。台本 33 行を三つで焼いて西尾が比べ、まおを選んだ（「まおがいいな」）。Irodori はゲーミング PC の venv が torch 2.10.0+cpu で、CPU で 1 行 20〜80 秒、半数以上の行でピークが 1.0 に触れた
 - AivisSpeech のアクセント核（`accent`）の書き換えは F0 に効く。`moras[].pitch` は 0 で返り、一音ずつは指定できない。同じ入力でも波形は毎回変わる。句だけを切り出した query は 500 になる
 - 核の指定が反映されない語があった（エフエフエムペグ）
 

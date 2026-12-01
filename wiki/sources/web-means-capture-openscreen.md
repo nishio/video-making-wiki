@@ -50,10 +50,10 @@ sources:
 - **字幕は焼き込みのみ**: 学会の video preview は .srt の字幕ファイルを必須にしている（[[web-promo2-uist-chi-video-guides]]）。OpenScreen の字幕はそこには使えない
 - **ライセンスの点で Cap より始めやすい**: MIT で、元の作者が商用も無料と書いている（[[web-means-capture-cap]] は商用に有料のライセンス）。ただし開発中で形式が変わると明記しているので、プロジェクトの JSON を書くスクリプトは版を固定して使う
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **表現できるようになること**: 撮った画面録画（OpenScreen で撮っても、Playwright・OBS で撮っても）に、指定した時刻と位置への滑らかなズーム、背景と枠、カーソルの描き直しを、CLI だけで付けて書き出す。効く型: promo、embed
-- **機械**: galleria Windows（インストーラ版。Store 版は CLI に使えない）。Electron なので画面のあるセッションが要る（docs）
+- **機械**: ゲーミング PC の Windows（インストーラ版。Store 版は CLI に使えない）。Electron なので画面のあるセッションが要る（docs）
 - **入れるもの・費用**: OpenScreen v2.2.2（GitHub Releases の `Openscreen.Setup.2.2.2-x64.exe`）。費用 0、アカウント不要（README に記述なし）。MIT
 - **成熟度**: 引き継ぎ後 v2.x で活発（最終 push 2026-11-08）。project 形式と CLI は変わりうる、と作者が明記
 - **最小の手順（PowerShell）**:

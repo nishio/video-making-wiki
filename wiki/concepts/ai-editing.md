@@ -1,6 +1,6 @@
 ---
 type: concept
-summary: 西尾の言葉「動画編集をAIにさせる」の横断の整理（2026-11-09 時点）。撮った素材（画面収録・カメラ・講演の録画・既存の動画）の編集を AI に任せる方式を 5 つ（テキストで編集する道具、自動カットの OSS、長い動画からの切り抜き、LLM のエージェント、素材の中身を見る役）に分け、何を任せられるか・何が人に残るか・型への効き方・機械・費用・日本語・最小の始め方で並べた。どの方式も骨組みは「時刻付きの文字起こしを正にして、LLM は区間を選ぶ」で、研究とベンチマークではペース・筋・ショット選びが 2026 年秋でも人に及ばない。手順はすべて未検証（galleria で確かめる）
+summary: 西尾の言葉「動画編集をAIにさせる」の横断の整理（2026-11-09 時点）。撮った素材（画面収録・カメラ・講演の録画・既存の動画）の編集を AI に任せる方式を 5 つ（テキストで編集する道具、自動カットの OSS、長い動画からの切り抜き、LLM のエージェント、素材の中身を見る役）に分け、何を任せられるか・何が人に残るか・型への効き方・機械・費用・日本語・最小の始め方で並べた。どの方式も骨組みは「時刻付きの文字起こしを正にして、LLM は区間を選ぶ」で、研究とベンチマークではペース・筋・ショット選びが 2026 年秋でも人に及ばない。手順はすべて未検証（ゲーミング PC で確かめる）
 video_types: [promo, talk, embed]
 sources:
   - web-edit-text-*.md（5）
@@ -25,7 +25,7 @@ sources:
 - 素材の中身を見るモデルは、第 3 回の批評役のページ（[[web-means-critic-gemini-video-understanding]] など）にある。
 
 **読み方**:
-- 手順はどれも各ページの「着手の仕方」の要約で、**未検証（galleria で確かめる）**。CyEC2 では何も入れず、何も動かしていない。
+- 手順はどれも各ページの「着手の仕方」の要約で、**未検証（GPU を積んだ Windows のゲーミング PC で確かめる）**。EC2 では何も入れず、何も動かしていない。
 - 価格と規約は 2026-11-09 時点の公式ページによる。読めなかったものは各ページに書いてある。
 - 道具の「できる」は公式がそう書いているということで、確かめたものではない。実例で確かめられたことは、そうと分かるように書く。
 
@@ -55,11 +55,11 @@ sources:
 
 | 方式 | 何を AI に任せられるか（公式・作り手の記述） | 何が人に残るか | 効く型 | 機械 | 費用・アカウント | 出典 |
 |---|---|---|---|---|---|---|
-| テキストで編集する道具（Premiere・Resolve Studio・Descript・CapCut・Vrew） | 文字起こし、文字を消して映像を切る、フィラーと間の一括削除、台本からの荒つなぎ（IntelliScript）、切り抜きと縦化、字幕、リフレーム | 消す候補を 1 件ずつ見る判断、別テイクの選び直し、閾値、意味が保たれているかの確認 | talk（主）、promo | Mac（Premiere・FCP）、galleria Windows（Resolve）、クラウド（Descript・CapCut） | 有料が中心。Resolve Studio は $236 の表示、Premiere は契約、Descript は日本語に使えない | [[web-edit-text-adobe-premiere-text-based-editing-ai-assistant]]、[[web-edit-text-davinci-resolve-intelliscript-studio]]、[[web-edit-text-descript-underlord]]、[[web-edit-text-capcut-desktop-editpilot-terms]]、[[web-edit-text-final-cut-pro-vrew]] |
-| 自動カットの OSS（auto-editor・PySceneDetect・ffmpeg silencedetect） | 無音・動きの止まった所・黒コマの荒切り、場面の切れ目の一覧、Premiere・Resolve・FCP 用の XML や v3 JSON での受け渡し | 閾値と余白、残すべき「間」（デモの待ち・強調の溜め）、どの切れ目を使うか | talk（主）、素材の下ごしらえ | galleria WSL / Windows | 0 円、アカウント不要。auto-editor はキーなしだと 3200×1800 超の書き出しが縮む | [[web-edit-auto-auto-editor]]、[[web-edit-auto-pyscenedetect-unsilence-jumpcutter-silencedetect]] |
-| 長い動画からの切り抜き（OpusClip・Vizard・Klap・OSS の OpenShorts など） | 候補の区間の選択と点数、冒頭のフック、縦へのリフレーム、字幕、フィラーの検出 | 候補から選ぶこと、公開してよいか、上げてよい素材か | promo（主） | クラウド（商用）、galleria（OSS。Docker と LLM が要る） | OpusClip は Starter $15/月・Pro $29/月、無料は透かしあり。OSS は 0 円＋LLM の費用 | [[web-edit-auto-opusclip]]、[[web-edit-auto-vizard-klap-munch]]、[[web-edit-auto-openshorts-ai-youtube-shorts-generator-supoclip-autoclip]]、[[web-edit-auto-autoclip-what-drives-views-2026]] |
-| LLM のエージェント（OTIO・EDL・FCPXML、ffmpeg・MoviePy、Resolve・Premiere の API と MCP、video-use などの skill） | 区間の一覧を書く、timeline を組む、マーカー、書き出し、言いよどみと空白の削除、テイク選び、字幕、重ね、切れ目の自己点検 | 方針の承認（承認まで切らせない作り）、テイクの良し悪し、通しで見ること、ペースと筋 | talk、promo。embed は短いので手でも足りる | galleria WSL（エージェントと ffmpeg）＋ Windows の Resolve、Mac の Premiere 26 以上 | OTIO・ffmpeg は 0 円。Resolve の外部操作と MCP は Studio。video-use は ElevenLabs の API キー（10 分で約 $0.04） | [[web-edit-agent-opentimelineio-edl-fcpxml]]、[[web-edit-agent-moviepy-ffmpeg-concat]]、[[web-edit-agent-davinci-resolve-premiere-scripting]]、[[web-edit-agent-video-editing-mcp-servers]]、[[web-edit-agent-video-use-and-claude-code-editing-examples]] |
-| 素材の中身を見る役（Gemini・Qwen3-VL・文字起こし） | 使う区間の候補を秒の単位で挙げる、映っているものの検索 | 切る位置（語の境界に合わせる）。時刻の精度は公表されていない | 全部（下見） | クラウド（Gemini）、galleria（Qwen3-VL） | Gemini は API キー | [[web-edit-agent-gemini-scene-selection-timestamps]]、[[web-means-critic-gemini-video-understanding]]、[[web-means-critic-qwen3-vl-open-vlms]] |
+| テキストで編集する道具（Premiere・Resolve Studio・Descript・CapCut・Vrew） | 文字起こし、文字を消して映像を切る、フィラーと間の一括削除、台本からの荒つなぎ（IntelliScript）、切り抜きと縦化、字幕、リフレーム | 消す候補を 1 件ずつ見る判断、別テイクの選び直し、閾値、意味が保たれているかの確認 | talk（主）、promo | Mac（Premiere・FCP）、ゲーミング PC の Windows（Resolve）、クラウド（Descript・CapCut） | 有料が中心。Resolve Studio は $236 の表示、Premiere は契約、Descript は日本語に使えない | [[web-edit-text-adobe-premiere-text-based-editing-ai-assistant]]、[[web-edit-text-davinci-resolve-intelliscript-studio]]、[[web-edit-text-descript-underlord]]、[[web-edit-text-capcut-desktop-editpilot-terms]]、[[web-edit-text-final-cut-pro-vrew]] |
+| 自動カットの OSS（auto-editor・PySceneDetect・ffmpeg silencedetect） | 無音・動きの止まった所・黒コマの荒切り、場面の切れ目の一覧、Premiere・Resolve・FCP 用の XML や v3 JSON での受け渡し | 閾値と余白、残すべき「間」（デモの待ち・強調の溜め）、どの切れ目を使うか | talk（主）、素材の下ごしらえ | ゲーミング PC の WSL / Windows | 0 円、アカウント不要。auto-editor はキーなしだと 3200×1800 超の書き出しが縮む | [[web-edit-auto-auto-editor]]、[[web-edit-auto-pyscenedetect-unsilence-jumpcutter-silencedetect]] |
+| 長い動画からの切り抜き（OpusClip・Vizard・Klap・OSS の OpenShorts など） | 候補の区間の選択と点数、冒頭のフック、縦へのリフレーム、字幕、フィラーの検出 | 候補から選ぶこと、公開してよいか、上げてよい素材か | promo（主） | クラウド（商用）、ゲーミング PC（OSS。Docker と LLM が要る） | OpusClip は Starter $15/月・Pro $29/月、無料は透かしあり。OSS は 0 円＋LLM の費用 | [[web-edit-auto-opusclip]]、[[web-edit-auto-vizard-klap-munch]]、[[web-edit-auto-openshorts-ai-youtube-shorts-generator-supoclip-autoclip]]、[[web-edit-auto-autoclip-what-drives-views-2026]] |
+| LLM のエージェント（OTIO・EDL・FCPXML、ffmpeg・MoviePy、Resolve・Premiere の API と MCP、video-use などの skill） | 区間の一覧を書く、timeline を組む、マーカー、書き出し、言いよどみと空白の削除、テイク選び、字幕、重ね、切れ目の自己点検 | 方針の承認（承認まで切らせない作り）、テイクの良し悪し、通しで見ること、ペースと筋 | talk、promo。embed は短いので手でも足りる | ゲーミング PC の WSL（エージェントと ffmpeg）＋ Windows の Resolve、Mac の Premiere 26 以上 | OTIO・ffmpeg は 0 円。Resolve の外部操作と MCP は Studio。video-use は ElevenLabs の API キー（10 分で約 $0.04） | [[web-edit-agent-opentimelineio-edl-fcpxml]]、[[web-edit-agent-moviepy-ffmpeg-concat]]、[[web-edit-agent-davinci-resolve-premiere-scripting]]、[[web-edit-agent-video-editing-mcp-servers]]、[[web-edit-agent-video-use-and-claude-code-editing-examples]] |
+| 素材の中身を見る役（Gemini・Qwen3-VL・文字起こし） | 使う区間の候補を秒の単位で挙げる、映っているものの検索 | 切る位置（語の境界に合わせる）。時刻の精度は公表されていない | 全部（下見） | クラウド（Gemini）、ゲーミング PC（Qwen3-VL） | Gemini は API キー | [[web-edit-agent-gemini-scene-selection-timestamps]]、[[web-means-critic-gemini-video-understanding]]、[[web-means-critic-qwen3-vl-open-vlms]] |
 
 ## 方式ごとの要点
 
@@ -189,20 +189,20 @@ sources:
   - 規約で素材の扱いが重いのは CapCut（日本は sponsored content の節が外れていない）と Descript（永続で取り消せないライセンス、学習は opt-out）。
   - 会社の素材を送るかどうかは、西尾が決めること。
 
-## 最小の始め方（未検証。galleria で確かめる）
+## 最小の始め方（未検証。ゲーミング PC で確かめる）
 
 効く順の候補。詳しい手順は各ページにある。
-1. **auto-editor で講演の録画を荒切りし、Premiere の XML まで出す**（talk。galleria WSL、0 円）。
+1. **auto-editor で講演の録画を荒切りし、Premiere の XML まで出す**（talk。ゲーミング PC の WSL、0 円）。
    - 試験素材（2 秒鳴って 2 秒黙る、を 20 秒）で `./auto-editor test.mp4 -o test_cut.mp4` と `--export premiere` を回す。
    - 確かめ方: 尺が約 11.8 秒になり、XML にクリップが 5 つ並ぶ（計算の見込み）。
    - 本番の素材では、切った側だけを書き出して、残すべき間が入っていないか人が見る（[[web-edit-auto-auto-editor]]）。
-2. **LLM が書いた区間の JSON から OTIO を作り、Resolve の無料版で開く**（promo・talk。galleria WSL＋Windows、`OpenTimelineIO-Plugins==0.18.1`、0 円）。
+2. **LLM が書いた区間の JSON から OTIO を作り、Resolve の無料版で開く**（promo・talk。ゲーミング PC の WSL＋Windows、`OpenTimelineIO-Plugins==0.18.1`、0 円）。
    - 確かめ方: Resolve に読み込んだクリップ数と In/Out が JSON と合う（[[web-edit-agent-opentimelineio-edl-fcpxml]]）。
 3. **Claude Code に録画を詰めさせる**（talk）。
    - キーなしの道: ffmpeg-skill か video-editing-skill（faster-whisper）。
    - キーありの道: video-use（ElevenLabs の API キーが要る。西尾が決める）。
    - 確かめ方: 方針を出して承認を待つこと、EDL の尺と書き出しの尺が 1 コマ以内で合うこと、切れ目の点検画像が出ること、日本語で単語の時刻が効いているか（[[web-edit-agent-video-use-and-claude-code-editing-examples]]、[[web-edit-agent-video-editing-mcp-servers]]）。
-4. **Timeline-Bench の破綻の検査を、自分の書き出しに ffmpeg で当てる**（any。galleria WSL、0 円）。
+4. **Timeline-Bench の破綻の検査を、自分の書き出しに ffmpeg で当てる**（any。ゲーミング PC の WSL、0 円）。
    - 1 分あたりのカット数、最長の静止、統合ラウドネス、無音の割合の 4 つを出す。
    - AI に編集させた動画の「遅さ」を数字で見る（[[web-edit-research-timeline-bench-medit-bench]]、[[checks-and-finishing]]）。
 5. 購入の判断が要るもの:

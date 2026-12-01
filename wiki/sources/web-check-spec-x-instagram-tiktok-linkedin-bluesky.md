@@ -90,10 +90,10 @@ sources:
 - **字幕ファイル**: X（API）は SRT/VTT、LinkedIn（API）は SRT・英語のみ、Bluesky は VTT（二次）、YouTube は SRT/VTT など（[[web-check-spec-youtube-upload-shorts]]）。日本語の字幕ファイルを付けられることが公式に読めたのは X の API と YouTube だけ。無音で見られる面では焼き込み字幕が確実（[[promo]]）
 - **縦横比**: 4:5 は X（ヘルプの範囲内）、LinkedIn（1:2.4〜）、Instagram（API の範囲内、推奨は 9:16）、YouTube（Shorts に分類）で通る。TikTok は API の範囲（画素数の制限のみ）で通るが、推奨は 9:16
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 1 本のマスターから、出す場所ごとの版を機械で作り分け、仕様の表と照合する（promo）
-- **機械**: galleria WSL の ffmpeg・ffprobe。アップロードは西尾が決めること（要: 各社のアカウント）
+- **機械**: ゲーミング PC の WSL の ffmpeg・ffprobe。アップロードは西尾が決めること（要: 各社のアカウント）
 - **最小の手順**（推測で組んだ版の作り分け。値は下の表の厳しい側に合わせる）:
   ```sh
   # X 用（ヘルプの 40fps・25 Mbps を下回る。無料口座の 140 秒・512MB 以内）

@@ -71,7 +71,7 @@ sources:
 
 - **最初の 30 秒で動機**（SoME の Motivation）は、クオリアさんの journey 版で「最初の 1 分で目的と関心を作る」と直した経験（[[exp-qualia-video]]）と同じ向き。ただし秒数が違う（30 秒と 1 分）。SoME の 30 秒は審査基準で、測った値ではない
 - **ジャンルによってペースが違う**は、この wiki の「三つの型」（[[three-video-types]]）と似た問題意識。Sanderson の分け方は語り手の役（学生・専門家・教師・ジャーナリスト）で、西尾の分け方（流す場所・使い方）とは軸が違う
-- **良いマイク**: 音の質を軽く見るなという助言は、TTS の声と読みの誤りに何度も手を入れた経験（[[exp-qualia-video]]、[[exp-galleria-tts-and-singing]]）と並べて読める
+- **良いマイク**: 音の質を軽く見るなという助言は、TTS の声と読みの誤りに何度も手を入れた経験（[[exp-qualia-video]]、[[exp-gaming-pc-tts-and-singing]]）と並べて読める
 
 ## Updates
 

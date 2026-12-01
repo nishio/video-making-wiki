@@ -3,11 +3,11 @@ type: analysis
 summary: 解説動画（talk）を、台本 → 事実確認 → 声 → 時刻表 → 描画 → 引用の重ね → 検査 → レビューの受け取り → 公開の順に作る手順。2026-11-09 に同じ作りで作った 3 本（本編「動画の作り方 2026年11月」、プロセス動画、tsugigami のメイキング）の作業場のファイルから書いた。各手順に、どの動画のどのファイルで確かめたかと、何本で確かめたかを付ける。各段に、wiki の経験のページから集めた「踏んだ失敗と直し方」（起きた・気づいた・次は・出典）を寄せ、直したらその場で一行足す。skill video-making から最初に読まれるページ
 video_types: [talk]
 sources:
-  - Mac の ~/video-making-explainer、~/video-making-process、~/tsugigami-promo/making のテキストの写し（CyEC2 の ~/handoffs-from-mac/2026-11-09-talk-materials/。音・映像・画像・out/ は写していない）
+  - Mac の ~/video-making-explainer、~/video-making-process、~/tsugigami-promo/making のテキストの写し（EC2 の ~/handoffs-from-mac/2026-11-09-talk-materials/。音・映像・画像・out/ は写していない）
   - 同 gitlog/（video-making-explainer 25 commit、video-making-process 9 commit の git log --stat、tsugigami-promo/making のファイル時刻）
-  - exp-explainer-video-2026-11.md、exp-tsugigami-making.md、exp-tsugigami-promo.md、exp-html-capture-pipeline.md、exp-galleria-tts-and-singing.md
+  - exp-explainer-video-2026-11.md、exp-tsugigami-making.md、exp-tsugigami-promo.md、exp-html-capture-pipeline.md、exp-gaming-pc-tts-and-singing.md
   - explainer-script-factcheck-2026-11.md
-  - 踏んだ失敗と直し方: exp-galleria-ffmpeg-measurement-and-delivery.md、exp-qualia-video.md、exp-gyazo-resumption-video.md、exp-democracy-river-video.md、exp-sutra-sync-subtitles.md、talk-three-videos-2026-11.md、experience-lessons-2026-11.md、web-coderdojo-dojocast-36-making-note.md（外の 1 本）
+  - 踏んだ失敗と直し方: exp-gaming-pc-ffmpeg-measurement-and-delivery.md、exp-qualia-video.md、exp-gyazo-resumption-video.md、exp-democracy-river-video.md、exp-sutra-sync-subtitles.md、talk-three-videos-2026-11.md、experience-lessons-2026-11.md、web-coderdojo-dojocast-36-making-note.md（外の 1 本）
 ---
 
 # 解説動画（talk）の作り方 — 3 本で使った手順（2026-11）
@@ -51,7 +51,7 @@ youtube/UPLOAD.md    投稿の設定・タイトル・説明欄
 本編だけは一続きの make.sh がある〔1 本〕:
 
 ```sh
-./make.sh 2   # galleria の wav を scp で持ち帰る → build_timeline.py → capture.mjs video → compose.py 2 → スマホ用
+./make.sh 2   # GPU を積んだ Windows のゲーミング PC の wav を scp で持ち帰る → build_timeline.py → capture.mjs video → compose.py 2 → スマホ用
 ```
 
 （[[exp-explainer-video-2026-11]] によると、古い wav のまま書き出した事故（二回目）のあとに作った。プロセス・メイキングの作業場には無い）
@@ -83,7 +83,7 @@ youtube/UPLOAD.md    投稿の設定・タイトル・説明欄
 - 起きた: 作業の順に数字を並べて作業報告になった。気づいた: 西尾のフィードバック。次は: 主役（モデル名と実測）を決めて、そこに尺を割く（[[exp-gyazo-resumption-video]]、[[experience-lessons-2026-11]]）
 - 起きた: 細かい数値（version・seed・hash・codec）を読み上げた。気づいた: 人の評価「細かい数値を耳で聞くのが辛い」。次は: 細かい数値は資料に移して読まない。最初の 1 分で目的と関心を作る（[[exp-qualia-video]]）
 - 起きた: 尺の見込みが 2 本とも公開の長さより約 40 秒短かった。気づいた: 公開の長さと比べて。次は: 字数からの見込みに、行間 0.45 秒・節の間 1.2 秒・頭と終わりの無音を足す（[[talk-three-videos-2026-11]]）
-- 起きた: 骨組み（項目の箇条）の段で字数を見込んで尺を約 3 分半と書いたが、台本にすると字数が 1.5〜1.7 倍（780 字の見込み → 1,331 字）になり、見積もりの尺は 4:28 になった。気づいた: 台本から lines.json を作って時刻表を見積もったとき。次は: 尺の案を出す前に台本の一節だけでも文にして字数を測る。尺の案は「台本にしたら測り直す」と添える（2026-11-13、CyEC2 の ~/logos-explainer-video、1 本で確かめた）
+- 起きた: 骨組み（項目の箇条）の段で字数を見込んで尺を約 3 分半と書いたが、台本にすると字数が 1.5〜1.7 倍（780 字の見込み → 1,331 字）になり、見積もりの尺は 4:28 になった。気づいた: 台本から lines.json を作って時刻表を見積もったとき。次は: 尺の案を出す前に台本の一節だけでも文にして字数を測る。尺の案は「台本にしたら測り直す」と添える（2026-11-13、Ubuntu・aarch64・GPU なしの会社の AWS EC2 の ~/logos-explainer-video、1 本で確かめた）
 
 ## 2. 事実確認
 
@@ -93,13 +93,13 @@ youtube/UPLOAD.md    投稿の設定・タイトル・説明欄
 - 台本の言い切っている主張を選び、wiki のページでなく原典（公式ページ・規格・論文）を開いて確かめ、言い方を直した案の文を作る
 
 **確かめた**
-- 〔1 本〕本編: 15 の主張を CyEC2 が原典で確かめ、そのまま使えたのは 1 個（[[explainer-script-factcheck-2026-11]]、本編 b2bff79「事実確認の案の文を反映」）。説明欄の「出典」に原典の URL を節ごとに並べた（本編 youtube/UPLOAD.md）
+- 〔1 本〕本編: 15 の主張を EC2 が原典で確かめ、そのまま使えたのは 1 個（[[explainer-script-factcheck-2026-11]]、本編 b2bff79「事実確認の案の文を反映」）。説明欄の「出典」に原典の URL を節ごとに並べた（本編 youtube/UPLOAD.md）
 - 〔1 本〕プロセス: 中身は自分の制作の話なので、各節の後ろの `[ ]` に一次の記録（commit・LOG・wiki のページ）を書いた（プロセス script-draft.md）。原典を開いての確認とは別
 - メイキングの写しには、事実確認の記録が無い。材料は [[exp-tsugigami-promo]] の時系列（会話記録の時刻とファイル時刻）
 
 **踏んだ失敗と直し方**
 
-- 起きた: 「各社の広告の資料は、そろって最初の 3 秒」など、wiki のページから書いた台本の主張が原典と食い違っていた（15 個のうちそのまま使えたのは 1 個）。気づいた: CyEC2 が原典を開いて確かめた。次は: 台本の言い切りは wiki のページでなく原典で確かめ、言い方を直した案の文まで作る（[[explainer-script-factcheck-2026-11]]）
+- 起きた: 「各社の広告の資料は、そろって最初の 3 秒」など、wiki のページから書いた台本の主張が原典と食い違っていた（15 個のうちそのまま使えたのは 1 個）。気づいた: EC2 が原典を開いて確かめた。次は: 台本の言い切りは wiki のページでなく原典で確かめ、言い方を直した案の文まで作る（[[explainer-script-factcheck-2026-11]]）
 - 起きた: 自動字幕が年号・単位・固有名詞を間違えた。次は: TTS や ASR の推定を画面の字や数字の根拠にしない。画面に出す数字と役割語は一次ソースで確かめる（[[experience-lessons-2026-11]]、[[exp-sutra-sync-subtitles]]、[[exp-democracy-river-video]]）
 - 起きた: タイトルで「AI」とぼかして「全部は AI に見せなかった」と書いたが、実際は 1 万枚をモデルに見せていて論理が崩れた。気づいた: 西尾の指摘。次は: 「AI」と書かずモデル名を出す（[[exp-gyazo-resumption-video]]、[[exp-html-capture-pipeline]]）
 - 起きた（外の 1 本）: 文字起こしの聞き違い（カタカナの団体名・地名など）を AI に直させると、AI が出す「正しい表記」も外れることがあった。次は: 固有名詞は公式のページを開いて照らしてから直す。字幕の全文を別の AI に敵対的に読ませ、指摘も出どころを開いてから直す（CoderDojo Japan の DojoCast 第 36 回、2026-12-01。[[web-coderdojo-dojocast-36-making-note]]）
@@ -121,7 +121,7 @@ python tts/compare_build.py            # -16 LUFS にそろえ、6 行を まお
 
 **確かめた**
 - 〔1 本〕本編: 西尾「Aivis と VOICEVOX(ずんだもん) と Irodori とで比較したい」→ 3 つで全 33 行を焼いた（df5edd1）。西尾「まおがいいな」。Irodori の焼き方のスクリプトは写していない。比べたページ（Artifact に db）は [[exp-explainer-video-2026-11]]
-- 〔3 本〕声は AivisSpeech「まお／おちつき」（speaker 888753763、speedScale 1.0・pitchScale 0.0・intonationScale 0.9）。2026-08 の比較で西尾が選んでいた声（本編 script-draft.md、[[exp-galleria-tts-and-singing]]）。プロセスとメイキングは聞き比べをせずにまおにした
+- 〔3 本〕声は AivisSpeech「まお／おちつき」（speaker 888753763、speedScale 1.0・pitchScale 0.0・intonationScale 0.9）。2026-08 の比較で西尾が選んでいた声（本編 script-draft.md、[[exp-gaming-pc-tts-and-singing]]）。プロセスとメイキングは聞き比べをせずにまおにした
 
 ### 3b. 読みを確かめる
 
@@ -174,8 +174,8 @@ python tts/accent.py show "少なくとも三通りあって、"   # 句ごと�
 **踏んだ失敗と直し方**
 
 - 起きた（数字・英字）: H.264 を「エイチ、ニイ、ロクジュウヨン」、2026 年、Image 2.0 を「ツウポイントゼロ」と読んだ。気づいた: kana の列と faster-whisper の文字起こし。次は: 英字・数字・小数点を含む語は、台本を書いた時点で narration 側をかなに開き、READ に入れる（[[exp-explainer-video-2026-11]]、[[exp-tsugigami-making]]）
-- 起きた（漢字一字・読みの割れる語）: 「元」をゲン、「開けば」、「四つの辺」をあたり、「空」をそら。気づいた: 機械の確かめを通ったあと、人が聞いて。次は: 一字の漢字と読みの割れる語は narration でかなに開く。kana の列を人も目で読む（[[talk-three-videos-2026-11]]、[[exp-tsugigami-making]]、[[exp-galleria-tts-and-singing]]）
-- 起きた: 「ホモ・サピエンス」が中黒で切れた。「Grok Imagine」が途中で区切れた。気づいた: 人が聞いて。次は: narration から中黒を除く。一塊で読ませたい語は word_overrides で一つのアクセント句にする（読点も一拍として数える）（[[exp-galleria-tts-and-singing]]、[[exp-tsugigami-making]]）
+- 起きた（漢字一字・読みの割れる語）: 「元」をゲン、「開けば」、「四つの辺」をあたり、「空」をそら。気づいた: 機械の確かめを通ったあと、人が聞いて。次は: 一字の漢字と読みの割れる語は narration でかなに開く。kana の列を人も目で読む（[[talk-three-videos-2026-11]]、[[exp-tsugigami-making]]、[[exp-gaming-pc-tts-and-singing]]）
+- 起きた: 「ホモ・サピエンス」が中黒で切れた。「Grok Imagine」が途中で区切れた。気づいた: 人が聞いて。次は: narration から中黒を除く。一塊で読ませたい語は word_overrides で一つのアクセント句にする（読点も一拍として数える）（[[exp-gaming-pc-tts-and-singing]]、[[exp-tsugigami-making]]）
 - 起きた: エフエフエムペグは核の位置を変えた候補を三回作っても指定どおりに下がらなかった。気づいた: 西尾「どれも違う」「音声あってる？」と、拍ごとの F0。次は: 候補を並べる前に、その語に指定が音へ反映されるかを短い文 1 本の F0 で確かめる。効かなければ書き方を変えるか諦める（[[exp-explainer-video-2026-11]]）
 - 起きた: 声の高さの自己相関の探索上限を 360〜400Hz にして、400〜480Hz のまおの声の半分の高さを拾い「4 候補はほぼ同じ」と報告し、西尾がその言葉で台本を直した。気づいた: 測り直しで、スペクトログラムの倍音が約 450Hz と約 900Hz にあった。次は: 探索範囲をその声に合わせ、倍音で検算してから報告する（[[exp-explainer-video-2026-11]]）
 - 起きた: 同じ入力でも波形が毎回少し違い、波形の差では指定が効いたかを判定できなかった。次は: F0 で見る（[[exp-explainer-video-2026-11]]）
@@ -259,9 +259,9 @@ NOSUB=1 node capture.mjs stills 3 # 字幕なし（プロセス・メイキン�
 - 起きた: 音の聞き比べが、何が始まるのか分からないまま鳴った。気づいた: 西尾「音の聴き比べの前には聴き比べが始まるというひとことがひつよう」。次は: 始まる前の一言と、鳴っている音の名札を出す（[[exp-explainer-video-2026-11]]）
 - 起きた: 飾りの場面絵が画面の 36% を占めた。気づいた: 人の評価「意味のない飾り画像の面積が多すぎる」。次は: 実画像・工程・比較といった証拠に面積を配る（[[exp-qualia-video]]）
 - 起きた: Homebrew の Python 3.13/3.14 の numpy が壊れていた。次は: 動く版（3.11）で回し、README に書く（[[exp-html-capture-pipeline]]）
-- 起きた: CyEC2（aarch64）で、~/.cache/puppeteer の Chrome（フォルダ名が linux_arm のものも）が x86-64 の実行ファイルで「Exec format error」になり撮れなかった。気づいた: `chrome --version` を実行して。次は: arm64 の機械では Playwright の headless shell（`npx playwright install chromium-headless-shell`、playwright-core から `chromium.launch`）で撮る（2026-11-13、CyEC2 の ~/llm-wiki-explainer-video の src/capture.mjs、1 本で確かめた）
-- 起きた: Mac の外では Hiragino Sans が無く、代わりの字体で撮られる。次は: Noto Sans JP（OFL）を作業場に置いて @font-face で読み、撮る前に `document.fonts.check` で読めたかを確かめ、読めていなければ止める（2026-11-13、CyEC2 の ~/llm-wiki-explainer-video の src/capture.mjs）
-- 起きた: 2 本目の撮影を 1 本目の終わりの後に回そうと、`while pgrep -f "node capture.mjs video"; do sleep 10; done; …` を裏で走らせたら、条件の文字列を含むループのシェル自身に pgrep -f が当たり続け、1 本目が終わっても 11 時間あまり抜けなかった。気づいた: Mac の Claude が出力の空の out/ と、ループのシェルの PID を見て。次は: 待ちは撮影のプロセスの PID を控えて `wait`（または `while kill -0 <PID>`）にする。pgrep -f を使うなら自己一致しない形（`pgrep -x node` と引数の確かめ）にし、待ちの上限の時間を付ける（2026-11-13〜14、CyEC2 の ~/logos-explainer-video）
+- 起きた: EC2 で、~/.cache/puppeteer の Chrome（フォルダ名が linux_arm のものも）が x86-64 の実行ファイルで「Exec format error」になり撮れなかった。気づいた: `chrome --version` を実行して。次は: arm64 の機械では Playwright の headless shell（`npx playwright install chromium-headless-shell`、playwright-core から `chromium.launch`）で撮る（2026-11-13、EC2 の ~/llm-wiki-explainer-video の src/capture.mjs、1 本で確かめた）
+- 起きた: Mac の外では Hiragino Sans が無く、代わりの字体で撮られる。次は: Noto Sans JP（OFL）を作業場に置いて @font-face で読み、撮る前に `document.fonts.check` で読めたかを確かめ、読めていなければ止める（2026-11-13、EC2 の ~/llm-wiki-explainer-video の src/capture.mjs）
+- 起きた: 2 本目の撮影を 1 本目の終わりの後に回そうと、`while pgrep -f "node capture.mjs video"; do sleep 10; done; …` を裏で走らせたら、条件の文字列を含むループのシェル自身に pgrep -f が当たり続け、1 本目が終わっても 11 時間あまり抜けなかった。気づいた: Mac の Claude が出力の空の out/ と、ループのシェルの PID を見て。次は: 待ちは撮影のプロセスの PID を控えて `wait`（または `while kill -0 <PID>`）にする。pgrep -f を使うなら自己一致しない形（`pgrep -x node` と引数の確かめ）にし、待ちの上限の時間を付ける（2026-11-13〜14、EC2 の ~/logos-explainer-video）
 
 ## 6. 引用の重ね
 
@@ -289,9 +289,9 @@ python3 compose.py stills 40  # メイキング: 静止画に引用のそのコ�
 - 起きた: 冒頭に広告動画の、女性が使う場面を切り貼りして引用した。気づいた: 西尾「よりによって失敗したシーンを引用してるな、最後のシーンでいいんじゃない」。次は: 引用の区間は、素材の中で意図が一番伝わる場面（完成版の最後など）から選ぶ（[[exp-explainer-video-2026-11]]）
 - 起きた: 「情報がない」と言われて直した話を、直した後の文だけで見せた。気づいた: 西尾「「情報がない」は修正前を出さないと意味がわからない」。次は: 直す前 → 指摘 → 直した後の順に、同じ場面の同じ位置で並べる。引用は最終版を使い、直した所だけ前後を並べる（[[exp-explainer-video-2026-11]]、[[talk-three-videos-2026-11]]）
 - 起きた: 生成 AI への「美人にして」の指示を、そのまま画面に引用していた。気づいた: 西尾「ムッとする人がいそう」。次は: 引用する指示文は、見る人がどう受け取るかで選ぶ（[[exp-tsugigami-promo]]、[[exp-tsugigami-making]]）
-- 起きた: 録画スクリプトがメニューを開いた後につまみをもう一度押して閉じ、紙が継がれていないまま撮った（アプリの不具合と思って依頼した）。気づいた: CyEC2 の切り分け。次は: 素材を自動操作で撮るときは、操作の後に状態を確かめ、違えば止める（[[exp-tsugigami-promo]]）
-- 起きた: opencv の fps を使い、フレーム番号 ÷ fps で 68.65 秒の画面録画を 70.08 秒と測った。次は: 引用元の秒は ffprobe の pts で取る。VFR を疑う（[[exp-galleria-ffmpeg-measurement-and-delivery]]）
-- 起きた: ffmpeg の `-vf`・`-af` の中に Windows のパスを書いて壊れた（`\` がエスケープ、`:` が区切り）。次は: filter の引数には相対名で渡す（[[exp-galleria-ffmpeg-measurement-and-delivery]]）
+- 起きた: 録画スクリプトがメニューを開いた後につまみをもう一度押して閉じ、紙が継がれていないまま撮った（アプリの不具合と思って依頼した）。気づいた: EC2 の切り分け。次は: 素材を自動操作で撮るときは、操作の後に状態を確かめ、違えば止める（[[exp-tsugigami-promo]]）
+- 起きた: opencv の fps を使い、フレーム番号 ÷ fps で 68.65 秒の画面録画を 70.08 秒と測った。次は: 引用元の秒は ffprobe の pts で取る。VFR を疑う（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）
+- 起きた: ffmpeg の `-vf`・`-af` の中に Windows のパスを書いて壊れた（`\` がエスケープ、`:` が区切り）。次は: filter の引数には相対名で渡す（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）
 - 起きた（外の 1 本）: Mac の Homebrew の ffmpeg に libass が無く、字幕の焼き込み（subtitles・ass フィルタ）と drawtext が使えなかった。次は: 始める前に `ffmpeg -hide_banner -filters | grep -E " (ass|subtitles|drawtext) "` で確かめ、無ければ ffmpeg-full（keg-only）を入れてそのパスで呼ぶ（CoderDojo Japan の DojoCast 第 36 回、2026-12-01。[[web-coderdojo-dojocast-36-making-note]]）
 - 起きた（外の 1 本）: yuv のまま overlay で重ねると、奇数の座標が偶数に切り捨てられて位置がずれた。次は: `format=rgb` にしてから重ねる（同。理由が色差の間引きかは確かめていない）
 
@@ -344,7 +344,7 @@ ffmpeg -y -i out/explainer_draft$N.mp4 -c:v libx264 -crf 30 -preset slow -vf sca
 
 **踏んだ失敗と直し方**
 
-- 起きた: 作り直した動画を同じファイル名で上書きして同じ URL を案内し、相手はキャッシュで古いものを見続けた。気づいた: 3 回「まだ直っていない」と返ってきて、配信スクリプトの max-age を調べた。次は: 版を名前に入れ（`_draft3`）、古い名前は消す（[[exp-galleria-ffmpeg-measurement-and-delivery]]）
+- 起きた: 作り直した動画を同じファイル名で上書きして同じ URL を案内し、相手はキャッシュで古いものを見続けた。気づいた: 3 回「まだ直っていない」と返ってきて、配信スクリプトの max-age を調べた。次は: 版を名前に入れ（`_draft3`）、古い名前は消す（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）
 - 起きた: Google ドライブのコネクタは base64 で 10MB が上限で、書き出しのままでは渡せなかった。次は: 1280×720・24fps・crf 30 前後で 10MB 未満のスマホ用を作る（[[exp-explainer-video-2026-11]]、[[exp-tsugigami-promo]]）
 - 起きた: 聞き比べのページに m4a を置いたら配信されなかった。次は: 音は mp3 にする（[[exp-explainer-video-2026-11]]）
 - 起きた: 西尾が Mac の前に戻った後も Drive で渡していた。気づいた: 西尾「もうMacの前にいるかGoogle Driveつかわなくていいよ」。次は: 西尾がいる場所を確かめて渡し方を選ぶ（[[exp-explainer-video-2026-11]]）
@@ -397,7 +397,7 @@ ffmpeg -y -i out/explainer_draft$N.mp4 -c:v libx264 -crf 30 -preset slow -vf sca
 ### 2026-11-10 共通のコードは持たず、失敗と直し方を各段に寄せる（西尾の決定、Mac の対話から）
 
 - 西尾の決定: 共通のコードベースは持たない（動画ごとにやりたいことが違い、保守の手間が大きい）。共有するのは「失敗に気づいて直した知見」
-- 1〜9 の各段の末尾に **踏んだ失敗と直し方** を足した（45 行）。材料は exp-explainer-video-2026-11、exp-tsugigami-making、exp-tsugigami-promo、exp-html-capture-pipeline、exp-galleria-ffmpeg-measurement-and-delivery、exp-galleria-tts-and-singing、exp-qualia-video、exp-gyazo-resumption-video、exp-democracy-river-video、talk-three-videos-2026-11、experience-lessons-2026-11、explainer-script-factcheck-2026-11。気づき方が経験のページに書かれていないものは「記録に無い」と書いた
+- 1〜9 の各段の末尾に **踏んだ失敗と直し方** を足した（45 行）。材料は exp-explainer-video-2026-11、exp-tsugigami-making、exp-tsugigami-promo、exp-html-capture-pipeline、exp-gaming-pc-ffmpeg-measurement-and-delivery、exp-gaming-pc-tts-and-singing、exp-qualia-video、exp-gyazo-resumption-video、exp-democracy-river-video、talk-three-videos-2026-11、experience-lessons-2026-11、explainer-script-factcheck-2026-11。気づき方が経験のページに書かれていないものは「記録に無い」と書いた
 - 「読み方」に、失敗に気づいて直したらその場で該当の段に一行足す決まりと、このページが Mac の skill video-making から最初に読まれることを書いた
 - 指示の例のうち「行の頭の数字やアルファベットの誤読」は、wiki の経験のページに「行の頭」という条件の記録が見つからなかったので、数字・英字の誤読（H.264・2026 年・Image 2.0）として書いた
 

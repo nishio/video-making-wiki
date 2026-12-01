@@ -1,11 +1,11 @@
 ---
 type: analysis
-summary: 第 3 回サーベイ（2026-11-09）から、2026-11-10 から着手できることを効く順に並べたもの。項目ごとに、何をするか・増える表現手段・型・機械と必要なもの・galleria で打てる手順・動いたと言える確かめ方・所要の見込み・終わりの条件・西尾が決めること・最終的な「動画の作り方の解説動画」のどの部分の材料になるかを書く。手順はすべて未検証（galleria で確かめる）。最後に、その解説動画の型と構成の案と、着手前に決めること
+summary: 第 3 回サーベイ（2026-11-09）から、2026-11-10 から着手できることを効く順に並べたもの。項目ごとに、何をするか・増える表現手段・型・機械と必要なもの・ゲーミング PC で打てる手順・動いたと言える確かめ方・所要の見込み・終わりの条件・西尾が決めること・最終的な「動画の作り方の解説動画」のどの部分の材料になるかを書く。手順はすべて未検証（ゲーミング PC で確かめる）。最後に、その解説動画の型と構成の案と、着手前に決めること
 video_types: [promo, talk, embed]
 sources:
   - web-check-*.md、web-means-*.md、web-embed-*.md、web-nonscreen-*.md、web-rights-*.md（第 3 回）
   - concepts/expression-means.md、concepts/checks-and-finishing.md
-  - exp-html-capture-pipeline.md、exp-sutra-hype-editions.md、exp-galleria-tts-and-singing.md、exp-qualia-video.md
+  - exp-html-capture-pipeline.md、exp-sutra-hype-editions.md、exp-gaming-pc-tts-and-singing.md、exp-qualia-video.md
 ---
 
 # 明日から着手できること（2026-11-10）
@@ -16,9 +16,9 @@ sources:
 
 ## 前提
 
-- **手順はすべて未検証（galleria で確かめる）**。CyEC2 では何も入れず、何も動かしていない。コマンドは各ページの「着手の仕方」を要約したもので、全文と推測で補った所はそのページにある。
-- galleria の作業場は WSL の `~/video-tools-trial` を想定している。GPU を使う項目は「GPU 要・VRAM の見込み」だけを書いた（lease の仕組みは通す前提）。
-- 西尾の動画の書き出し元（`~/sutra-videos`、`~/nishio-showreel` など）は Mac にある。galleria に要るときは Mac から scp で渡す。公開済みの動画はダウンロードしない。
+- **手順はすべて未検証（GPU を積んだ Windows のゲーミング PC で確かめる）**。会社の AWS EC2（Ubuntu・aarch64・GPU なし）では何も入れず、何も動かしていない。コマンドは各ページの「着手の仕方」を要約したもので、全文と推測で補った所はそのページにある。
+- ゲーミング PC の作業場は WSL の `~/video-tools-trial` を想定している。GPU を使う項目は「GPU 要・VRAM の見込み」だけを書いた（lease の仕組みは通す前提）。
+- 西尾の動画の書き出し元（`~/sutra-videos`、`~/nishio-showreel` など）は Mac にある。ゲーミング PC に要るときは Mac から scp で渡す。公開済みの動画はダウンロードしない。
 - アカウント・課金・API キーが要る項目は「要」と書き、決めるのは西尾。
 - 所要はどれも推測。
 - 一覧の背景は [[expression-means]]（手段）と [[checks-and-finishing]]（検査）にある。
@@ -38,7 +38,7 @@ sources:
 | # | 何をするか | 型 | 機械 | 費用・アカウント | 所要（推測） | 第 2 回の次の手 |
 |---|---|---|---|---|---|---|
 | 1 | 閃光を測る（R3） | promo、embed | gW | 0・不要 | 1〜2 時間 | 次の手 1 |
-| 2 | フォントを作品に同梱し、Mac と galleria で同じ絵を出す | any | gW＋Mac | 0・不要 | 1 時間 | （3・4 の前提） |
+| 2 | フォントを作品に同梱し、Mac とゲーミング PC で同じ絵を出す | any | gW＋Mac | 0・不要 | 1 時間 | （3・4 の前提） |
 | 3 | 流しっぱなしの embed を一本（20〜60 秒、一概念） | embed | Mac（既存の方式）、図は gW | 0・不要 | 半日〜1 日 | 次の手 2 |
 | 4 | 作品の promo を、実物の収録＋コードで描く重ねで一本 | promo | gW | 0・不要 | 半日〜1 日 | 次の手 3 |
 | 5 | 仕上げの検査を一度に回す（音量の 2 パス・コンタクトシート・色） | any | gW | 0・不要 | 1〜2 時間 | — |
@@ -49,7 +49,7 @@ sources:
 | 10 | GSAP＋SVG と three.js を 1 コマずつ撮る | any | gW、gWin（GPU） | 0・不要 | 半日 | — |
 | 11 | 公開前の確認表（素材 12 項目と規約の版）と C2PA の試し | any | どこでも、gW | 0・不要 | 1〜1.5 時間 | — |
 
-（gW は galleria の WSL、gWin は galleria の Windows）
+（gW はゲーミング PC の WSL、gWin はゲーミング PC の Windows）
 
 ## 1. 閃光を測る（般若心経アゲアゲ版 R3）
 
@@ -57,7 +57,7 @@ sources:
 - **増える表現手段**: 拍に合わせて光らせる演出を、公開前に数字で足切りできる。
 - **型**: promo（主）、embed（ループ）。
 - **機械・必要なもの**:
-  - 機械は galleria の WSL。
+  - 機械はゲーミング PC の WSL。
   - 入れるのは `iris-pse-detection==1.1.2`（MIT、2026-01-22）、numpy、ffmpeg（既存）。
   - GPU 不要、費用 0、アカウント不要。
 - **手順（WSL）**。全文は [[web-check-flash-ea-iris]] と [[web-check-flash-ffmpeg-signalstats-photosensitivity]]。
@@ -65,7 +65,7 @@ sources:
   mkdir -p ~/video-tools-trial/iris && cd ~/video-tools-trial/iris
   uv venv && . .venv/bin/activate && uv pip install iris-pse-detection==1.1.2 numpy
   # 陽性対照: 全画面 5Hz・全画面 2Hz・左 20% だけ 5Hz の合成動画（ffmpeg -f lavfi … geq）を作り、それぞれ iris に通す
-  # 本番: Mac から書き出し元を送る（scp ~/sutra-videos/output/<アゲアゲ版>/<動画>.mp4 galleria:~/video-tools-trial/iris/hype.mp4）
+  # 本番: Mac から書き出し元を送る（scp ~/sutra-videos/output/<アゲアゲ版>/<動画>.mp4 <ゲーミングPC>:~/video-tools-trial/iris/hype.mp4）
   ffprobe -v error -show_entries stream=r_frame_rate,avg_frame_rate,nb_frames hype.mp4   # CFR か確かめる
   iris hype.mp4 -j -o results/ ; echo "exit=$?"
   python3 -I summarize.py results/hype/framedata.csv                                       # 秒ごとの表
@@ -88,7 +88,7 @@ sources:
   - ただし閃光の試験動画そのものを画面に出すと、解説動画が閃光を含んでしまう。見せるのは秒ごとの表・グラフと、合成動画の「1 コマの静止画」だけにする。
   - 「BPM を上げた版こそ測る」は、R1 だけのレビューが見落とした、という経験談の形で語れる。
 
-## 2. フォントを作品に同梱し、Mac と galleria で同じ絵を出す
+## 2. フォントを作品に同梱し、Mac とゲーミング PC で同じ絵を出す
 
 - **何をするか**:
   - OFL の日本語フォントを版を固定して取得し、作品のフォルダに置いて `@font-face` で直接指す。
@@ -97,20 +97,20 @@ sources:
   - 描く機械を選ばなくなる。Mac の Hiragino 頼みをやめる（[[exp-html-capture-pipeline]]）。
   - 極太の明朝（Noto Serif CJK JP Black、Zen Old Mincho Black）が使える。[[exp-polis-magi-op]] のマティス-EB は個人契約の範囲でしか使えないので、その置き換えになる（[[web-means-font-morisawa-fonts-bizplus-mojimo]]）。
 - **型**: any。3・4・6 の前提。
-- **機械・必要なもの**: galleria の WSL と Mac。fonttools（uv で一時に）。費用 0、アカウント不要。
+- **機械・必要なもの**: ゲーミング PC の WSL と Mac。fonttools（uv で一時に）。費用 0、アカウント不要。
 - **手順（WSL）**。全文は [[web-means-font-sil-ofl-noto-zen-mincho]] と [[web-means-font-fontconfig-noto-cjk-linux]]。
   ```bash
   mkdir -p ~/video-tools-trial/fonts && cd ~/video-tools-trial/fonts
   curl -LO https://github.com/notofonts/noto-cjk/releases/download/Serif2.003/07_NotoSerifCJKjp.zip && unzip 07_NotoSerifCJKjp.zip -d noto-serif-cjk-jp-2.003
   curl -L -o ZenOldMincho-Black.ttf https://github.com/google/fonts/raw/main/ofl/zenoldmincho/ZenOldMincho-Black.ttf
   sha256sum *.ttf noto-serif-cjk-jp-2.003/*/*.otf > SHA256SUMS
-  # fonttools で台本の全字が cmap にあるかを照合 → 試験の HTML を Mac と galleria で 1 コマずつ撮る
+  # fonttools で台本の全字が cmap にあるかを照合 → 試験の HTML を Mac とゲーミング PC で 1 コマずつ撮る
   ```
 - **動いたと言える確かめ方**:
   - 照合の結果が「missing: none」。
   - `document.fonts.check` が true。
   - 2 台の PNG を並べて、字の位置と太さが揃っている（差分画像がほぼ 0）。
-- **終わりの条件**: 3・4 の作品フォルダに `fonts/` と `SHA256SUMS` があり、galleria で撮った静止画が Mac と一致する。
+- **終わりの条件**: 3・4 の作品フォルダに `fonts/` と `SHA256SUMS` があり、ゲーミング PC で撮った静止画が Mac と一致する。
 - **西尾が決めること**: どのフォントを標準にするか（ゴシックは Noto Sans JP か BIZ UD、明朝は Noto Serif か Zen）。
 - **解説動画の材料**: 「文字」の場面。同じ HTML を 2 台で撮った並べ比べで、豆腐とフォールバックの差がそのまま絵になる。
 
@@ -139,7 +139,7 @@ sources:
   - 3 つの発表ソフトに共通して通る形は、H.264＋AAC の .mp4・1080p。ループを公式に書いているのは Keynote だけ（[[checks-and-finishing]] の仕様表）。
 - **機械・必要なもの**:
   - 描画: Mac の既存の canvas の方式（入れるもの無し）。
-  - 段階表示の図を道具で作るなら galleria の WSL に `@mermaid-js/mermaid-cli`＋`puppeteer`（Mermaid の step、v12.3.0）か D2 v0.9.0（steps）。SVG なので撮影は `page.screenshot` で、`toDataURL` は使えない（[[web-means-diagram-mermaid]]、[[web-means-diagram-d2]]）。
+  - 段階表示の図を道具で作るならゲーミング PC の WSL に `@mermaid-js/mermaid-cli`＋`puppeteer`（Mermaid の step、v12.3.0）か D2 v0.9.0（steps）。SVG なので撮影は `page.screenshot` で、`toDataURL` は使えない（[[web-means-diagram-mermaid]]、[[web-means-diagram-d2]]）。
   - データを動かすなら、既存の `renderFrame(f)` に `d3@7.9.2` の interpolate・ease を足すだけ（[[web-means-diagram-d3-transition-veltman]]）。
   - 費用 0、アカウント不要。
 - **手順**（Mac。既存の repo の src を写して使う）:
@@ -176,9 +176,9 @@ sources:
   - 作品が変わったら、同じ台本で撮り直せる。
 - **型**: promo（主）、embed。
 - **機械・必要なもの**:
-  - galleria の WSL に `playwright@1.65.0` と Chromium（`npx playwright install --with-deps chromium`。sudo が要る）。
+  - ゲーミング PC の WSL に `playwright@1.65.0` と Chromium（`npx playwright install --with-deps chromium`。sudo が要る）。
   - 日本語の画面なら日本語フォント（2）。
-  - 寄りを OpenScreen で作るなら galleria の Windows に v2.2.2（MIT。Store 版は CLI に使えない）。
+  - 寄りを OpenScreen で作るならゲーミング PC の Windows に v2.2.2（MIT。Store 版は CLI に使えない）。
   - 費用 0、アカウント不要。
 - **手順（WSL）**。`record.mjs` の全文は [[web-means-capture-playwright-screencast]]。
   ```bash
@@ -213,7 +213,7 @@ sources:
   - 音量を数字で決める。声と BGM の差を測る。
   - 全編を 1 枚で見渡す（人にも、8 の批評役にも渡せる）。
 - **型**: any。
-- **機械・必要なもの**: galleria の WSL、ffmpeg（既存）、`uvx ffmpeg-normalize`（MIT、1.43.0）、`uvx --from daltonlens daltonlens-python`（任意）。費用 0、アカウント不要。
+- **機械・必要なもの**: ゲーミング PC の WSL、ffmpeg（既存）、`uvx ffmpeg-normalize`（MIT、1.43.0）、`uvx --from daltonlens daltonlens-python`（任意）。費用 0、アカウント不要。
 - **手順（WSL）**。全文は [[web-check-loudness-ffmpeg-loudnorm-ebur128]]、[[web-check-loudness-ffmpeg-normalize]]、[[web-check-spec-ffmpeg-contact-sheet-select-tile-drawtext]]、[[web-check-color-ffmpeg-signalstats-limiter-ebu-r103]]。
   ```bash
   ffmpeg -nostats -i in.mp4 -filter_complex ebur128=peak=true -f null -          # 今の I・LRA・TP
@@ -247,7 +247,7 @@ sources:
 - **増える表現手段**: 字幕を、台本の書き換えから自動で作り直せる。配信先に字幕ファイルも渡せる。
 - **型**: talk、embed。
 - **機械・必要なもの**:
-  - galleria の WSL（GPU）。整列には `stable-ts` 2.19.1 か Qwen3-ForcedAligner-0.6B（Apache-2.0）、改行には `budoux` 0.10.3、ffmpeg（libass）、2 のフォント。
+  - ゲーミング PC の WSL（GPU）。整列には `stable-ts` 2.19.1 か Qwen3-ForcedAligner-0.6B（Apache-2.0）、改行には `budoux` 0.10.3、ffmpeg（libass）、2 のフォント。
   - RTX 5080 には CUDA 12.8 版の PyTorch が要る見込み（推測）。GPU 要、VRAM の見込みは数 GB（推測）。
   - 費用 0。
 - **手順（WSL）**。全文は [[web-check-subs-whisperx-stable-ts-faster-whisper]]、[[web-check-subs-qwen3-forcedaligner-mfa-reazonspeech]]、[[web-check-subs-budoux]]、[[web-check-subs-ffmpeg-libass-youtube-caption-files]]。
@@ -271,7 +271,7 @@ sources:
   - 合成のスクリプトに `POST /import_user_dict?override=true` を足す。
 - **増える表現手段**: 読み違いの直しを、台本と一緒に版管理できる。流しっぱなしの embed では、読み違いを話し手がその場で補えない。
 - **型**: talk、embed。
-- **機械・必要なもの**: galleria の Windows（既存のエンジン）。入れるもの無し、費用 0。
+- **機械・必要なもの**: ゲーミング PC の Windows（既存のエンジン）。入れるもの無し、費用 0。
 - **手順（PowerShell）**: [[web-means-voice-voicevox-aivisspeech-user-dictionary]] の手順どおり。
 - **動いたと言える確かめ方**:
   - 登録の前と後で、`audio_query` のモーラ列が変わる。
@@ -293,8 +293,8 @@ sources:
 - **増える表現手段**: 通しで見て聞く批評役。第 2 回の「モデルは聞けない・通しで見られない」への手当てになる（[[after-opus55]]）。
 - **型**: talk（主）、embed（音なし版で要旨を言い直させる）。
 - **機械・必要なもの**:
-  - (a) は galleria の WSL に `google-genai`。**要: API キー・費用**。1 分の動画で 1 回 1〜3 セント程度（担当の見積もり）。無料枠に入れた動画は人が読むことがあるので、未公開の作品は有料枠でだけ入れる（[[web-means-critic-gemini-video-understanding]]）。
-  - (b) は galleria の Windows に llama.cpp（CUDA 版）、Qwen3-VL-8B の Q8_0（8.71GB）と mmproj（1.16GB）。Apache-2.0、費用 0。GPU 要、VRAM 約 10GB（[[web-means-critic-qwen3-vl-open-vlms]]）。
+  - (a) はゲーミング PC の WSL に `google-genai`。**要: API キー・費用**。1 分の動画で 1 回 1〜3 セント程度（担当の見積もり）。無料枠に入れた動画は人が読むことがあるので、未公開の作品は有料枠でだけ入れる（[[web-means-critic-gemini-video-understanding]]）。
+  - (b) はゲーミング PC の Windows に llama.cpp（CUDA 版）、Qwen3-VL-8B の Q8_0（8.71GB）と mmproj（1.16GB）。Apache-2.0、費用 0。GPU 要、VRAM 約 10GB（[[web-means-critic-qwen3-vl-open-vlms]]）。
 - **手順**:
   - (a) モデル `gemini-3.8-flash`、fps 2 で、「狙いを一文で」「分かりにくい箇所を MM:SS 付きで」と聞く。
   - (b) `llama-mtmd-cli -m <gguf> --mmproj <mmproj> --image sheet.png -ngl 99 -p "…"` を回す。
@@ -315,7 +315,7 @@ sources:
 - **増える表現手段**: 権利の確かなオリジナルの曲。numpy の合成（[[exp-html-capture-pipeline]]）より音楽らしい曲になる。
 - **型**: promo（主）、talk（声の下に置く）。embed は BGM を入れない（3）。
 - **機械・必要なもの**:
-  - galleria の WSL。GPU 要、VRAM の見込みは 12〜16GB の帯（公式の表で LM 1.7B 推奨の段）。
+  - ゲーミング PC の WSL。GPU 要、VRAM の見込みは 12〜16GB の帯（公式の表で LM 1.7B 推奨の段）。
   - 重みは MIT、生成物の商用可。費用 0、アカウント不要（[[web-means-sound-ace-step-yue2-diffrhythm]]）。
 - **手順（WSL）**:
   ```bash
@@ -336,14 +336,14 @@ sources:
 
 - **何をするか**:
   - (a) GSAP の paused timeline を `tl.seek(f/FPS)` で止め、page.screenshot で撮る。
-  - (b) three.js の `render(t)` を、galleria の Windows の Chrome で GPU を使って撮る。
+  - (b) three.js の `render(t)` を、ゲーミング PC の Windows の Chrome で GPU を使って撮る。
 - **増える表現手段**:
   - (a) 文字ごとの出現、線を描く、形の変形。SplitText・DrawSVG・MorphSVG が無料になった。
   - (b) 3D の場面、GPU で描く粒子。粒子系の「1 分に約 10 分」が速くなるかもしれない（推測）。
 - **型**: any（3D は流行の作品で promo の側に偏っていた）。
 - **機械・必要なもの**:
-  - (a) galleria の WSL に `gsap@3.15.1` と `puppeteer`。
-  - (b) galleria の Windows に `three@0.187.0` と `puppeteer-core`。GPU 要。
+  - (a) ゲーミング PC の WSL に `gsap@3.15.1` と `puppeteer`。
+  - (b) ゲーミング PC の Windows に `three@0.187.0` と `puppeteer-core`。GPU 要。
   - 費用 0、アカウント不要。GSAP は無料・商用可だが、OSS ではない独自の許諾（[[web-means-3d-gsap-svg-seek]]）。
 - **手順**: [[web-means-3d-gsap-svg-seek]]、[[web-means-3d-threejs-headless-webgl]]。
   - (b) は `--use-gl=angle` で起動し、最初に `UNMASKED_RENDERER_WEBGL` をログに出す。
@@ -363,7 +363,7 @@ sources:
 - **型**: any。
 - **機械・必要なもの**:
   - (a) はどこでもでき、道具も要らない。
-  - (b) は galleria の WSL に c2patool v0.28.6 の Linux 版。費用 0、アカウント不要。同梱の証明書は試験用で、信頼リストに無い。
+  - (b) はゲーミング PC の WSL に c2patool v0.28.6 の Linux 版。費用 0、アカウント不要。同梱の証明書は試験用で、信頼リストに無い。
 - **手順**: (b) は `c2patool in.mp4 -m manifest.json -o signed.mp4`（`digitalSourceType` を指定）→ `c2patool signed.mp4` で読む → ffmpeg で再エンコードした版と `-c copy` の版を作る → もう一度読む。
 - **動いたと言える確かめ方**:
   - (a) 全項目が埋まるか、「不明」と明示される。
@@ -479,8 +479,8 @@ sources:
 
 ## Open Questions
 
-- 1〜10 の所要は、すべて推測。galleria の GPU（lease）の空きで、6・8・9・10 は前後する。
-- 3 と 4 を galleria で描くなら、puppeteer-core と Chrome が galleria の WSL にあるかを先に確かめる（2 と合わせて）。
+- 1〜10 の所要は、すべて推測。ゲーミング PC の GPU（lease）の空きで、6・8・9・10 は前後する。
+- 3 と 4 をゲーミング PC で描くなら、puppeteer-core と Chrome がゲーミング PC の WSL にあるかを先に確かめる（2 と合わせて）。
 - 解説動画の案 A と案 B は、どちらも西尾の経験の「主役を決めて尺を割く」（[[exp-gyazo-resumption-video]]）とどう両立するかが未解決。
 
 ## Updates
@@ -497,8 +497,8 @@ sources:
 
 ### 2026-11-09 動画編集を AI にさせる方法のサーベイから（[[ai-editing]]）
 
-- 西尾の「編集作業自体をAIにさせてもいいよね」を受けた候補（どれも未検証、galleria で確かめる。詳しくは [[ai-editing]] の「最小の始め方」）:
-  - **12 候補. auto-editor で講演の録画を荒切りし、Premiere の XML まで出す**（talk、galleria WSL、0 円、20〜60 分の見込み）。確かめ方: 試験素材で尺が約 11.8 秒、XML にクリップ 5 つ（[[web-edit-auto-auto-editor]]）
+- 西尾の「編集作業自体をAIにさせてもいいよね」を受けた候補（どれも未検証、ゲーミング PC で確かめる。詳しくは [[ai-editing]] の「最小の始め方」）:
+  - **12 候補. auto-editor で講演の録画を荒切りし、Premiere の XML まで出す**（talk、ゲーミング PC の WSL、0 円、20〜60 分の見込み）。確かめ方: 試験素材で尺が約 11.8 秒、XML にクリップ 5 つ（[[web-edit-auto-auto-editor]]）
   - **13 候補. LLM が書いた区間の JSON → OTIO → Resolve 無料版で開く**（promo・talk、0 円、1〜1.5 時間の見込み）。クリップ数と In/Out が JSON と合えば成功（[[web-edit-agent-opentimelineio-edl-fcpxml]]）
   - **14 候補. Claude Code に録画を詰めさせる**（video-use は ElevenLabs のキーが要る。キーなしなら video-editing-skill と faster-whisper）。方針の承認を待つこと・尺が 1 コマ以内で合うことで確かめる（[[web-edit-agent-video-use-and-claude-code-editing-examples]]）
 - 既存の項目への効き方:

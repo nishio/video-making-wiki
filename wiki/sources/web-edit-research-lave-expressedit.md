@@ -71,15 +71,15 @@ sources:
 - **[[exp-shortmovie-draft-generator]] との違い**: あの道具は企画 5 案を一度に出して人が選ぶ形で、LAVE の「エージェントが 1 手ずつ承認を得る」とは違う。LAVE の実験では、熟練者は発想と構成を AI に渡したがらなかった。西尾の道具が「企画案を AI が作る」形を取ったのは、切り抜きの企画が繰り返しの多い作業だったから、と読める（推測）
 - **embed には直接は効かない**: どちらも数分の動画を前提にしている
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **LAVE: 公開なし**（プロジェクトページにコードのリンクは無く、Hugging Face の論文ページにも公式の公開は見当たらないと検索で出た）
 - **ExpressEdit: 解釈のパイプラインのコードが公開**（github.com/fesiib/expressedit-pipeline。プロジェクトページは旧名 video-editing-pipeline を指す）。2026-11-09 時点で LICENSE ファイルの記載は無く、利用条件は読めない（ライセンス無しの公開は、原則として再利用の許諾が無いと扱うのが安全）。編集画面（フロントエンド）が含まれるかは README からは分からない
   - README の環境は Ubuntu 18.04・CUDA 11.5、conda（Python 3.10）、CLIP、**OpenAI の API キーと Google Custom Search の API キーが要る**（要: API キー・費用。西尾が決めること）
   - 対象の動画は README の表の YouTube 動画 5 本（1,218〜3,774 秒）に固定され、前処理済みのメタデータが repo にある。自分の動画を入れる手順は README に無い
-  - 最小の手順（README による。未検証）: galleria WSL で `conda env create -f environment.yml` → `pip install git+https://github.com/openai/CLIP.git` → `OPENAI_API_KEY` などを設定 → `python pipeline_evaluation.py`
+  - 最小の手順（README による。未検証）: ゲーミング PC の WSL で `conda env create -f environment.yml` → `pip install git+https://github.com/openai/CLIP.git` → `OPENAI_API_KEY` などを設定 → `python pipeline_evaluation.py`
   - 動いたと言える確かめ方: 評価スクリプトが正解データ 50 件に対する数値（論文の表 3 の水準）を出すこと
-  - 所要の見込み（推測）: 環境の構築で半日。ただし CyEC2 の決まりで実行は galleria、API キーは西尾の判断。**この wiki の目的（自分の録画を編集させる）には、このコードをそのまま使うより、考え方（指示を時刻・位置・操作に分ける、文字起こしの区間に当てる）を借りる方が近い**（推測）
+  - 所要の見込み（推測）: 環境の構築で半日。ただし会社の AWS EC2（Ubuntu・aarch64・GPU なし）の決まりで実行は GPU を積んだ Windows のゲーミング PC、API キーは西尾の判断。**この wiki の目的（自分の録画を編集させる）には、このコードをそのまま使うより、考え方（指示を時刻・位置・操作に分ける、文字起こしの区間に当てる）を借りる方が近い**（推測）
 
 ## Open Questions
 

@@ -22,7 +22,7 @@ sources:
 | 動画の作り方 2026年11月（6:36、2026-11-09） | 動画は三通り（宣伝・解説・発表の中で流す）あり、通りごとのノウハウをまとめた解説 | 台本と描画のコードは Claude Opus 5.5、声は AivisSpeech（まお）、canvas に描いて headless Chrome で撮り、引用は ffmpeg で重ねる。台本の主張 15 個を原典で確かめた | https://youtu.be/IDkRFwiFXFI | [[exp-explainer-video-2026-11]] |
 | 「動画の作り方」の作り方（5:51、2026-11-09） | 上の動画の作り方を、人が決めたことと AI がしたことに分けて見せるプロセス動画 | 本編と同じ作りをフォークした Claude が並行して作った。声の聞き比べ・イントネーションの直し・声の高さの計測の図 | https://youtu.be/Ezzcld2rbL8 | [[exp-explainer-video-2026-11]] |
 | tsugigami の広告動画のメイキング（6:40、2026-11-09） | 26 秒の広告動画を、画面は本物・人物は生成でどう作ったかの解説 | プロセス動画の作りを写し、行の範囲と画面の表・語の時刻の測り方・引用の素材の長さを足した。書き出し四回 | https://youtu.be/aXGEaLMI7Fs | [[exp-tsugigami-making]] |
-| クオリアさんの解説動画 pilot「このクオリアさんは、どう作られた？」（93 秒、2026-08） | CC BY 4.0 のキャラクター「クオリアさん」がどう作られたかの解説 | galleria の Codex が作った。Pillow の静止スライド＋TTS（SAPI）＋PyAV | https://youtu.be/bW6c9y6MkYg | [[exp-qualia-video]] |
+| クオリアさんの解説動画 pilot「このクオリアさんは、どう作られた？」（93 秒、2026-08） | CC BY 4.0 のキャラクター「クオリアさん」がどう作られたかの解説 | ゲーミング PC の Codex が作った。Pillow の静止スライド＋TTS（SAPI）＋PyAV | https://youtu.be/bW6c9y6MkYg | [[exp-qualia-video]] |
 | クオリアさんの解説動画 makingof「AI生成解説動画v2」（1:49、2026-08-11） | pilot のメイキング。Opus 5.5 以前の作り方の代表（西尾） | 同じ組み立てで、声を AivisSpeech（まお）に替えた | https://youtu.be/qntzIC2zNK8 | [[exp-qualia-video]] |
 | 「デジタル民主主義の川の流れを見る」事前動画（約 34 分、2025-11-27） | Code for Japan Summit 2025 の講演の持ち時間に収まらないスライドを、同じスライドで説明し直した動画 | 作り方の記録は無い | https://www.youtube.com/watch?v=qW3uzu4uU-A | [[exp-forest-misc-video-notes]] |
 

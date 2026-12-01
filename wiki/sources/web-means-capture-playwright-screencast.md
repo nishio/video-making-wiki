@@ -62,15 +62,15 @@ sources:
 
 - **「実物を台本どおりに動かして撮る」の Web 版の本命**。VHS が端末の中で閉じる作品向けだったのに対し（[[web-promo2-vhs-shot-scraper-demos-as-code]]）、Web アプリ・ブラウザで動く研究のデモはこれで撮れる。[[work-promotion-video]] の暫定の答え 1（作品の中身は実物から取る）の手段が、2026 年の版で「カーソルが映らない」という最大の欠点を手放した
 - **西尾の方式（[[exp-html-capture-pipeline]]）との違い**: 西尾の方式は自分で描いた canvas を `renderFrame(f)` で 1 コマずつ撮るので、何度撮っても同じ絵になる（決定論的）。Playwright の録画は実時間なので、通信・LLM の応答・アニメーションの速さで毎回少しずつ違う。**決定論的に撮れるのは自分で時間を握れる描画だけ**で、作品の実物は実時間で撮るしかない。重ねる文字・図は西尾の方式で後から描き、実物の収録と分けて合成するのが筋（[[work-promotion-video]] の答え 2）
-- **可変フレームレートは経験と一致する懸念**: galleria で「画面録画は VFR になりやすい」を実際に踏んでいる（[[exp-galleria-ffmpeg-measurement-and-delivery]]）。screenstudio-alt の作者の指摘も同じ。収録したら最初に ffprobe で `r_frame_rate` と `nb_frames / duration` を比べ、CFR に直してから編集する
+- **可変フレームレートは経験と一致する懸念**: GPU を積んだ Windows のゲーミング PC で「画面録画は VFR になりやすい」を実際に踏んでいる（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）。screenstudio-alt の作者の指摘も同じ。収録したら最初に ffprobe で `r_frame_rate` と `nb_frames / duration` を比べ、CFR に直してから編集する
 - **操作名の字幕（showActions の title）は promo には邪魔になりうる**。「Click getByRole(...)」のような開発者向けの文字が映る。テストの証拠用の機能なので、promo では `point` だけ出し、title は消すか小さくする（消し方は未確認。下の Open Questions）
 - **embed（流しっぱなし）向き**: 台本に `pause` で間を書けるので、話し手が止めずに語れる長さに合わせて撮り直せる。THINKLET のデモのような実機の処理待ちは無いが、Web アプリの待ちは `wait_for` で台本に書ける（[[exp-thinklet-reading-demo-video]] は待ちを説明に変えた。Playwright なら待ちを短く見せる編集をせずに済むが、その分を隠すと [[web-promo2-gemini-nikola-staged-demos]] の問題に近づく）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **表現できるようになること**: Web アプリ・ブラウザのデモを、台本（JS か YAML）で書いた操作どおりに、カーソル・クリックの印・章の見出しつきで録画し、作品が変わったら同じ台本で撮り直す。効く型: promo（作品紹介の実物の部分）、embed（講演に埋める 10〜30 秒の操作の流れ）
-- **機械**: galleria WSL（headless でよい。画面が要らない）。日本語の画面を撮るなら WSL に日本語フォントが要る（無いと豆腐になる。推測。`sudo apt install fonts-noto-cjk`）。Windows 側の node で動かせば Windows のフォントで撮れる
-- **入れるもの**: Node（galleria にあり）＋ npm の `playwright@1.65.0` ＋ Chromium（`npx playwright install --with-deps chromium`、`--with-deps` は sudo で依存を入れる）。YAML で書くなら `uv tool install shot-scraper`（1.12、2026-09-13）＋ `shot-scraper install`。費用 0、アカウント不要。ライセンス: Playwright・shot-scraper とも Apache-2.0（GitHub API の license 欄。条文は読んでいない。撮った動画の利用に条件は付かない、と読むのが普通だが確かめていない）
+- **機械**: ゲーミング PC の WSL（headless でよい。画面が要らない）。日本語の画面を撮るなら WSL に日本語フォントが要る（無いと豆腐になる。推測。`sudo apt install fonts-noto-cjk`）。Windows 側の node で動かせば Windows のフォントで撮れる
+- **入れるもの**: Node（ゲーミング PC にあり）＋ npm の `playwright@1.65.0` ＋ Chromium（`npx playwright install --with-deps chromium`、`--with-deps` は sudo で依存を入れる）。YAML で書くなら `uv tool install shot-scraper`（1.12、2026-09-13）＋ `shot-scraper install`。費用 0、アカウント不要。ライセンス: Playwright・shot-scraper とも Apache-2.0（GitHub API の license 欄。条文は読んでいない。撮った動画の利用に条件は付かない、と読むのが普通だが確かめていない）
 - **成熟度**: Playwright はほぼ毎月リリース（v1.59〜v1.65 が 2026-04〜11）。page.screencast は v1.59 で入ったばかりで、`fontSize` が v1.64 で非推奨になるなど API が動いている
 - **最小の手順（WSL）**:
   ```sh
@@ -117,6 +117,6 @@ sources:
 ## Open Questions
 
 - `showActions` の操作名（title）を出さずに点だけ出す方法。`style.title` に `display:none` を書けば消えるか（docs は `point`・`highlight` だけ「省略で出ない」と書く）
-- `fps: 60` で headless の Chromium が実際に何 fps 出すか、galleria で測る。screenstudio-alt の言う「VFR で速い動きにつかえ」が v1.64 以降も残るか
+- `fps: 60` で headless の Chromium が実際に何 fps 出すか、ゲーミング PC で測る。screenstudio-alt の言う「VFR で速い動きにつかえ」が v1.64 以降も残るか
 - page.screencast の録画開始と `onFrame` の最初の timestamp の関係（最初のフレーム＝動画の 0 秒か）は docs に書かれていない。clicks.json の時刻合わせはこの前提に依る
 - recordVideo と page.screencast は同時に使うと「the existing configuration takes precedence」で size が無視されうる（class-screencast.md）。どちらか片方に揃える

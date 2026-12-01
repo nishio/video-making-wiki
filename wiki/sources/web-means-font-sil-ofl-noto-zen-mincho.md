@@ -64,9 +64,9 @@ sources:
 - UD 書体（BIZ UD）は読みやすさを狙った設計で、talk・embed の小さい字や字幕に候補。ただし明朝は 700 まで
 - 細い明朝は小さく出すと読みにくい（[[web-type-apple-hig-wcag-text-size-contrast]]、[[web-layout-okabe-ito-cud-wcag-contrast]]）。900 の明朝はこの問題を和らげる側
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
-- **何が表現できるようになるか**: Mac と galleria・CyEC2 で同じ字形・同じ太さの日本語を、ライセンスを気にせず動画に焼き込む。明朝の 900 を含む。効く型: promo（極太明朝・極太ゴシックの見出し）、talk・embed（UD・Noto の本文）
+- **何が表現できるようになるか**: Mac と GPU を積んだ Windows のゲーミング PC・会社の AWS EC2（Ubuntu・aarch64・GPU なし）で同じ字形・同じ太さの日本語を、ライセンスを気にせず動画に焼き込む。明朝の 900 を含む。効く型: promo（極太明朝・極太ゴシックの見出し）、talk・embed（UD・Noto の本文）
 - **機械**: どこでも（フォントのファイルを作品のフォルダに置き、HTML から `@font-face` で読む）。Linux 側の入れ方は [[web-means-font-fontconfig-noto-cjk-linux]]。費用 0、アカウント不要
 - **利用条件の要点**: OFL。動画への焼き込みは自由、クレジット不要。repo に入れて公開するなら OFL.txt を同梱
 - **成熟度**: Noto Serif CJK 2.003（2024-07-30）、Noto Sans CJK 2.004。Google Fonts の各ファミリーは google/fonts の main で更新が続く
@@ -90,7 +90,7 @@ sources:
   EOF
   ```
   HTML 側は `@font-face { font-family: "MinchoBlack"; src: url("fonts/ZenOldMincho-Black.ttf"); font-weight: 900; }` のようにファイルを直接指し、OS のフォント名に頼らない（推測。名前の違い・fontconfig の置き換えを避けるため）
-- **動いたと言える確かめ方**: (1) 照合の出力が「missing: none」。(2) headless Chrome で `document.fonts.check('900 48px MinchoBlack', '般若波羅蜜多')` が true、`document.fonts.ready` の後に撮った 1 コマで字が豆腐でない。(3) 同じ HTML を Mac と galleria で 1 コマずつ撮り、ImageMagick の `compare -metric AE` で差のピクセル数を記録（0 にはならない見込み。アンチエイリアスの差。字の位置がずれていないことを目で見る）
+- **動いたと言える確かめ方**: (1) 照合の出力が「missing: none」。(2) headless Chrome で `document.fonts.check('900 48px MinchoBlack', '般若波羅蜜多')` が true、`document.fonts.ready` の後に撮った 1 コマで字が豆腐でない。(3) 同じ HTML を Mac とゲーミング PC で 1 コマずつ撮り、ImageMagick の `compare -metric AE` で差のピクセル数を記録（0 にはならない見込み。アンチエイリアスの差。字の位置がずれていないことを目で見る）
 - **所要の見込み（推測）**: 30 分〜1 時間
 
 ## Open Questions

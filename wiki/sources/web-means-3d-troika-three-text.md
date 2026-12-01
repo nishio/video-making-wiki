@@ -44,21 +44,21 @@ sources:
 
 ## この wiki への含意
 
-- **西尾の文字は Hiragino 頼みだった**（[[exp-html-capture-pipeline]]: 「文字は Mac のシステムフォント。別の機械で撮ると変わる」）。troika も TextGeometry も**フォントファイルを明示して読む**ので、galleria でも Mac でも同じ字形になる。一方で、troika の既定のフォールバックは CDN の Noto なので、フォントを明示しないと「撮った日の CDN の版」に依存する。日本語用のフォント（例: Noto Sans JP、SIL OFL）を作業場に置いて `font` に指定し、`preloadFont` で全文字を先に作るのが、決定論の撮影に合う（推測）。
+- **西尾の文字は Hiragino 頼みだった**（[[exp-html-capture-pipeline]]: 「文字は Mac のシステムフォント。別の機械で撮ると変わる」）。troika も TextGeometry も**フォントファイルを明示して読む**ので、GPU を積んだ Windows のゲーミング PC でも Mac でも同じ字形になる。一方で、troika の既定のフォールバックは CDN の Noto なので、フォントを明示しないと「撮った日の CDN の版」に依存する。日本語用のフォント（例: Noto Sans JP、SIL OFL）を作業場に置いて `font` に指定し、`preloadFont` で全文字を先に作るのが、決定論の撮影に合う（推測）。
 - **撮影の待ち**: 西尾の方式の `window.ready`（フォントの読み込みと下準備が済むまで撮らない）に、troika の `sync` の完了を足す必要がある。足さないと最初の数コマで文字が欠ける（README の「すぐに見えると当てにできない」から推測）。
 - **平面の文字で足りることが多い**: 説明動画の 3D 空間のラベル（talk・embed）は troika の平面の文字で足り、光と影も効く。厚みのある立体の文字（promo のタイトル）は TextGeometry で、日本語なら使う文字だけを typeface.json にする（全字を入れた日本語フォントの JSON は大きくなる。推測、測っていない）。
 - 縦書きは troika の README に記述が無い。TextGeometry の `direction: 'tb'` は字を上から並べるだけで、句読点の位置や回転などの縦組みの規則を扱うとは書いていない。
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 3D の場面の中の日本語ラベル・見出し（光と影を受ける、円柱に沿って曲がる、縁取り）、立体のタイトル文字。promo（立体のタイトル）、talk・embed（3D の図のラベル）
-- **機械**: [[web-means-3d-threejs-headless-webgl]] と同じ（galleria Windows で GPU。WSL は未確認）。入れるもの: `troika-three-text@0.53.1`、`three@0.187.0`、日本語フォントのファイル（.ttf / .otf。.woff2 不可）。費用 0、アカウント不要。ライブラリは MIT。フォントの利用条件は別に確かめる（means-sound-font の担当の範囲）
+- **機械**: [[web-means-3d-threejs-headless-webgl]] と同じ（ゲーミング PC の Windows で GPU。WSL は未確認）。入れるもの: `troika-three-text@0.53.1`、`three@0.187.0`、日本語フォントのファイル（.ttf / .otf。.woff2 不可）。費用 0、アカウント不要。ライブラリは MIT。フォントの利用条件は別に確かめる（means-sound-font の担当の範囲）
 - **成熟度**: 0.53.1（2026-11-02）、0.x のまま更新が続く
 - **最小の手順（Windows。推測を含む）**:
   ```powershell
   cd $HOME\video-tools-trial\three
   npm i troika-three-text@0.53.1
-  # fonts\NotoSansJP-Bold.ttf を置く（西尾が入手。CyEC2 ではダウンロードしない）
+  # fonts\NotoSansJP-Bold.ttf を置く（西尾が入手。Ubuntu・aarch64・GPU なしの会社の AWS EC2 ではダウンロードしない）
   # scene.html に足す（推測）:
   #   import { Text, preloadFont } from 'troika-three-text';   // import map で node_modules を指す
   #   const LINES = ['合意はどこにあるか', '意見の地図'];

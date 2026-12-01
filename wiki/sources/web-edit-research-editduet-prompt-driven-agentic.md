@@ -67,7 +67,7 @@ sources:
 - **EditDuet の「編集役＋批評役」**は、この wiki の第 3 回の批評役（[[web-means-critic-gemini-video-understanding]]、[[web-means-critic-video-bench-spotlight]]）を編集の環に入れる形。ただし批評役が見ているのは各区間の説明文と中央のコマで、映像を通しでは見ていない
 - **判定役の一致の数字の読み方**: EditDuet の「判定役と人の一致 80.6%（人どうし 78.7%）」は 35 人・二択の調査。MEDit-Bench は LLM の判定役に強い位置の偏りを見つけている（[[web-edit-research-timeline-bench-medit-bench]]）。EditDuet は順序の入れ替えをしたとは書いていない
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **EditDuet: 公開なし**（プロジェクトページはコードを指していない。評価に使った EditStock の素材は有料で、論文でも再配布していない）
 - **Prompt-Driven: 公開なし**（本文にコードの記載が無い。プロンプトと採点基準は「補足資料に保管する」と書くだけ）

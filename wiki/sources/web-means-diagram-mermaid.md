@@ -49,10 +49,10 @@ Mermaid（MIT、star 約 9.1 万）の公式ドキュメント（flowchart の�
 - 経験との照合: [[exp-gyazo-resumption-video]] で西尾は「今の棒グラフいまいち」として「JSON を 1 字ずつ打つ側と、確率が一度に揃う側の比較図」に変えさせた。**処理の順・流れを見せる図**のほうが通じた例で、Mermaid の step はその種類の図を少ない手間で作れる（推測）
 - [[web-timesnap-timecut-hyperframes-webcodecs]] の timesnap は「CSS の transition・animation は意図どおり描けない」と書く。Mermaid の破線は CSS animation なので timesnap では撮れず、WAAPI のシークか HyperFrames の CSS アダプターになる
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **増える表現**: システムや手順の流れ図で、点が順に辺を走り、走っている辺が太くなる 30〜60 秒の mp4（embed 向き）。テキスト 10 行ほどで図が変わるので、Claude Code に図ごと書かせやすい
-- **機械**: galleria WSL（Node は ~/.local/bin）。Windows 側でも可。Mac でも可
+- **機械**: ゲーミング PC の WSL（Node は ~/.local/bin）。Windows 側でも可。Mac でも可
 - **入れるもの**: `@mermaid-js/mermaid-cli`（12.2.0。依存の範囲 `^12.2.0` から、新しく入れれば mermaid 12.3.0 が入るはず＝推測。`npm ls mermaid` で確かめる）、puppeteer が持ってくる Chrome。費用 0、アカウント不要、MIT
 - **成熟度**: リリースが頻繁（mermaid 12.3.0 が 2026-11-03、mermaid-cli 12.2.0 が 2026-11-02）。step 機能は出て 1 週間で、仕様が変わりうる
 - **最小の手順**（WSL）
@@ -62,7 +62,7 @@ Mermaid（MIT、star 約 9.1 万）の公式ドキュメント（flowchart の�
   4. `grep -c animateMotion flow.svg` で step の数が出ることを確かめる
   5. `flow.svg` を HTML にインラインで入れ、`python3 -m http.server 8000`
   6. 撮影は [[web-means-diagram-excalidraw-animate-tldraw]] の骨格と同じ。各フレームで `svg.pauseAnimations(); svg.setCurrentTime(f/FPS)` と、破線を使う場合は `document.getAnimations().forEach(a => { a.pause(); a.currentTime = f/FPS*1000; })` を呼んでからスクリーンショット
-- **日本語**: mmdc は Chrome で描くので、WSL に日本語フォントが無いと豆腐になる（推測）。`fc-list :lang=ja` で確かめ、無ければ `sudo apt install fonts-noto-cjk`（galleria で。CyEC2 ではしない）か、`--cssFile` で `@font-face` を指定
+- **日本語**: mmdc は Chrome で描くので、WSL に日本語フォントが無いと豆腐になる（推測）。`fc-list :lang=ja` で確かめ、無ければ `sudo apt install fonts-noto-cjk`（GPU を積んだ Windows のゲーミング PC で。Ubuntu・aarch64・GPU なしの会社の AWS EC2 ではしない）か、`--cssFile` で `@font-face` を指定
 - **動いたと言える確かめ方**: (1) `flow.svg` に `edge-step-dot` と `animateMotion` がある、(2) 撮った mp4 の 1 秒目と 2 秒目で点が別の辺にいる（stepDuration=1 のとき）、(3) 同じ f の PNG の sha256 が 2 回で一致、(4) `ffprobe` の duration が「step 数 × stepDuration × 周回数」と合い、f と f＋（step 数 × stepDuration × FPS）の PNG が同じ（1 周で元に戻る）
 - **所要の見込み（推測）**: 入れて SVG が出るまで 15 分、撮影まで 1〜2 時間
 

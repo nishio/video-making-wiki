@@ -102,10 +102,10 @@ Runway Dev（API）のモデル一覧には 64 モデルがあり、自社の動
 - **Kling は規約が promo に効く**。無料会員のまま作った出力を作品の宣伝に使うのは「商用」に当たりうるので、会員になるか書面の許可が要る。非会員は Kling の表示も義務。他社は表示を利用者に義務づける文言が無い（Google は SynthID、ByteDance の API は透かしが任意）
 - **Runway は「生成モデル」より「作業場」**になっている。自社の Gen-4.5 は 10 秒・720p 級で、他社の新しいモデル（Kling 4.0・Seedance 2.5・Omni）より短い。一方で Aleph 2.0 は**既存の動画を編集する**モデルで、作品の画面録画や実機の撮影を入れて加工するという、promo で一番要る入れ口を持つ。ただし Runway の API は「入力に重ねた文字」を失敗の原因に挙げているので、文字の多い画面録画を入れると失敗しやすいと読める（未検証）
 - **画面の文字について、5 社の公式の書き方が揃っていない**: Google は「正しく描ける」、ByteDance は「誤る、正しい文字は画像で渡せ」、Runway は「文字を入れると失敗しやすい」、Kling は記述なし。どの社も測定値を出していない。西尾の経験の規則「生成モデルに文字を描かせず、字幕・ロゴは後から合成する」（[[experience-lessons-2026-11]]、[[exp-local-scene-studio]]）は、ByteDance と Runway の公式の記述とは合い、Google の主張とは食い違う
-- **作品の中身（画面・数値・UI）を見せる部分は、生成に任せない方が公式の記述とも合う**。西尾の promo の経験は、canvas に描いて headless Chrome で撮る決定論的な組み立て（[[exp-html-capture-pipeline]]、[[exp-polis-magi-op]]）と、証拠写真を集める版（[[exp-nishio-showreel]]）で、どちらも中身の正確さを組み立ての側で持っていた。丸ごと生成を入れる余地は、中身を見せない「雰囲気のカット」（背景・つなぎ・人物の演技）か、実在の画面を最初・最後のフレームに固定する使い方で、後者は [[exp-galleria-local-video-generation]] の FLF2V の実測（終点は VAE 往復の床まで再現、間はモデルが発明する）がそのまま当てはまると考えられる（各社のホスト型では未測定）
+- **作品の中身（画面・数値・UI）を見せる部分は、生成に任せない方が公式の記述とも合う**。西尾の promo の経験は、canvas に描いて headless Chrome で撮る決定論的な組み立て（[[exp-html-capture-pipeline]]、[[exp-polis-magi-op]]）と、証拠写真を集める版（[[exp-nishio-showreel]]）で、どちらも中身の正確さを組み立ての側で持っていた。丸ごと生成を入れる余地は、中身を見せない「雰囲気のカット」（背景・つなぎ・人物の演技）か、実在の画面を最初・最後のフレームに固定する使い方で、後者は [[exp-gaming-pc-local-video-generation]] の FLF2V の実測（終点は VAE 往復の床まで再現、間はモデルが発明する）がそのまま当てはまると考えられる（各社のホスト型では未測定）
 - **費用は障壁ではない**: 15 秒を 1 案作る費用は、Omni で約 $1、Seedance 2.5 の 720p で約 $3.5、Veo 3.1 で $6。何案も作って捨てられる。障壁は規約（Kling の非会員、Dreamina の非商用）と、中身の正確さ
 
-[[exp-galleria-local-video-generation]] の「外部の hosted モデル（Kling 3.0 約 $0.029/s、Seedance 1.5 Pro $0.0247/s〜、Veo 3.1 は 48kHz の同期音声と台詞）」は二次情報の数字で、2026-11 時点の公式の数字（上の表）とは桁が違うものがある。Kling 3.0 は Runway 経由で 720p 音声あり 13 credits = $0.13/秒（Standard）。Seedance 1.5 Pro は 2026-11-11 に退役、Veo 3.1 は Gemini API での Preview が停止した。
+[[exp-gaming-pc-local-video-generation]] の「外部の hosted モデル（Kling 3.0 約 $0.029/s、Seedance 1.5 Pro $0.0247/s〜、Veo 3.1 は 48kHz の同期音声と台詞）」は二次情報の数字で、2026-11 時点の公式の数字（上の表）とは桁が違うものがある。Kling 3.0 は Runway 経由で 720p 音声あり 13 credits = $0.13/秒（Standard）。Seedance 1.5 Pro は 2026-11-11 に退役、Veo 3.1 は Gemini API での Preview が停止した。
 
 ## Open Questions
 

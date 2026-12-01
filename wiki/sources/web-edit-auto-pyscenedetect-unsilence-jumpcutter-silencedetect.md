@@ -60,10 +60,10 @@ sources:
 - **無音を詰めるなら auto-editor 一択**（[[web-edit-auto-auto-editor]]）: unsilence・jumpcutter は止まっていて、auto-editor は月 1〜2 回出ていて、エディタへの書き出しまである。silencedetect は「何秒の無音がどこに何回あるか」を測るのに使う。ffmpeg だけで済むので、検査（[[web-check-loudness-ffmpeg-loudnorm-ebur128]] と同じ流れ）に足しやすい
 - **[[exp-shortmovie-draft-generator]] との関係**: 2 は Whisper のセグメントの時刻を正にした。silencedetect の無音の区間は、セグメントの切れ目が本当に発話の切れ目か（話の途中で切れていないか）を確かめる別の物差しになる（推測）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **表現できるようになること**: 録画のどこで画面が替わり、どこが黙っているかの一覧（CSV・記録）を、見る前に作る。場面ごとの分割ファイル。効く型: talk（講演・LT の録画の下見）、promo（素材選び）
-- **機械**: galleria WSL。GPU 不要
+- **機械**: ゲーミング PC の WSL。GPU 不要
 - **入れるもの・費用**: PySceneDetect 0.7.3（`scenedetect-headless`）。ffmpeg は既にある。費用 0、アカウント不要。BSD-3 / LGPL・GPL（ffmpeg の構成による）
 - **成熟度**: PySceneDetect は活発（前日にリリース）。unsilence・jumpcutter は止まっているので入れない
 - **最小の手順（WSL）**:

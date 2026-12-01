@@ -86,13 +86,13 @@ sources:
   - 西尾の道具 2 の「話している内容に肯定的に」に近いのは、OpenShorts のフックの「no fake claims」だけ。話者に不利な切り抜きを避ける規則はどれにもない
 - **talk の型の切り抜きへの注意**: どの基準も SNS の拡散（promo）向け。解説の講演から「理解させる」短尺を作る基準ではない（[[exp-shortmovie-draft-generator]] の Open Questions と同じ問い）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **表現できるようになること**: 手元の講演・LT の録画から、縦型の切り抜き候補を手元で（素材を外に出さずに）作る。西尾の道具の選択の規則と並べて比べる。効く型: promo
-- **機械**: galleria。OpenShorts は Docker（galleria Windows の Docker Desktop＋WSL2。**Docker が galleria に入っているかは未確認、無ければ入れるかは西尾が決める**）。GPU は RTX 5080（VRAM の見込み: Whisper large-v3-turbo fp16 と検出のモデルで 8GB、README の記述）。ローカル LLM なら Ollama も要る（未導入。VRAM は 7〜8B モデルで数 GB、推測）
+- **機械**: GPU を積んだ Windows のゲーミング PC。OpenShorts は Docker（ゲーミング PC の Windows の Docker Desktop＋WSL2。**Docker がゲーミング PC に入っているかは未確認、無ければ入れるかは西尾が決める**）。GPU は RTX 5080（VRAM の見込み: Whisper large-v3-turbo fp16 と検出のモデルで 8GB、README の記述）。ローカル LLM なら Ollama も要る（未導入。VRAM は 7〜8B モデルで数 GB、推測）
 - **費用・アカウント**: OpenShorts は自分で動かせば 0。選択に Gemini を使うなら **要: Gemini の API キー**（README は「< $0.01 per 10-min video」）。ローカル LLM ならキー不要。AI-Youtube-Shorts-Generator の local は **要: OpenAI か Gemini のキー**。SupoClip は **要: AssemblyAI のキー**。AutoClip はアプリ無料、分析に LLM のキーかローカル LLM
 - **成熟度**: OpenShorts は毎日 commit、ただしホスト版の課金の変更も同じ repo に入る。AI-Youtube-Shorts-Generator のコードは 2026-06 から止まり気味。ClipsAI は止まっている
-- **最小の手順（OpenShorts、galleria の WSL か PowerShell。README のまま。ローカル LLM の行は README の例）**:
+- **最小の手順（OpenShorts、ゲーミング PC の WSL か PowerShell。README のまま。ローカル LLM の行は README の例）**:
   ```bash
   mkdir -p ~/video-tools-trial && cd ~/video-tools-trial
   git clone https://github.com/mutonby/openshorts.git && cd openshorts

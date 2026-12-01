@@ -4,7 +4,7 @@ summary: YouTube の 47 秒動画「Visual Jev 4BでGyazoを仕分ける — 1�
 video_types: [promo]
 sources:
   - exp-gyazo-resumption-video.md
-  - exp-gyazo-resumption-plan-galleria.md
+  - exp-gyazo-resumption-plan-gaming-pc.md
   - exp-html-capture-pipeline.md
   - ~/gyazo-resumption-video/src/hype.html, src/audio_hype2.py, src/capture.mjs, README.md, youtube/UPLOAD.md（commit 2e1557d）
   - grasp-nishio の Claude Code session 2d32ec8d（2026-09-30、モデルは claude-opus-5-5）
@@ -95,7 +95,7 @@ ffmpeg             無音の映像と wav を重ねる
 - 1 枚目: 4 問を「1 問ずつ」「同時だが画像は毎回読む」「同時で画像は 1 回」で処理した時間（299.9 → 192.0 → 145.9 ms）
 - 2 枚目: 同じ Qwen3-VL-4B に 7 問を JSON で答えさせると 1 枚 1.57 秒、Visual Jev 4B は 0.28 秒で約 5.6 倍
 - 横棒は 0.5 秒ずつずらして 0.25 秒で伸ばし、伸びきる直前に数字を出す
-- **2 枚目の数字は、この動画のために測り直した**。最初は部品だけの比較（約 5 倍）を出していたが、西尾が「この比較の仕方はちょっとおかしくてVLMを使ってJSONを生成する場合と比較すべきだよね」と指摘した。Mac の Claude が依頼文を書き、galleria の Claude が同じ画像 100 枚・同じ 7 問・同じ GPU で測った（[[exp-gyazo-resumption-video]] の「比較を測り直した手順」）
+- **2 枚目の数字は、この動画のために測り直した**。最初は部品だけの比較（約 5 倍）を出していたが、西尾が「この比較の仕方はちょっとおかしくてVLMを使ってJSONを生成する場合と比較すべきだよね」と指摘した。Mac の Claude が依頼文を書き、GPU を積んだ Windows のゲーミング PC の Claude が同じ画像 100 枚・同じ 7 問・同じ GPU で測った（[[exp-gyazo-resumption-video]] の「比較を測り直した手順」）
 - 画面には条件を一行だけ（「RTX 5080・同じ100枚・中央値の実測」）。条件の全部は YouTube の説明文に書いた
 
 ### [0:26–0:34](https://www.youtube.com/watch?v=3YlYrPGbluA&t=26s) 時計が回り「43分24秒」（2 つ目の山）
@@ -132,11 +132,11 @@ BGM も numpy で 1 から合成した（`audio_hype2.py`、約 160 行）。サ
 
 | 版 | 尺 | 何が変わったか |
 |---|---|---|
-| v1 | 2分52秒 | galleria の Claude の構成案（作業の順に数字を並べる）を、気づきを背骨にした物語に組み替えた |
+| v1 | 2分52秒 | ゲーミング PC の Claude の構成案（作業の順に数字を並べる）を、気づきを背骨にした物語に組み替えた |
 | v2 | 1分55秒 | 「"AI"だとモデルがわからない、明示しろ」「Visual Jevの話も超重要、これが一番大事」で Visual Jev 4B を主役に |
 | v3〜v3e | 47秒 | 「展開が遅くてだるい、ドーパミンアゲアゲ動画にして」で 0.5 秒ごとの叩き込みに。曲の作り直し、比較の測り直し、言い方の直しで v3e まで |
 
-西尾の発言と変えたことの全部は [[exp-gyazo-resumption-video]]、galleria の構成案は [[exp-gyazo-resumption-plan-galleria]]。
+西尾の発言と変えたことの全部は [[exp-gyazo-resumption-video]]、ゲーミング PC の構成案は [[exp-gyazo-resumption-plan-gaming-pc]]。
 
 ## 自分で作り直すなら
 

@@ -84,7 +84,7 @@ sources:
 - **talk に当たる長い解説は、流行の中で少数派だが確かに作られていた**。分類器のラベルでは教育・科学は 1 割強で、広告・ゲーム・AI が主だった。手で選んだ件では「教育の解説」は他の経路の 2〜4 倍の尺（中央値 102 秒）で、4 分を超えるものは 1 本を除きナレーション付きと作者が書いていた。[[exp-timeline-2026]] の「9/25 以後は promo に寄った」は、西尾だけでなく流行全体の偏りと同じ向き（ただし集め方が X の検索なので、何が「流行った」かは拡散されやすさにも左右される）
 - **embed（流しっぱなしで発表に埋め込む概念解説）として作った、と書いた例は、このデータセットの開示の中には見つからなかった**（このページで "slide"・"presentation"・"lecture"・"课件"・"授業" などを grep した範囲）。近いのは 10-03 の 1 件「Expressive interactive presentation」（作者が自前の harness で作った対話的な発表の裏側を見せたもの。repo は「成片と対話の分担は未審査」と書く）で、これは話し手が操作する発表で、流しっぱなしの動画ではない。教育の解説はどれも単独で見る前提（YouTube・X・bilibili）で書かれている
 - **描画方式は「名前を書かない JS/Canvas」が最多で、Remotion・HyperFrames・Manim は少数**。西尾の方式（[[exp-html-capture-pipeline]] の canvas＋`renderFrame(f)`＋headless Chrome）は、この「名前のない JS」の側に入る。talk の長い解説では Manim と Remotion が名指しされた
-- **確認の項目に「発音」と「音声の全編」が入っている**のは、[[exp-qualia-video]] の「機械 QA が通っても読み・声質は人間が見ないと分からない」、[[exp-galleria-tts-and-singing]] の「最後は耳」と同じ向き
+- **確認の項目に「発音」と「音声の全編」が入っている**のは、[[exp-qualia-video]] の「機械 QA が通っても読み・声質は人間が見ないと分からない」、[[exp-gaming-pc-tts-and-singing]] の「最後は耳」と同じ向き
 
 
 ## Updates

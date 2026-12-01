@@ -61,10 +61,10 @@ sources:
 - **talk**: 声と BGM の差（Torcoli らの「音楽で 10 LU 以上」）は、ステム（声だけ・BGM だけ）を別々に ebur128 で測れば数字になる（下の手順）
 - **embed**: 会場で流す動画同士の大きさを揃えるなら、全部を同じ統合値・同じ TP に 2 パスで揃えておく（推論。会場での釣り合いは別問題、[[narration-bgm-sound]]）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 音の大きさを数字で決めて揃える（any）。声と BGM の差を測って直す（talk・embed）。短尺の瞬間的な大きさを見張る（promo）
-- **機械**: galleria WSL（ffmpeg は WSL にあると brief に記録。版は `ffmpeg -version` で確かめる）。Windows 側の ffmpeg でも同じだが、フィルタ引数のパスで `\` と `:` が壊れる（[[exp-galleria-ffmpeg-measurement-and-delivery]]）ので WSL を使う。費用・アカウントなし。ffmpeg 本体は LGPL/GPL（ビルドによる）。出力物の利用に制約はない（ライセンス条文は今回読んでいない）
+- **機械**: ゲーミング PC の WSL（ffmpeg は WSL にあると brief に記録。版は `ffmpeg -version` で確かめる）。Windows 側の ffmpeg でも同じだが、フィルタ引数のパスで `\` と `:` が壊れる（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）ので WSL を使う。費用・アカウントなし。ffmpeg 本体は LGPL/GPL（ビルドによる）。出力物の利用に制約はない（ライセンス条文は今回読んでいない）
 - **成熟度**: loudnorm は 2016 年から ffmpeg 本体に入っている。最新安定版 9.0.2（2026-09-18）
 - **最小の手順**（WSL。作業場 `~/video-tools-trial/loud`。ファイル名は例）:
   1. 現状を測る（動画でも wav でも可）:
@@ -100,7 +100,7 @@ sources:
 
 ## Open Questions
 
-- 経験の mix（democracy-river 英語版）が 1 パスだったか、出力の標本化周波数がいくつだったか。`ffprobe` と手順 1 で実物を測れば分かる（galleria から Mac の repo を読むなら Mac 側で）
+- 経験の mix（democracy-river 英語版）が 1 パスだったか、出力の標本化周波数がいくつだったか。`ffprobe` と手順 1 で実物を測れば分かる（GPU を積んだ Windows のゲーミング PC から Mac の repo を読むなら Mac 側で）
 - 文書の「dynamic のときだけ 192 kHz」（現行文書・ソース）と、ffmpeg-normalize の CLI 文書の「EBU 正規化は入力を 192 kHz に変える」（[[web-check-loudness-ffmpeg-normalize]]）は言い方が違う。後者は dynamic に落ちる場合を含めた安全側の書き方か。実物で確かめる
 - `stats_file` がどの版から入ったかは確かめていない。9.0.2 で使えれば手順 2 の python は要らない
 - ナレーション＋BGM の mix で、線形のまま `LRA=11` を満たすか。満たさないなら LRA の目標を上げるのと dynamic を受け入れるのとどちらが良いか（R 128 は 1 分未満で LRA を使うなと書く。[[web-ebu-r128-itu-bs1770]]）

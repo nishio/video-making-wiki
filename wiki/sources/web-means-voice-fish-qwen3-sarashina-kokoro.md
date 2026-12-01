@@ -1,6 +1,6 @@
 ---
 type: source
-summary: 2026-11-09 時点で日本語を読める公開 TTS モデルの公式 README・モデルカード・ライセンス本文の比較。Fish Audio Drama 3（48GB 以上）と S2-Pro（24GB 以上、研究用ライセンス）は galleria の 16GB に入らず、Fish のコミュニティライセンスは年商 50 万ドル未満だけ商用可。Qwen3-TTS（Apache-2.0、日本語含む 10 言語）、Sarashina2.2-TTS（日本語特化、非商用）、MioTTS（基盤モデルごとにライセンスが違う）、Kokoro の日本語（自己評価 C+ 以下）
+summary: 2026-11-09 時点で日本語を読める公開 TTS モデルの公式 README・モデルカード・ライセンス本文の比較。Fish Audio Drama 3（48GB 以上）と S2-Pro（24GB 以上、研究用ライセンス）はゲーミング PC の 16GB に入らず、Fish のコミュニティライセンスは年商 50 万ドル未満だけ商用可。Qwen3-TTS（Apache-2.0、日本語含む 10 言語）、Sarashina2.2-TTS（日本語特化、非商用）、MioTTS（基盤モデルごとにライセンスが違う）、Kokoro の日本語（自己評価 C+ 以下）
 video_types: [any]
 url: https://github.com/QwenLM/Qwen3-TTS
 author: Fish Audio（39 AI, Inc.）、Alibaba Qwen、SB Intuitions、Aratako、hexgrad
@@ -76,17 +76,17 @@ sources:
 
 ## この wiki への含意
 
-- **galleria（RTX 5080 16GB）で動く候補は Qwen3-TTS・MioTTS・Kokoro・Irodori（既使用）**。Fish の Drama 3（48GB）と S2-Pro（24GB）は公式の数値で 16GB に入らない
-- **商用とライセンス**: 西尾の発信を会社の業務として出すなら、Fish の「Annual Revenue … You and Your Affiliates」は会社の売上で判定されうる（条文からの推論。どの名義で使うかは西尾が決める）。Sarashina は非商用。条件が閉じているのは Qwen3-TTS（Apache-2.0）、MioTTS の 0.6B・1.7B（Apache-2.0）、Kokoro（Apache-2.0）、Irodori-TTS-500M-v3（MIT）。[[exp-galleria-tts-and-singing]] の「license で在庫が二分される」に、**売上の閾値**という三つ目の軸が加わった
+- **ゲーミング PC（RTX 5080 16GB）で動く候補は Qwen3-TTS・MioTTS・Kokoro・Irodori（既使用）**。Fish の Drama 3（48GB）と S2-Pro（24GB）は公式の数値で 16GB に入らない
+- **商用とライセンス**: 西尾の発信を会社の業務として出すなら、Fish の「Annual Revenue … You and Your Affiliates」は会社の売上で判定されうる（条文からの推論。どの名義で使うかは西尾が決める）。Sarashina は非商用。条件が閉じているのは Qwen3-TTS（Apache-2.0）、MioTTS の 0.6B・1.7B（Apache-2.0）、Kokoro（Apache-2.0）、Irodori-TTS-500M-v3（MIT）。[[exp-gaming-pc-tts-and-singing]] の「license で在庫が二分される」に、**売上の閾値**という三つ目の軸が加わった
 - **読みの正しさ**: [[exp-qualia-video]]・[[exp-sutra-sync-subtitles]] の失敗は読み違い。Sarashina2.2-TTS は漢字の多音を主題にした唯一のモデルだが非商用。LLM 系の TTS（Qwen3-TTS・MioTTS・Fish）は**ユーザー辞書を持たない**（README に記述なし）ので、読みは台本の `narration` 欄で直すしかない。辞書で直せる VOICEVOX・AivisSpeech・Style-Bert-VITS2 とは運用が違う（[[web-means-voice-voicevox-aivisspeech-user-dictionary]]）
-- **Fish Drama 3 の「一語だけ差し替え」**は、[[exp-qualia-h3-live2d-galleria]] の「正しいテイクが得られない短い区間だけ局所的に再生成する」を音声で行う機能。ただし 48GB 要で galleria では動かず、API（fish.audio）を使うなら有料（未調査）
-- **出力を学習に回す禁止**: Fish（IV(b)）は出力で他の音声生成モデルを学習することを禁じる。[[exp-galleria-tts-and-singing]] の「自分の出力から参照を作る」（Irodori の出力を Irodori の参照に）は Irodori（MIT）なら問題ないが、Fish の出力を Irodori の参照の束に入れる運用は条文に触れうる
+- **Fish Drama 3 の「一語だけ差し替え」**は、[[exp-qualia-h3-live2d-gaming-pc]] の「正しいテイクが得られない短い区間だけ局所的に再生成する」を音声で行う機能。ただし 48GB 要で GPU を積んだ Windows のゲーミング PC では動かず、API（fish.audio）を使うなら有料（未調査）
+- **出力を学習に回す禁止**: Fish（IV(b)）は出力で他の音声生成モデルを学習することを禁じる。[[exp-gaming-pc-tts-and-singing]] の「自分の出力から参照を作る」（Irodori の出力を Irodori の参照に）は Irodori（MIT）なら問題ないが、Fish の出力を Irodori の参照の束に入れる運用は条文に触れうる
 - 型: どれも talk・embed のナレーション。promo の演技（笑い・ささやき）には Fish のタグや Qwen3-TTS の指示文が効くと開発元は書く（未検証）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 自然文の指示で話し方を変える日本語ナレーション（Qwen3-TTS CustomVoice）、3 秒参照の声の複製（Qwen3-TTS Base）。型は talk・embed、promo の語り
-- **機械**: galleria WSL。入れるもの: `qwen-tts`（PyPI）と `Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice` の重み。費用 0、アカウント不要、Apache-2.0。GPU 要・VRAM の見込み: 0.6B なら数 GB（推測。公式の数値なし）
+- **機械**: ゲーミング PC の WSL。入れるもの: `qwen-tts`（PyPI）と `Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice` の重み。費用 0、アカウント不要、Apache-2.0。GPU 要・VRAM の見込み: 0.6B なら数 GB（推測。公式の数値なし）
 - **成熟度**: 2026-01-22 公開、HF の更新は 2026-01-23 が最後。リポジトリの更新状況は GitHub API の制限で確かめられなかった
 - **最小の手順**（WSL。README のコマンドを元に、仮想環境は uv で推測。関数名・引数は README の例から）:
   ```bash

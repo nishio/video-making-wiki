@@ -45,15 +45,15 @@ sources:
 
 ## この wiki への含意
 
-- **Auto FPS は VFR の素材を作る**。暗い会場・室内で手元を撮ると、途中で 24fps に落ちうる。galleria の経験の「画面録画は VFR になりやすい、秒は pts でしか取れない」（[[exp-galleria-ffmpeg-measurement-and-delivery]]）と同じ問題が実機の側にもある。台本どおりの尺合わせ（ナレーションの区間に映像を置く、THINKLET の方式）をするなら、Auto FPS は切る
+- **Auto FPS は VFR の素材を作る**。暗い会場・室内で手元を撮ると、途中で 24fps に落ちうる。GPU を積んだ Windows のゲーミング PC の経験の「画面録画は VFR になりやすい、秒は pts でしか取れない」（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）と同じ問題が実機の側にもある。台本どおりの尺合わせ（ナレーションの区間に映像を置く、THINKLET の方式）をするなら、Auto FPS は切る
 - **HDR は SDR の画面収録と混ぜると色が合わない**（推測。Apple の文書は「対応しない機器には SDR 版が渡る」とだけ書く）。画面収録（Playwright・OBS）・canvas の描画（[[exp-html-capture-pipeline]]）は SDR なので、実機の映像も SDR で撮る（HDR をオフ）のが簡単。HDR のまま撮ったら、編集の前にトーンマッピングが要る
 - **カメラの自動切り替えと手ぶれ補正の「少し拡大」は、実機の画面（小さな表示・LED）の位置を変える**。端末の画面を手元で撮るなら、カメラのロックを入れ、三脚・スマホ用の固定具で撮り、強化手ぶれ補正は切る（推測）
 - THINKLET では縦長 1080×1920 の映像を横長のシーケンスに置き、横に画面のスクリーンショットを並べた（[[exp-thinklet-reading-demo-video]]）。**画面とカメラの合成**は、撮りながらなら OBS のシーン（[[web-means-capture-obs-studio]]）、撮った後なら ffmpeg の overlay か西尾の canvas で並べる
 
-## 着手の仕方（未検証。iPhone と galleria で確かめる）
+## 着手の仕方（未検証。iPhone とゲーミング PC で確かめる）
 
 - **表現できるようになること**: 実機（端末・ハードウェア・紙の本）の動きを手元から撮り、画面収録・コードの描画と色と fps の揃った素材として合成する。効く型: promo（実物）、talk（話し手）、embed（実機のデモの流しっぱなし）
-- **機械**: iPhone（撮影）＋ galleria WSL（ffmpeg で確認と合成）。Mac の写真アプリからも取り出せる
+- **機械**: iPhone（撮影）＋ゲーミング PC の WSL（ffmpeg で確認と合成）。Mac の写真アプリからも取り出せる
 - **入れるもの・費用**: 無し（iPhone の標準カメラ、既にある ffmpeg）。固定具（三脚）は推奨（推測）
 - **最小の手順**:
   1. iPhone の設定 → カメラ: フォーマット「互換性優先」、ビデオ撮影 1080p・30fps、HDR ビデオ オフ、Auto FPS オフ、カメラのロック オン、強化手ぶれ補正 オフ、ホワイトバランスのロック オン

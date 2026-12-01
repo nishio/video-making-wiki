@@ -78,10 +78,10 @@ sources:
 - ReazonSpeech のコーパスの「情報解析に限る」はコーパスの条件で、学習済みモデル（Apache-2.0）を使って字幕を作ることはこの条件の外と読める（推測。モデルのカードはコーパスの条件に触れていない）
 - 型: talk・embed の字幕づくり。promo で歌の字幕を付けるなら、Qwen3-ASR が歌声に対応と書くので試す価値がある（Polis の英語の歌、[[exp-polis-magi-op]]）。ただし整列モデルの音声の種類は「Speech」だけ
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: 日本語の録音＋台本から、語・字単位の時刻（字幕・カラオケ風の強調・同期解説の光る位置）を作る。VOICEVOX 以外の声（録音、外部 TTS）でも同期解説の形（[[exp-sutra-sync-subtitles]]）が作れる。効く型: talk、embed
-- **機械**: galleria WSL（GPU）。MFA は CPU で動く
+- **機械**: ゲーミング PC の WSL（GPU）。MFA は CPU で動く
 - **入れるもの**: `qwen-asr` 0.0.6（＋PyTorch の CUDA 12.8 版、推測）。MFA は Miniforge（conda）＋ `montreal-forced-aligner` 3.4.x ＋ sudachipy。費用 0、アカウント不要。モデルの重みは初回に Hugging Face から取得（0.6B なので数 GB 未満と推測）
 - **VRAM の見込み**: Qwen3-ForcedAligner-0.6B を bfloat16 で 2〜4GB（推測。0.6B パラメータから）
 - **成熟度**: qwen-asr は 2026-01 の 0.0.x で若い。MFA は 2026-10 まで更新
@@ -89,7 +89,7 @@ sources:
 ### 最小の手順
 
 ```bash
-# galleria WSL: Qwen3-ForcedAligner
+# ゲーミング PC の WSL: Qwen3-ForcedAligner
 mkdir -p ~/video-tools-trial/qwen-align && cd ~/video-tools-trial/qwen-align
 uv venv --python 3.12 && . .venv/bin/activate
 uv pip install torch --index-url https://download.pytorch.org/whl/cu128   # RTX 50 系向け（推測）

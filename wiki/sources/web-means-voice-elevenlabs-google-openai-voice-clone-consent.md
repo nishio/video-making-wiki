@@ -23,7 +23,7 @@ sources:
 
 ## 何の文献か
 
-- 各社の公式ドキュメント・ポリシー・ライセンス本文（一次資料）。法的な解釈ではなく、各社が**何を要求しているか**の記録。日本の法の扱いは [[exp-galleria-tts-and-singing]] にある galleria-wiki の整理（法務省の解釈指針、2026-08-07 公表）を参照し、ここでは原典を読んでいない
+- 各社の公式ドキュメント・ポリシー・ライセンス本文（一次資料）。法的な解釈ではなく、各社が**何を要求しているか**の記録。日本の法の扱いは [[exp-gaming-pc-tts-and-singing]] にあるゲーミング PC 側の wiki の整理（法務省の解釈指針、2026-08-07 公表）を参照し、ここでは原典を読んでいない
 
 ## 書いてあること
 
@@ -72,31 +72,31 @@ sources:
 |---|---|---|
 | GPT-SoVITS | なし | MIT。条項なし（[[web-means-voice-gpt-sovits]]） |
 | Style-Bert-VITS2 | なし | AGPL-3.0。強制力の無い「お願い」で「なりすまし・ディープフェイク作成目的」に使わないで（[[web-means-voice-style-bert-vits2]]） |
-| Irodori-TTS v4.1-Small | なし。SilentCipher の透かしが常に入る | MIT（[[exp-galleria-tts-and-singing]]） |
+| Irodori-TTS v4.1-Small | なし。SilentCipher の透かしが常に入る | MIT（[[exp-gaming-pc-tts-and-singing]]） |
 | Fish Audio（Drama 3 ほか） | なし | 「generate speech that imitates the voice of an identifiable natural person **without that person's prior consent**」を禁止。第三者に複製を提供するなら同等の制限で縛ること（IV(b)、[[web-means-voice-fish-qwen3-sarashina-kokoro]]） |
 | COEIROINK（MYCOEIROINK） | 規約に手順の言及のみ（ページは読めなかった） | 提供モデルからの転移学習は MYCOEIROINK の手順の例外だけ（[[web-means-voice-coeiroink-terms]]） |
 
 ## この wiki への含意
 
 - **西尾が自分の声を複製する場合、商用サービスは同意の手続き（ElevenLabs の検証・Google の同意文）が本人確認を兼ねる**。ローカルの OSS は同意の記録をどこにも残さないので、自分で残す必要がある（例: 録音の日付・目的・使う範囲を書いた README を、参照音声と同じ場所に置く。推測による運用案）
-- **他人の声**: ElevenLabs の PVC は同意があっても他人の声を作れない。IVC は「権利と同意がある」と自分で確認するだけ。ローカルの OSS は技術的には何でもできる。[[exp-galleria-tts-and-singing]] の galleria-wiki の結論「公開前に誰かの声に聞こえないかを人間が聴く関門を置く。似ていたら捨てる」は、**本人の声を使うときにも**「本人に聞こえすぎて誤解されないか」の関門として裏返しで要る（本人の声が本人の発言でないことを語る、という開示の問題。推測）
+- **他人の声**: ElevenLabs の PVC は同意があっても他人の声を作れない。IVC は「権利と同意がある」と自分で確認するだけ。ローカルの OSS は技術的には何でもできる。[[exp-gaming-pc-tts-and-singing]] のゲーミング PC 側の wiki の結論「公開前に誰かの声に聞こえないかを人間が聴く関門を置く。似ていたら捨てる」は、**本人の声を使うときにも**「本人に聞こえすぎて誤解されないか」の関門として裏返しで要る（本人の声が本人の発言でないことを語る、という開示の問題。推測）
 - **開示**: OpenAI は TTS の声が AI であることの明示を求め、ElevenLabs は法が求める場合の開示を求める（[[web-means-voice-google-azure-openai-elevenlabs-tts]]）。本人の声の複製を動画で使うなら、grasp-nishio の「動画ではモデル名を明示する」に加えて「この声は○○で合成した西尾の声」と書くのが筋（推測）
 - **学習研究との関係**: [[web-mayer-2003-voice-principle-tts]] はプロの声優の録音が現代の合成音声より学習・評価とも上と報告（Siegle & Craig 2024）。本人の声の複製と本人の録音を比べた研究は読んだ範囲に無い
 - 声だけでなく顔も複製する経路（HeyGen の分身の同意の録画）は [[web-means-voice-heygen-live2d-avatar]]、作った音声に既存の映像の口を合わせる道具は [[web-means-voice-latentsync-musetalk-lipsync]]
 - 型: talk（本人が解説する）、embed（講演の中で流す映像の声を、講演者本人の声にそろえる）、promo（本人の語り）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 西尾本人の声のナレーション。型は talk・embed・promo
 - **機械と選び方**:
-  - ローカル（費用 0、アカウント不要）: GPT-SoVITS（galleria WSL、参照 3〜10 秒でゼロショット、[[web-means-voice-gpt-sovits]]）か Irodori-TTS v4.1-Small（galleria、既に動いた実績あり、参照の束 30 秒、[[exp-galleria-tts-and-singing]]）
+  - ローカル（費用 0、アカウント不要）: GPT-SoVITS（ゲーミング PC の WSL、参照 3〜10 秒でゼロショット、[[web-means-voice-gpt-sovits]]）か Irodori-TTS v4.1-Small（GPU を積んだ Windows のゲーミング PC、既に動いた実績あり、参照の束 30 秒、[[exp-gaming-pc-tts-and-singing]]）
   - 商用: ElevenLabs IVC（**要: アカウント、Starter $6/月**、1〜2 分の録音）、PVC（**要: Creator $22/月**、30 分〜3 時間の録音、本人の声の検証）、Google Instant Custom Voice（**要: 許可の申請**）
 - **成熟度**: ElevenLabs のドキュメント・ポリシーは 2026-10 に更新。Google の Instant Custom Voice は許可制のまま
-- **最小の手順**（ローカル、Irodori の既存の環境を使う場合。コマンドの細部は [[exp-galleria-tts-and-singing]] の記録と Irodori の README で確かめる）:
+- **最小の手順**（ローカル、Irodori の既存の環境を使う場合。コマンドの細部は [[exp-gaming-pc-tts-and-singing]] の記録と Irodori の README で確かめる）:
   1. 西尾が静かな部屋で、[[exp-qualia-video]] の比較用原稿のうち 30 秒ぶんを読み、48 kHz の WAV で録る（録る・使うの判断は西尾）
   2. 同じ場所に `CONSENT.md`（録音日、本人、使う範囲＝自分の動画のナレーション、第三者に渡さない）を置く
   3. その WAV を 10 秒ずつに切り、Irodori の `--ref-wavs` の束にして比較用原稿を焼く。並行して GPT-SoVITS の `ref_audio_path` に 1 本（3〜10 秒）を渡して焼く
-- **動いたと言える確かめ方**: (1) 両方の WAV が出る。(2) 西尾本人と第三者 1 人が、本人の録音・Irodori・GPT-SoVITS・AivisSpeech（まお）を RMS を揃えて聴き、「本人に聞こえるか」「読みが正しいか」を記録。(3) Irodori は peak ≥ 0.98 の本を参照の束から外したか（[[exp-galleria-tts-and-singing]] の落とし穴）
+- **動いたと言える確かめ方**: (1) 両方の WAV が出る。(2) 西尾本人と第三者 1 人が、本人の録音・Irodori・GPT-SoVITS・AivisSpeech（まお）を RMS を揃えて聴き、「本人に聞こえるか」「読みが正しいか」を記録。(3) Irodori は peak ≥ 0.98 の本を参照の束から外したか（[[exp-gaming-pc-tts-and-singing]] の落とし穴）
 - **所要の見込み（推測）**: 録音 30 分、ローカルの試し焼き 1〜2 時間（GPT-SoVITS の導入を除く）
 - **西尾が決めること**: 自分の声を複製するか／どの範囲で使うか（自分の動画だけか）／商用サービスに声を預けるか（ElevenLabs・Google は声のデータを先方に送る）
 
@@ -105,4 +105,4 @@ sources:
 - ElevenLabs の PVC の検証の具体的な方法（ドキュメントは「verification process」「Voice CAPTCHA」の語だけで、何を読むかは書いていない）
 - Azure Personal Voice の同意の要件（未読）
 - 本人の声の複製で作ったナレーションに、本人の録音でないことの開示が要るか（各社の規約は AI であることの開示を求めるが、本人の声の場合の扱いは書いていない）
-- 日本の法務省の解釈指針の原典は未読（[[exp-galleria-tts-and-singing]] の記述のみ）
+- 日本の法務省の解釈指針の原典は未読（[[exp-gaming-pc-tts-and-singing]] の記述のみ）

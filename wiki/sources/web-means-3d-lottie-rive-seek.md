@@ -66,10 +66,10 @@ AE のエクスプレッション、Lottie の対応機能、Rive の概要、�
 - **embed（流しっぱなし）との相性**: Rive の強みの状態機械（クリックやホバーで分岐）は、流しっぱなしの動画には使い道が薄く、しかも止めて撮りにくい。動画に使うなら線形アニメだけで作る。
 - 費用: Rive の無料プランで書き出した .riv はスプラッシュ画面が出る、と料金表が書く。動画の頭にスプラッシュが入るかは試していない。
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 既成の Lottie 素材（アイコンの動き、イラストの動き）や Rive の線形アニメを、自前の canvas 動画の部品として時刻どおりに置く。promo（ロゴ・アイコンの作り込み）、talk・embed（図の中の小さな動き）
-- **機械**: galleria WSL（GPU 不要。dotlottie-web は Canvas 2D と WASM）。Mac でも同じ。入れるもの: `@lottiefiles/dotlottie-web@0.82.1` か `lottie-web@5.13.0`、Rive なら `@rive-app/canvas@2.49.4`。費用 0（Rive のスプラッシュ無しは Cadet $9/seat/月）。アカウント: Lottie の素材を LottieFiles から取るなら要（推測）、Rive Editor は要、Rive CLI は不要
+- **機械**: ゲーミング PC の WSL（GPU 不要。dotlottie-web は Canvas 2D と WASM）。Mac でも同じ。入れるもの: `@lottiefiles/dotlottie-web@0.82.1` か `lottie-web@5.13.0`、Rive なら `@rive-app/canvas@2.49.4`。費用 0（Rive のスプラッシュ無しは Cadet $9/seat/月）。アカウント: Lottie の素材を LottieFiles から取るなら要（推測）、Rive Editor は要、Rive CLI は不要
 - **成熟度**: dotlottie-web と Rive ランタイムは 2026-11 にも更新。lottie-web は 2025-05 から版が出ていない
 - **最小の手順（WSL）**:
   ```sh
@@ -84,7 +84,7 @@ AE のエクスプレッション、Lottie の対応機能、Rive の概要、�
   #   window.renderFrame = f => dl.setFrame(f * dl.totalFrames / window.TOTAL_FRAMES);
   # 既存の capture.mjs（canvas.toDataURL 版）で撮る
   ```
-  `anim.lottie` は手元で作るか、利用条件を確かめた素材を西尾が選ぶ（素材のダウンロードは CyEC2 ではしない）
+  `anim.lottie` は手元で作るか、利用条件を確かめた素材を西尾が選ぶ（素材のダウンロードはUbuntu・aarch64・GPU なしの会社の AWS EC2 ではしない）
 - **動いたと言える確かめ方**: (1) 撮影中にネットワークを切っても（または DevTools の request ログに jsdelivr が出ない）最後まで撮れる、(2) `stills` で同じ f を 2 回撮って `cmp` が一致、(3) 最初のコマが空白でない（Remotion が書く初期化のバグの有無の確認。f=0 と f=1 を撮って見比べる）
 - **所要の見込み（推測）**: 素材があれば半日
 

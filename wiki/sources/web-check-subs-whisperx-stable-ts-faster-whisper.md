@@ -65,10 +65,10 @@ sources:
 - stable-ts の `original_split=True` は、台本の 1 行＝字幕 1 枚という作りに合う。改行は BudouX で文節の切れ目に置いてから渡す（[[web-check-subs-budoux]]）
 - 型: talk（ナレーション付きの解説）、embed（流しっぱなしで字幕に頼る）。promo の歌の字幕（Polis の英語の歌、[[exp-polis-magi-op]]）は、歌声に Whisper 系の時刻が合うかは未知（歌は話し声より崩れやすい、推測）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: 録音した日本語のナレーション＋台本のテキストから、台本どおりの文字で時刻の付いた SRT / ASS を自動で作る。効く型: talk、embed
-- **機械**: galleria WSL（GPU）。CPU でも動く（`--device cpu --compute_type int8`）が遅い
+- **機械**: ゲーミング PC の WSL（GPU）。CPU でも動く（`--device cpu --compute_type int8`）が遅い
 - **入れるもの**: stable-ts 2.19.1（＋faster-whisper 1.2.1 を使うなら `stable-ts[fw]`）、または whisperx 3.8.6。PyTorch は **RTX 5080（Blackwell）では CUDA 12.8 以上のビルドが要る**（WhisperX の README が CUDA 12.8 を指定。RTX 50 系の要件は推測）。費用 0、アカウント不要（話者分離を使わない限り）。モデルは初回に Hugging Face から自動で落ちる
 - **VRAM の見込み**: large-v3 / turbo の書き起こし＋wav2vec2 の整列で 4〜8GB（根拠: faster-whisper・WhisperX の README の数値から推測）。16GB で足りる
 - **成熟度**: WhisperX は 2026-06 まで更新が続く。stable-ts は 2025-08 が最新。faster-whisper は 2025-10
@@ -76,7 +76,7 @@ sources:
 ### 最小の手順
 
 ```bash
-# galleria WSL
+# ゲーミング PC の WSL
 mkdir -p ~/video-tools-trial/align && cd ~/video-tools-trial/align
 uv venv --python 3.12 && . .venv/bin/activate
 uv pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128   # RTX 50 系向け（推測）

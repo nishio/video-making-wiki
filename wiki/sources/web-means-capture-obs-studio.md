@@ -1,6 +1,6 @@
 ---
 type: source
-summary: OBS Studio（v33.0.1、2026-10-29、GPL-2.0）の公式ナレッジベースと obs-websocket 5.x のプロトコル文書。録画の形式は Hybrid MP4（30.2〜。落ちても壊れにくく、章マーカーを入れられる）、NVENC などのハードウェア符号化、起動オプション（--profile・--scene・--startrecording 等）、内蔵の WebSocket（28〜、既定ポート 4455）で StartRecord／StopRecord／CreateRecordChapter を外から呼べる。galleria の Windows で、台本を動かす側と別に「画面全体・実機のカメラを撮る係」に置ける
+summary: OBS Studio（v33.0.1、2026-10-29、GPL-2.0）の公式ナレッジベースと obs-websocket 5.x のプロトコル文書。録画の形式は Hybrid MP4（30.2〜。落ちても壊れにくく、章マーカーを入れられる）、NVENC などのハードウェア符号化、起動オプション（--profile・--scene・--startrecording 等）、内蔵の WebSocket（28〜、既定ポート 4455）で StartRecord／StopRecord／CreateRecordChapter を外から呼べる。ゲーミング PC の Windows で、台本を動かす側と別に「画面全体・実機のカメラを撮る係」に置ける
 video_types: [promo, talk, embed]
 url: https://obsproject.com/kb/standard-recording-output-guide
 author: OBS Project（ナレッジベース・GitHub）／obs-websocket-community-projects（obs-websocket-js）／Microsoft（WSL の docs）／BlankSourceCode（obs-zoom-to-mouse）
@@ -69,12 +69,12 @@ sources:
 - **Playwright の録画と比べた使いどころ**: ブラウザの中だけなら Playwright の録画で足りる（OBS は要らない）。OBS が要るのは、(1) ブラウザ以外（デスクトップアプリ、Unity、ComfyUI の UI、端末と複数ウィンドウ）、(2) 実機のカメラ（USB のカメラやキャプチャーボード）と画面を同時に録る、(3) Windows のフォント・GPU の描画のまま撮りたい、とき
 - **Playwright で動かした操作を OBS で撮るとき、OS のカーソルは動かない**（推測。Cap の cap-demo skill が「virtual input only (CDP mouse/keyboard — the user's real cursor is never touched)」と書くのと同じ仕組み。[[web-means-capture-cap]]）。OBS の Capture Cursor はオフにし、Playwright の `showActions` のカーソルを画面に描かせる
 - THINKLET のデモは iPhone で撮った縦の映像と画面のスクリーンショットを Premiere で並べた（[[exp-thinklet-reading-demo-video]]）。OBS なら「カメラ（実機）＋画面」を 1 つのシーンにして同時に録れる。撮った後に並べる手間が減るが、配置は撮る前に決めることになる
-- 画面録画は VFR になりやすい（[[exp-galleria-ffmpeg-measurement-and-delivery]]）。OBS の録画は設定した FPS の CFR で出るはず（推測。KB には明記が無い）。ffprobe で確かめる
+- 画面録画は VFR になりやすい（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）。OBS の録画は設定した FPS の CFR で出るはず（推測。KB には明記が無い）。ffprobe で確かめる
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **表現できるようになること**: Windows の画面・アプリ・実機のカメラを、台本のスクリプトから録画の開始・停止・章打ちをして撮る。効く型: promo（作品の実画面）、talk（画面＋話し手のカメラ）、embed（操作の流れ）
-- **機械**: galleria Windows（OBS）。台本のスクリプトは Windows 側の node か、WSL から（ホスト IP か mirrored モード）
+- **機械**: ゲーミング PC の Windows（OBS）。台本のスクリプトは Windows 側の node か、WSL から（ホスト IP か mirrored モード）
 - **入れるもの**: OBS Studio 33.0.1（obsproject.com のインストーラ。winget の ID は未確認）、Node のライブラリ `obs-websocket-js@5.0.8`（Windows 側の作業フォルダに npm で）。費用 0、アカウント不要。GPL-2.0（使って撮るだけなら条件は撮った動画に及ばない、と読むのが普通だが、条文の該当箇所は読んでいない）。NVENC を使う（RTX 5080。GPU の負荷は小さいはず、VRAM の見込みは公式の記述なし）
 - **成熟度**: 33.0 が 2026-10、毎月の点リリース。WebSocket の 5.x は 2022 から同じ形
 - **最小の手順**:

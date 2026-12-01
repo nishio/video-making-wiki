@@ -3,7 +3,7 @@ type: source
 summary: tsugigami の広告動画のメイキングの解説動画（6 分 40 秒、2026-11-09）を、プロセス動画の作り（まおの声、声の長さから時刻表、canvas の図と字幕、引用は ffmpeg で枠に重ねる）を写して作った経験。解説動画の 3 本目。行の範囲と画面の対応を表（VIS）にし、行の中の語の時刻を「語の手前までを別に合成した長さ」で測り、引用の素材ごとに使う長さを決めた。書き出しは四回
 video_types: [talk]
 sources:
-  - Mac の ~/tsugigami-promo/making/（README.md、script-draft1.md、tts/build_lines.py・synth.py・cues.py・cues.json・word_overrides.json、src/build_timeline.py・explainer.html・capture.mjs、compose.py、assets.py、youtube/UPLOAD.md）。CyEC2 の ~/handoffs-from-mac/2026-11-09-talk-materials/tsugigami-promo/making/ の写しで読んだ（音・映像・画像・out/ は写していない）
+  - Mac の ~/tsugigami-promo/making/（README.md、script-draft1.md、tts/build_lines.py・synth.py・cues.py・cues.json・word_overrides.json、src/build_timeline.py・explainer.html・capture.mjs、compose.py、assets.py、youtube/UPLOAD.md）。EC2 の ~/handoffs-from-mac/2026-11-09-talk-materials/tsugigami-promo/making/ の写しで読んだ（音・映像・画像・out/ は写していない）
   - 同 gitlog/tsugigami-promo-making-mtimes.txt（making/ に commit は無く、ファイルの更新時刻の一覧）
   - exp-tsugigami-promo.md（広告動画そのもの。メイキングの材料の時系列）
   - exp-explainer-video-2026-11.md（写した元のプロセス動画）
@@ -29,7 +29,7 @@ sources:
 
 ```
 tts/build_lines.py    script-draft1.md の〔mN_NN〕の行 → tts/lines.json（読みは READ でかなに開く）
-tts/synth.py          AivisSpeech「まお」（galleria の Engine。Mac から ssh -L 10101 で）→ tts/wav/
+tts/synth.py          AivisSpeech「まお」（GPU を積んだ Windows のゲーミング PC の Engine。Mac から ssh -L 10101 で）→ tts/wav/
 src/build_timeline.py 声の長さから時刻表。行の範囲ごとの画面（VIS）→ src/timeline.js, out/overlays.json, out/concat.txt
 src/explainer.html    1920x1080 の canvas。見出し・枠の名札・図・字幕
 src/capture.mjs       stills <秒...> | video → out/video_noaudio.mp4

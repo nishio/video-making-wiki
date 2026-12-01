@@ -65,7 +65,7 @@ sources:
 - **同じ設定でも 3 回に 1 回は点が変わる**（Video-Bench の 67%）。批評役の指摘は 1 回の結果で採否を決めず、2〜3 回回して共通する指摘を拾う
 - **コマの格子（grid-view）**: Video-Bench が工夫に挙げている。西尾のコンタクトシート（[[exp-html-capture-pipeline]]）と同じ形を、評価役への入力として使っている例
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: 批評役への問いを「1 回 1 種類」に分け、例を見せ、2〜3 回回す、という聞き方の型。道具ではなく問いの設計なので、Gemini（[[web-means-critic-gemini-video-understanding]]）・Claude のコマ（[[web-means-critic-openai-claude-vision-docs]]）・ローカルの Qwen3-VL（[[web-means-critic-qwen3-vl-open-vlms]]）のどれにも使える。型: talk・promo・embed
 - **機械**: どこでも。費用は使う批評役による（Gemini なら **要: API キー・費用（西尾が決める）**）

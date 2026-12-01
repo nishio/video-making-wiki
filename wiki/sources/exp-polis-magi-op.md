@@ -3,8 +3,8 @@ type: source
 summary: アニメ OP の様式（明朝の白字幕と映像の高速交互、拍ごとのカット）を借りて Polis・デジタル民主主義・Plurality を伝える 55 秒動画。HTML Canvas＋headless Chrome で描き、音は Python で合成した。v1 は「しょぼい」と言われ、実物の OP のカット密度に合わせて直したが、メロディの未検証と英語の歌声の品質不足で 2026-09-30 から止まっている
 video_types: [promo]
 sources:
-  - galleria の作業場の polis-magi-op の README.md（commit b5f73bc 時点の記述）
-  - galleria の作業場の polis-magi-op の HANDOFF.md（commit f993146 まで）
+  - ゲーミング PC の作業場の polis-magi-op の README.md（commit b5f73bc 時点の記述）
+  - ゲーミング PC の作業場の polis-magi-op の HANDOFF.md（commit f993146 まで）
   - polis-magi-op の git log（2c82db0 2026-09-30 〜 f993146 2026-10-06、計 10 commit）
   - polis-magi-op src/capture.mjs, src/score.py, src/op.html, sing/*.py
   - grasp-nishio LOG.md 2026-09-30 の項、grasp-nishio wiki/entities/polis-magi-op-on-galleria.md
@@ -17,7 +17,7 @@ sources:
 - 『新世紀エヴァンゲリオン』TV 版 OP の様式（明朝の白字幕と映像の高速交互、青い点の冒頭、生命の樹、十二枚の翼、青空で終わる）を参照して、Polis・デジタル民主主義・Plurality を伝える短い動画。起点は西尾の「Polis は MAGI にインスパイアされている。エヴァOPの音声に重ねて Polis・デジタル民主主義・Plurality を伝える動画を作れないか」（grasp-nishio LOG 2026-09-30）
 - 55 秒、1920×1080、30fps（`src/op.html` の `W, H, FPS`）。128BPM の構成で、イントロ 0–12.7 秒／リフ 13.1–20.6 秒／サビ 20.6–45 秒／アウトロ 45–55 秒（README「構成」）
 - 状態: 2026-09-30 に西尾の指示で制作停止。最新のレンダリングは v3。v4 の修正はソースにだけ入っていて未レンダリング（README 冒頭）。**公開はしていない**
-- 同日、西尾の判断で Mac から galleria へ移管。理由は「腰を据えてかからないとできない」（HANDOFF、grasp-nishio LOG 2026-09-30）
+- 同日、西尾の判断で Mac から GPU を積んだ Windows のゲーミング PC へ移管。理由は「腰を据えてかからないとできない」（HANDOFF、grasp-nishio LOG 2026-09-30）
 
 ## 作り方のパイプライン
 
@@ -65,19 +65,19 @@ ffmpeg -y -i ../out/video_noaudio.mp4 -i ../out/audio.wav -c:v copy -c:a aac -b:
 
 ## 英語の歌声の試み（2026-10-03〜06、終了）
 
-- SoulX-Singer（歌声合成、galleria のローカル GPU）で、VOICEVOX 波音リツを参照の声にして英語の替え歌を歌わせた。伴奏は別プロジェクト zankoku-hannya の伴奏、尺は実物の OP と同じ構成（西尾が案 2 を選択）。西尾の初回評価は「使えそうではある」（HANDOFF、commit 7de02b2）
+- SoulX-Singer（歌声合成、ゲーミング PC のローカル GPU）で、VOICEVOX 波音リツを参照の声にして英語の替え歌を歌わせた。伴奏は別プロジェクト zankoku-hannya の伴奏、尺は実物の OP と同じ構成（西尾が案 2 を選択）。西尾の初回評価は「使えそうではある」（HANDOFF、commit 7de02b2）
 - 西尾の指示: **歌っている英語は字幕に出す**。歌だけでは聞き取りに頼れない。字幕の時刻は生成時の行・音節ごとの開始・終了秒（`sing/out_*/lines.json`）から取る（HANDOFF）
 - 伴奏の時刻を実物の OP の時刻に合わせた: `sing/align_op.py` で音声を突き合わせて OP の構成（イントロ・間奏・A・A'・B・サビ 1 回、91.4 秒）を確かめ、`make_backing.py` で伴奏のサビ 1 を飛ばし頭を 2.4 秒詰めた。`check_backing.py` で ±0.2 秒。こうすると映像のショット時刻を実物からそのまま写せる（HANDOFF）
 - 流れ: 歌詞の下書き（20 行 218 音節）→ `build_full.py` → `takes.py out_X 6`（行ごとに最大 6 回生成し、Whisper の書き起こしが歌詞に一番合う版を採る）→ `check_lines.py`（伴奏と合成、行ごとの書き起こし）→ `review_page.py`（試聴ページ）
 - **落とし穴**: SoulX-Singer の `auto_shift` は行ごとに参照の声の音域へ整数半音で移調するので、伴奏と調がずれる。out_full3 は 20 行の多くが ±2〜7 半音ずれ、西尾の評価は「音程がメチャクチャで聞くに耐えない」。Whisper の一致は音程を見ないので、**渡す前に `pitch_check.py`（librosa の pyin で音節ごとの音高を楽譜と比較）を通す**ことにした。auto_shift を外し版の選択に音程の減点を加えた out_full4 で、音節の 96% が楽譜から 0.5 半音以内になった（HANDOFF、commit 9416d91）
-- **終了**: 2026-10-06、西尾「soulx-singerは英語の歌を歌わせられないかと少し試行錯誤してみたが満足いくクオリティにならなかったので終了」。モデルごと削除したので `sing/` のスクリプトはもう動かない（HANDOFF、commit f993146）。詳細は galleria-wiki の `wiki/soulx-singer-english-singing.md`
+- **終了**: 2026-10-06、西尾「soulx-singerは英語の歌を歌わせられないかと少し試行錯誤してみたが満足いくクオリティにならなかったので終了」。モデルごと削除したので `sing/` のスクリプトはもう動かない（HANDOFF、commit f993146）。詳細はゲーミング PC 側の wiki の `wiki/soulx-singer-english-singing.md`
 
 ## 詰まったこと・落とし穴
 
 - **AI が記憶から打ち込んだメロディは未検証**。サビ 1 行目以外はずれている可能性が高い、と AI 自身が書いている。公開前のブロッカーで、実物の音声と突き合わせたうえで西尾の耳で確かめる手順になっていた（HANDOFF「公開前の必須事項」）。ここが止まりどころになった
 - 事実の言い切りの境界: 「Polis は MAGI にインスパイアされた」は会場ツイート 3 件の引用しか根拠がなく、本人の発言の一次記録が未確認だったので、画面では MAGI→Polis の対比に留めた（README「確認した事実」）。人物・組織の事実は確認済みの範囲だけ載せ、役割語を補完で作らない
 - 音の権利: 出力に載せる音は合成のカバーで、原盤の録音は使わない。YouTube 公開は作曲の権利の包括契約の範囲を前提にした（README「音源」）
-- 機械の移し替え: Mac→galleria で、Chrome のパス（capture.mjs）、node_modules（シンボリックリンクだった）、WSL の numpy 不在、Windows 側にしか node が無い、C: の空き約 3GB（レンダリング 1 回で約 250MB）などが差分になった（HANDOFF「galleria で動かすための差分」）。capture.mjs は commit 6b587ad で Windows の Chrome に合わせた
+- 機械の移し替え: Mac→ゲーミング PC で、Chrome のパス（capture.mjs）、node_modules（シンボリックリンクだった）、WSL の numpy 不在、Windows 側にしか node が無い、C: の空き約 3GB（レンダリング 1 回で約 250MB）などが差分になった（HANDOFF「ゲーミング PC で動かすための差分」）。capture.mjs は commit 6b587ad で Windows の Chrome に合わせた
 
 ## 再利用できる部品
 

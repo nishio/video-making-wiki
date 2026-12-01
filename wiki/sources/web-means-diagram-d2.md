@@ -66,12 +66,12 @@ D2（MPL-2.0）の README、v0.9.0 のリリースノート、INSTALL.md、段�
 - アニメ SVG を撮るなら CSS animation なので `document.getAnimations()` → `currentTime` でシークできる（MDN の記述からの推測。[[web-means-diagram-mermaid]] と同じ方法）
 - **配置が段ごとに動くか**: 各 board を別々にレイアウトするなら、段が進むと前の段の箱の位置が変わりうる（推測。docs に記述なし）。変わると「足していく」感じが壊れる。TALA は `top`・`left` で位置を固定できる（tala.md）ので、必要なら TALA で固定する
 - **PPTX の書き出し**は talk（スライドで話す）に直接効く。西尾の LT は HTML スライド（[[exp-lt-20260909]]）で、PPTX の経路は使っていない
-- 内蔵描画で Chromium が要らないので、galleria・Mac のどちらでも同じ PNG が出やすい（推測。フォントを `.ttf` で渡す前提）。[[web-timesnap-timecut-hyperframes-webcodecs]] が書く「フォントと Chrome の版の差で 1 画素ずれる」問題を避けやすい
+- 内蔵描画で Chromium が要らないので、GPU を積んだ Windows のゲーミング PC・Mac のどちらでも同じ PNG が出やすい（推測。フォントを `.ttf` で渡す前提）。[[web-timesnap-timecut-hyperframes-webcodecs]] が書く「フォントと Chrome の版の差で 1 画素ずれる」問題を避けやすい
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **増える表現**: 箱と矢印の図が段ごとに組み上がる embed（30〜60 秒、5〜8 段）。同じ `.d2` から talk 用の PPTX・PDF も出る
-- **機械**: galleria WSL（Go のバイナリ 1 つ）。Windows の `.msi` でも可。Mac でも可
+- **機械**: ゲーミング PC の WSL（Go のバイナリ 1 つ）。Windows の `.msi` でも可。Mac でも可
 - **入れるもの**: d2 v0.9.0（2026-09-07）。日本語用に Noto Sans JP の static TTF（SIL OFL。Google Fonts から。regular/bold の 2 つ以上）。費用 0、アカウント不要、MPL-2.0
 - **成熟度**: v0.9.0 で大きな変更（TALA 同梱・内蔵描画）が入ったばかり。描画器が新しいので、PNG で崩れる図があるかもしれない（推測）
 - **最小の手順**（WSL）

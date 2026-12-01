@@ -68,7 +68,7 @@ sources:
 
 ### Stable Audio Open
 
-- 1.0 は「variable-length (up to 47s) stereo audio at 44.1kHz」、Small は「up to 11s」（モデルカード）。1.0 は HF でゲート付き（取得にログインと同意が要る。CyEC2 から raw は取れず、HTML のモデルカードを読んだ）
+- 1.0 は「variable-length (up to 47s) stereo audio at 44.1kHz」、Small は「up to 11s」（モデルカード）。1.0 は HF でゲート付き（取得にログインと同意が要る。Ubuntu・aarch64・GPU なしの会社の AWS EC2 から raw は取れず、HTML のモデルカードを読んだ）
 - 学習データは Freesound 472,618 件と FMA 13,874 件、CC0・CC BY・CC Sampling+ のみ。Audible Magic で著作権のある音楽を除いた、と書く（モデルカード Training dataset）。Small の DiT は Freesound だけで学習
 - 限界: 「not able to generate realistic vocals」「better at generating sound effects and field recordings than music」（モデルカード Limitations）
 - Community License（stability.ai）: 研究・非商用は無料。商用は「You must register with Stability AI」、本人と関連会社の年商が 100 万ドルを超えたらライセンスは終了し、Enterprise を申請。配布する時は「Powered by Stability AI」の表示。「You own any outputs generated from the Models」（IV.c.iii）。出力を基盤モデルの学習・改良に使うことは禁止（IV.b）
@@ -80,17 +80,17 @@ sources:
 
 ## この wiki への含意
 
-- **galleria の 2026-09-04 の整理「楽曲は実用的なローカルモデルが無く外部 platform に頼る」**（[[exp-galleria-tts-and-singing]] の楽曲の節）は、少なくとも条件の面では古い。ACE-Step 1.5（技術報告 arXiv 2602.00744 で 2026-02、MIT、商用可と明記、16GB で LM 1.7B 推奨の段）は 2026-09 の時点で既にあった。2026-09 の整理が品質で外したのか、見落としたのかは経験ページから分からない。YuE2 は 2026-09 の公開（README の GitHub Trending 1 位の日付が 2026-09-14、creator permission が 2026-09-16）で、整理とほぼ同時かその後
+- **GPU を積んだ Windows のゲーミング PC の 2026-09-04 の整理「楽曲は実用的なローカルモデルが無く外部 platform に頼る」**（[[exp-gaming-pc-tts-and-singing]] の楽曲の節）は、少なくとも条件の面では古い。ACE-Step 1.5（技術報告 arXiv 2602.00744 で 2026-02、MIT、商用可と明記、16GB で LM 1.7B 推奨の段）は 2026-09 の時点で既にあった。2026-09 の整理が品質で外したのか、見落としたのかは経験ページから分からない。YuE2 は 2026-09 の公開（README の GitHub Trending 1 位の日付が 2026-09-14、creator permission が 2026-09-16）で、整理とほぼ同時かその後
 - **「台詞は local、楽曲は hosted」の非対称**（同）は、ACE-Step 1.5 で崩せる可能性がある。素材台帳の管理（規約の版、生成の設定）は手元で閉じる
 - **numpy で合成する BGM**（[[exp-html-capture-pipeline]]、[[exp-polis-magi-op]]）との違い: numpy 合成は拍と場面の時刻表を同じ格子に乗せられ、権利の申告対象が無い。生成モデルは音色と曲らしさで勝つが、拍の位置は出来上がった音から測り直す必要がある（ACE-Step は BPM・拍子を指定でき、LRC で歌詞の時刻を出す。拍の格子に正確に乗るかは未検証）
 - 型ごと: promo は曲が主導するので ACE-Step／YuE2 の歌付きが効く候補。talk・embed は Moreno & Mayer の向き（[[web-moreno-mayer-2000-coherence-sounds]]）から、歌の無いインストを声より 10 LU 以上下げる（[[web-torcoli-2019-background-ducking]]）のが無難。embed は流しっぱなしなので、ループできる短いインストか、尺ぴったりの曲が要る
 - 既存曲の替え歌（[[exp-sutra-songs-on-music]] の残テ）の伴奏を「カバー生成」で作るのは、元の楽曲の権利（作曲）を消さない。ACE-Step・YuE2 のカバー機能は権利の問題を解決しない（README の免責も許諾を求めている）
 - Stable Audio Open は歌も曲らしさも弱く、効果音・環境音の側（[[web-means-sound-elevenlabs-sfx-mmaudio-foley]]）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 尺と BPM を指定したオリジナルの BGM・歌付きの曲を、手元の GPU で、外部サービスの規約に縛られず作る。効く型: promo（主）、talk・embed（インスト）
-- **機械**: galleria WSL（RTX 5080 16GB）。GPU 要・VRAM の見込み 4.7GB（2B DiT の重み）＋LM 1.7B（根拠: 公式の GPU_COMPATIBILITY.md の Tier 5〜6a）。費用 0、アカウント不要（モデルは Hugging Face から自動取得。ACE-Step 1.5 はゲート無しのモデルカード）
+- **機械**: ゲーミング PC の WSL（RTX 5080 16GB）。GPU 要・VRAM の見込み 4.7GB（2B DiT の重み）＋LM 1.7B（根拠: 公式の GPU_COMPATIBILITY.md の Tier 5〜6a）。費用 0、アカウント不要（モデルは Hugging Face から自動取得。ACE-Step 1.5 はゲート無しのモデルカード）
 - **利用条件の要点**: MIT。モデルカードが商用可と明記。生成物の独自性の確認と AI 関与の開示を README が勧める
 - **成熟度**: 1,410 commit、star 14.5k、最新リリース v0.1.8（2026-05-18）、XL は 2026-04-02。docs に日本語の INSTALL・Tutorial がある
 - **最小の手順（WSL、README の Quick Start より）**:

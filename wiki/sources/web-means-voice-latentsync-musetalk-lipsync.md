@@ -20,7 +20,7 @@ sources:
 
 ## 何の文献か
 
-- 各開発元の README・モデルカード（一次資料）。品質の比較は開発元の自己評価だけ。VRAM の数値は開発元の記述で、galleria で測った値ではない
+- 各開発元の README・モデルカード（一次資料）。品質の比較は開発元の自己評価だけ。VRAM の数値は開発元の記述で、GPU を積んだ Windows のゲーミング PC で測った値ではない
 
 ## 書いてあること
 
@@ -41,7 +41,7 @@ sources:
 
 | モデル | 要点 | 必要な GPU | ライセンス | 出典 |
 |---|---|---|---|---|
-| **InfiniteTalk** | 長さの制限なく音声駆動で動画をダビング・生成（名前と README の説明から）。base は Wan2.1-I2V-14B-480P（[[exp-qualia-h3-live2d-galleria]]） | 公式の数値は読んでいない。galleria-wiki は Wan2.2 の実測から 16GB に入る見込みとしたが未検証 | Apache-2.0。「We claim no rights over the your generated contents」 | HF |
+| **InfiniteTalk** | 長さの制限なく音声駆動で動画をダビング・生成（名前と README の説明から）。base は Wan2.1-I2V-14B-480P（[[exp-qualia-h3-live2d-gaming-pc]]） | 公式の数値は読んでいない。ゲーミング PC 側の wiki は Wan2.2 の実測から 16GB に入る見込みとしたが未検証 | Apache-2.0。「We claim no rights over the your generated contents」 | HF |
 | **daVinci-MagiHuman** | 15B。音声と映像を一緒に生成。対応言語に**日本語**を含む 6 言語。「5-second 256p video in 2 seconds and a 5-second 1080p video in 38 seconds on a single H100」。DMD-2 蒸留で 8 ステップ | H100 での数値のみ。消費者向け GPU の数値は README に無い | Apache-2.0（基盤・蒸留・超解像・推論コードすべて） | HF、GitHub |
 | **LongCat-Video-Avatar 1.5** | LongCat-Video の上の音声駆動の人物動画。音声エンコーダを Whisper-Large に。「Robustly generalizes to **anime**, animals, and complex real-world conditions」。8 ステップの蒸留。`--use_int8` で VRAM を減らせる | README の例は `torchrun --nproc_per_node=2`（2 GPU）。単一 16GB での可否は書かれていない | MIT（重み） | HF |
 
@@ -49,17 +49,17 @@ sources:
 
 ## この wiki への含意
 
-- **[[exp-qualia-h3-live2d-galleria]] の教訓が先に立つ**: 版 3（口だけを重ねて補正）は「同期は改善したが、顔の動きとは別の表現の層になった」。galleria-wiki は「LatentSync（既存動画の口だけを音声に合わせる）も版 3 と同じ所に戻る」と注意している。**ダビング型（LatentSync・MuseTalk）は、演技を作る道具ではなく、合っていない口を直す道具**。H3 で作った魅力的なテイクの音声を VOICEVOX に差し替えたあと、口だけを合わせる用途なら当てはまるが、生命感は戻らない可能性が高い（経験からの推論）
+- **[[exp-qualia-h3-live2d-gaming-pc]] の教訓が先に立つ**: 版 3（口だけを重ねて補正）は「同期は改善したが、顔の動きとは別の表現の層になった」。ゲーミング PC 側の wiki は「LatentSync（既存動画の口だけを音声に合わせる）も版 3 と同じ所に戻る」と注意している。**ダビング型（LatentSync・MuseTalk）は、演技を作る道具ではなく、合っていない口を直す道具**。H3 で作った魅力的なテイクの音声を VOICEVOX に差し替えたあと、口だけを合わせる用途なら当てはまるが、生命感は戻らない可能性が高い（経験からの推論）
 - **音声駆動の生成（InfiniteTalk・MagiHuman・LongCat）は H3 と同じ側**（声と顔の協調を一度に作る）。経験の「H3 を母体に残す」方針の代わりになりうるのは、音声を外から与えられるこちら側。台詞を VOICEVOX・AivisSpeech で決定論的に作り、その音声で人物を動かせば、版 2 の「台詞は正しいが口が合わない」を避けつつ顔の協調を生成に任せられる（設計の推論で未検証）
 - **アニメ調**: クオリアさんはアニメ調。LongCat-Video-Avatar 1.5 はアニメへの汎化を明記し、LatentSync のデモにもアニメの顔がある。MuseTalk・Wav2Lip は写実の顔の検出（S3FD・dwpose）が前提で、アニメ調で顔が取れるかは不明
 - **ライセンス**: 商用で使えるのは MuseTalk（MIT＋重みも商用可）、LatentSync（コード Apache-2.0、1.6 の重みは OpenRAIL++ の利用制限つき）、InfiniteTalk・MagiHuman（Apache-2.0）、LongCat（MIT）。**Wav2Lip は商用禁止**。H3 のライセンスの地域・開示の条件は [[web-genvid2-wan-ltx-hunyuanvideo-minimax-h3]]
-- **galleria の 16GB に入る見込み**: LatentSync 1.5（8GB）と MuseTalk（4GB で動いた記述）は入る。LatentSync 1.6（18GB）は公式の数値で入らない。MagiHuman・LongCat は公式に単一の消費者 GPU の数値が無い
+- **ゲーミング PC の 16GB に入る見込み**: LatentSync 1.5（8GB）と MuseTalk（4GB で動いた記述）は入る。LatentSync 1.6（18GB）は公式の数値で入らない。MagiHuman・LongCat は公式に単一の消費者 GPU の数値が無い
 - 型: promo（キャラクターや人物が語る数秒の見せ場）、talk（話し手のいる解説）、embed（講演に埋め込む、話し手の顔が話す短い映像）。[[exp-qualia-video]] の「解説動画は静止が既定」の結論からは、talk で常に口を動かす必要は無い
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 既にある人物・キャラクターの映像の口を、後から作った TTS の音声に合わせる。型は promo・embed の数秒の見せ場
-- **機械**: galleria WSL。入れるもの: LatentSync（main、1.5 の重みを使う。`setup_env.sh` が環境と重みを入れる）。費用 0、アカウント不要（HF から取得）。利用条件: コード Apache-2.0、1.5・1.6 の重みとも HF のカードで `openrail++`（利用制限つきの責任ある AI ライセンス。条文は未読）。GPU 要・VRAM の見込み 8GB（公式の記述、1.5）
+- **機械**: ゲーミング PC の WSL。入れるもの: LatentSync（main、1.5 の重みを使う。`setup_env.sh` が環境と重みを入れる）。費用 0、アカウント不要（HF から取得）。利用条件: コード Apache-2.0、1.5・1.6 の重みとも HF のカードで `openrail++`（利用制限つきの責任ある AI ライセンス。条文は未読）。GPU 要・VRAM の見込み 8GB（公式の記述、1.5）
 - **成熟度**: 最終 push 2025-06-20、1.6 の後は更新なし（star 約 6,300、参考）。MuseTalk も最終 push 2025-09-26
 - **最小の手順**（WSL。README のコマンドを元に、1.5 への切り替えは推測）:
   ```bash
@@ -72,8 +72,8 @@ sources:
     --inference_steps 20 --guidance_scale 1.5 --enable_deepcache \
     --video_path in.mp4 --audio_path voice.wav --video_out_path out.mp4
   ```
-  入力の候補: [[exp-qualia-h3-live2d-galleria]] の版 1（H3）の映像と、版 2 で差し替えた VOICEVOX の音声（ある場合）
-- **動いたと言える確かめ方**: (1) `out.mp4` ができ、`ffprobe` で尺が音声とほぼ同じ。(2) `nvidia-smi` の最大使用量が 16GB 未満で終わる。(3) README の「sync confidence score」の評価スクリプトで入力と出力を比べる（数値は足切りにしか使わない。[[exp-galleria-tts-and-singing]]）。(4) **H3 の元の版（音声も映像も H3）と通常視聴で並べ、「元より魅力的か」を人が判定する**（[[exp-qualia-h3-live2d-galleria]] の順序）
+  入力の候補: [[exp-qualia-h3-live2d-gaming-pc]] の版 1（H3）の映像と、版 2 で差し替えた VOICEVOX の音声（ある場合）
+- **動いたと言える確かめ方**: (1) `out.mp4` ができ、`ffprobe` で尺が音声とほぼ同じ。(2) `nvidia-smi` の最大使用量が 16GB 未満で終わる。(3) README の「sync confidence score」の評価スクリプトで入力と出力を比べる（数値は足切りにしか使わない。[[exp-gaming-pc-tts-and-singing]]）。(4) **H3 の元の版（音声も映像も H3）と通常視聴で並べ、「元より魅力的か」を人が判定する**（[[exp-qualia-h3-live2d-gaming-pc]] の順序）
 - **所要の見込み（推測）**: 導入 1〜2 時間、数秒のクリップで試すのは 30 分
 - **西尾が決めること**: 口の同期を試す価値があるか（経験は「口を直す道具を演技を作る道具の代わりに置かない」と書いている）。試すなら、LatentSync（直す）と音声駆動の生成（作る）のどちらから入るか
 

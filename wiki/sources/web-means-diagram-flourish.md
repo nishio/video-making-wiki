@@ -58,7 +58,7 @@ Flourish（データ可視化の SaaS。料金ページの FAQ は「Flourish �
 ## 着手の仕方（未検証。西尾が決めることが先）
 
 - **増える表現**: テンプレートの完成度の高いデータの物語（地図・bar chart race・段ごとに見え方が変わるグラフ）を、コードを書かずに作る
-- **機械**: どこでも（ブラウザ）。画面収録するなら galleria Windows の OBS（means-capture の担当範囲）か Mac
+- **機械**: どこでも（ブラウザ）。画面収録するならゲーミング PC の Windows の OBS（means-capture の担当範囲）か Mac
 - **入れるもの・費用・アカウント**: **要: アカウント**（Flourish の登録。Google か Canva のアカウントでも可）。無料版は書き出し不可。画像・SVG の書き出しは Canva Business（**要: 費用**）、動画の書き出しは Enterprise（**要: 費用、見積もり**）。どれも西尾が決めること
 - **利用条件の要点**: 無料版の公開は誰でも見られ再利用されうる。Flourish の内容を含む動画には「Created with flourish.studio」の見える文字（Web・SNS ではリンク）が必須。AI 製品の規約は読めていない
 - **成熟度**: 商用 SaaS（Canva の一部）。仕様・料金は告知なく変わりうる

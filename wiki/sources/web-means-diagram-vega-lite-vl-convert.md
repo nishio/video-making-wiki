@@ -57,13 +57,13 @@ sources:
 
 - **時刻を外から決める道が 2 つある**: (1) フレームごとに「その時刻のデータ（補間済み）を入れた静的な仕様」を作って vl-convert で PNG にする。ブラウザが要らず、Python から回せる（vl-convert の README の API から。未検証）。(2) ブラウザで Vega を動かし、自分の signal（例: `t`）を `view.signal('t', f/FPS).runAsync()` で進めて `toCanvas()` を取る。どちらも [[exp-html-capture-pipeline]] の「フレーム番号の純関数」に当たる。(1) は Chrome を使わないので、[[web-timesnap-timecut-hyperframes-webcodecs]] の「Chrome とフォントの版の差」を受けにくい
 - **time エンコーディングはそのままでは使いにくい**: 時計（`anim_clock`）を Vega の timer が進め、補間も無い（PR の記述）。値が飛び飛びに切り替わるだけなので、流しっぱなしの embed で「変化を見せる」用途には補間を自分で書く必要がある（推測）
-- **Python で回せる**: galleria の WSL には python3 と uv がある。Altair（Python から Vega-Lite を書く）の PNG 保存も vl-convert を使う（担当の知識。このページでは Altair の docs を読んでいない）。数値処理を Python で済ませる流れ（[[exp-html-capture-pipeline]] の BGM は numpy）と同じ言語で書ける
+- **Python で回せる**: GPU を積んだ Windows のゲーミング PC の WSL には python3 と uv がある。Altair（Python から Vega-Lite を書く）の PNG 保存も vl-convert を使う（担当の知識。このページでは Altair の docs を読んでいない）。数値処理を Python で済ませる流れ（[[exp-html-capture-pipeline]] の BGM は numpy）と同じ言語で書ける
 - **日本語**: 同梱は Liberation Sans だけで、日本語の字形は含まない（推測）。`missing_fonts="error"` にしておけば、日本語フォントが無いまま豆腐の PNG を作る事故を止められる（fonts.md の機能。v2 系の docs なので v1.9.0 にあるかは確かめる）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **増える表現**: 棒・折れ線・散布図が値の変化に沿って動く embed を、Python だけで（ブラウザ無しで）PNG 列にして ffmpeg でつなぐ
-- **機械**: galleria WSL（python3・uv がある）。Windows の CLI zip・wheel もある。Mac でも可
+- **機械**: ゲーミング PC の WSL（python3・uv がある）。Windows の CLI zip・wheel もある。Mac でも可
 - **入れるもの**: `vl-convert-python==1.9.0.post1`（安定版。v2 は rc）、日本語フォント（Noto Sans JP の TTF を `~/video-tools-trial/vl/fonts/` に）。費用 0、アカウント不要、BSD-3
 - **成熟度**: v1 は 2026-01 から更新が無く、v2 が rc で 2026-09 まで出ている。docs（main）は v2 の記述なので、v1 で使えない引数があるかもしれない
 - **最小の手順**（WSL）

@@ -92,10 +92,10 @@ sources:
 - **LLM に書かせるとき**: Remotion の禁止事項の一覧（コールバック・素のオブジェクト・seed の無い乱数・壁時計）は、エージェントが書きがちな GSAP の典型をそのまま列挙したものと読める。自前で撮るなら、同じ一覧を AGENTS.md / CLAUDE.md に写すのが安い対策（推測）。
 - 流行の作品 168 件で GSAP の名前が出たのは 1 件（[[web-opus2-awesome-claude-5-5-videos]]）。一方、HyperFrames は GSAP を主な実行系に置いている。名前が出ないだけで HyperFrames 経由の利用はもっと多い可能性がある（推測）。
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 文字・SVG のパスのモーショングラフィックス（文字ごとの出現、線を描く、形の変形、経路に沿った移動）。promo・talk・embed（流しっぱなし）すべて。3D は無い
-- **機械**: galleria WSL で足りる（GPU 不要。DOM・SVG の描画は CPU で可）。Mac でも同じ。入れるもの: `gsap@3.15.1`（npm）、`puppeteer`（Chrome for Testing を同梱で落とす）か既存の `puppeteer-core`＋Chrome。費用 0、アカウント不要。利用条件: Standard No Charge License（商用可。Webflow と競合する「コード不要の視覚的アニメ作成ツール」に組み込むのは禁止。所有権表示を消さない。Webflow が改定しうる）
+- **機械**: ゲーミング PC の WSL で足りる（GPU 不要。DOM・SVG の描画は CPU で可）。Mac でも同じ。入れるもの: `gsap@3.15.1`（npm）、`puppeteer`（Chrome for Testing を同梱で落とす）か既存の `puppeteer-core`＋Chrome。費用 0、アカウント不要。利用条件: Standard No Charge License（商用可。Webflow と競合する「コード不要の視覚的アニメ作成ツール」に組み込むのは禁止。所有権表示を消さない。Webflow が改定しうる）
 - **成熟度**: 3.15.1（2026-11-04）、4.0.0-beta.3（2026-11-05）。更新は続いている。GitHub star 30,325（参考）
 - **最小の手順（WSL）**:
   ```sh

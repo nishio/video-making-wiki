@@ -102,10 +102,10 @@ sources:
 - **Mac 側の解説動画の合成（ffmpeg の overlay で THINKLET のデモと Gyazo の動画を枠に重ねた `compose.py`）**: この機械には `~/video-making-explainer` が無く読めない。video-use の重ねの決まり（重ねは PTS をずらす、字幕は最後）と照らすのは Mac 側で
 - **promo の批評役**: video-use の「公開するものには批評役のサブエージェントを立て、褒めずに叩かせる」は、第 3 回の批評役（[[web-means-critic-gemini-video-understanding]]）を編集の工程に組み込んだ形。ただし video-use の批評役は Claude（音を聞けない）で、Gemini のように音を入れて聞く役ではない
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: 西尾の講演の録画（例: LT の録画）を Claude Code に渡し、言いよどみと空白を詰めた下書きと、切れ目ごとの点検画像を出させる。効く型: talk（講演の詰め）、promo（切り抜き）
-- **機械**: galleria WSL。入れるもの: video-use（git の repo を `uv sync`。依存は librosa など）、ffmpeg（既にある）。**要: ElevenLabs の API キーと費用（西尾が決める）**。キー無しで試すなら video-editing-skill のローカルの faster-whisper の道（GPU 要・VRAM の見込み数 GB、根拠: 推測。[[web-check-subs-whisperx-stable-ts-faster-whisper]]）
+- **機械**: ゲーミング PC の WSL。入れるもの: video-use（git の repo を `uv sync`。依存は librosa など）、ffmpeg（既にある）。**要: ElevenLabs の API キーと費用（西尾が決める）**。キー無しで試すなら video-editing-skill のローカルの faster-whisper の道（GPU 要・VRAM の見込み数 GB、根拠: 推測。[[web-check-subs-whisperx-stable-ts-faster-whisper]]）
 - **成熟度**: video-use は 2026-10-08 が最後の commit、star 30,758。video-editing-skill は 2026-10-30 作成で若い
 - **最小の手順**（video-use の README の Manual install を WSL に置き換えた。brew の行は apt で既にある ffmpeg に置き換え、推測）:
   ```bash

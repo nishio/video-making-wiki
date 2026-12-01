@@ -15,7 +15,7 @@ sources:
 ## 何の文献か
 
 - ffmpeg の公式文書（フィルタの説明と例）。コンタクトシートという機能があるわけではなく、フィルタを組み合わせる。下の「着手の仕方」のコマンドは文書の例を組み合わせたもので、組み合わせた形は未検証
-- 経験側には既に「1 秒ごとのサムネイル列を HTML にして人に見せると一発で決まる」（[[exp-galleria-ffmpeg-measurement-and-delivery]]）と、HTML の作り方での「全場面のコンタクトシート（sheet.png）」（[[exp-html-capture-pipeline]]）がある。このページはそれを ffmpeg だけで作る形
+- 経験側には既に「1 秒ごとのサムネイル列を HTML にして人に見せると一発で決まる」（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）と、HTML の作り方での「全場面のコンタクトシート（sheet.png）」（[[exp-html-capture-pipeline]]）がある。このページはそれを ffmpeg だけで作る形
 
 ## 書いてあること
 
@@ -44,16 +44,16 @@ sources:
 
 ## この wiki への含意
 
-- **経験との一致と注意**: 文書は scene に 0.3〜0.5 を勧めるが、経験は「動きの多い素材では 0.15 でほぼ全コマが通る」「構図が変わらず中身だけ変わる境目は数値に出ない」と書く（[[exp-galleria-ffmpeg-measurement-and-delivery]]）。**主は等間隔（fps=1 など）のシート、scene・scdet のシートは補助**、が経験と文献の両方に合う
+- **経験との一致と注意**: 文書は scene に 0.3〜0.5 を勧めるが、経験は「動きの多い素材では 0.15 でほぼ全コマが通る」「構図が変わらず中身だけ変わる境目は数値に出ない」と書く（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）。**主は等間隔（fps=1 など）のシート、scene・scdet のシートは補助**、が経験と文献の両方に合う
 - **時刻の焼き込みは pts で**: 経験は「秒は pts でしか取れない（opencv の fps × 番号は VFR でずれる）」と書く。drawtext の `%{pts\:hms}` は pts そのものなので、この教訓に沿う。番号も `%{n}` で併記すれば「サムネイル一覧にフレーム番号を併記しておくと救える」と同じことになる
 - **drawtext の置き場所**: `select` や `fps` の**前**に drawtext を置くと、`%{n}` は元の動画のコマ番号になる（後ろに置くと間引いた後の通し番号になる）。前に置くと全コマに描くので遅い（文書の定義からの推論）
 - **型ごと**: promo（短尺・カットが多い）は 0.5 秒ごと、talk（長い）は 5〜10 秒ごと、embed（流しっぱなしの 30〜60 秒）は 1 秒ごとのシートが一覧しやすい（推測）。どれも「批評役のモデルにコマを見せる」用途（[[after-opus55]] の「モデルは通しで見られない」）の入力にもなる
 - 閃光の候補（短時間に明暗が反転する場面）は、等間隔のシートでは見落とす。閃光の検査は別の道具で（閃光の担当のページ）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 書き出した動画の全体を 1〜数枚の画像で見渡す。人にもモデルにも渡せる（any）
-- **機械・入れるもの**: galleria WSL の ffmpeg。日本語を焼かないなら英数字のフォント 1 つ（WSL の distro が未確認なので、パスは `fc-list | head` で探す。下の DejaVu のパスは推測）。費用・アカウントなし
+- **機械・入れるもの**: ゲーミング PC の WSL の ffmpeg。日本語を焼かないなら英数字のフォント 1 つ（WSL の distro が未確認なので、パスは `fc-list | head` で探す。下の DejaVu のパスは推測）。費用・アカウントなし
 - **成熟度**: どのフィルタも ffmpeg に長く入っている。`-fps_mode` は 5.1 以降の名前（古い版は `-vsync 0`）
 - **最小の手順**（WSL、`~/video-tools-trial/sheet`）:
   ```sh
@@ -72,5 +72,5 @@ sources:
 ## Open Questions
 
 - `fps=1` の後に選ばれるコマが各秒のどのコマか（丸め方）は文書のこの節では確かめていない。秒ちょうどのコマが要るなら `select='isnan(prev_selected_t)+gte(t-prev_selected_t\,1)'` に替える
-- 画面録画など VFR の素材で、`fps` フィルタの埋め方が見た目を変えないか（[[exp-galleria-ffmpeg-measurement-and-delivery]] の VFR の教訓）
+- 画面録画など VFR の素材で、`fps` フィルタの埋め方が見た目を変えないか（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]] の VFR の教訓）
 - Windows 側の ffmpeg で同じコマンドを使う場合のフォントのパスのエスケープ（経験は WSL に逃げる方針）

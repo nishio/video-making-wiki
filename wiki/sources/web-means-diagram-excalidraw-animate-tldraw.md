@@ -69,16 +69,16 @@ sources:
 - 経験との照合: [[exp-llm-wiki-explainer-series]] の「図形と文字だけで描けば（private な画面の）映り込みは起きない」と同じ側の手段。[[exp-qualia-video]] の「動かすなら説明中の図・語・数値・工程 node を直接 highlight する」とも合う。ただし手描き風の線のゆらぎが「真面目な解説」に合うかは試していない
 - tldraw は「localhost で開く」なら開発扱いでキーが無くても動く（docs の判定の記述から）。ただし自分の機械で描いて**動画を公開する**ことがライセンスの「本番」に当たるかは条文から読み切れない（下の Open Questions）。手描き風の段階描画が目的なら、MIT の Excalidraw ＋ excalidraw-animate のほうが条件の確認が少ない
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **増える表現**: 手描き風の図が線ごとに描かれていく 30〜60 秒の mp4（embed 向き。talk の中の図解にも）
-- **機械**: 描くのはどこでも（ブラウザ。Mac でも可）。撮るのは galleria（WSL か Windows。[[exp-polis-magi-op]] は Windows 側の Chrome に合わせた）
-- **入れるもの**: Node（galleria にある）、`puppeteer-core`（既存の capture.mjs と同じ）、Chrome。図を描くのは excalidraw.com（ブラウザ、アカウント不要）と excalidraw-animate の Web 版（アカウント不要）。費用 0。ライセンスは両方 MIT。Xiaolai フォントのライセンスは PR に書かれておらず未確認
+- **機械**: 描くのはどこでも（ブラウザ。Mac でも可）。撮るのはゲーミング PC（WSL か Windows。[[exp-polis-magi-op]] は Windows 側の Chrome に合わせた）
+- **入れるもの**: Node（GPU を積んだ Windows のゲーミング PC にある）、`puppeteer-core`（既存の capture.mjs と同じ）、Chrome。図を描くのは excalidraw.com（ブラウザ、アカウント不要）と excalidraw-animate の Web 版（アカウント不要）。費用 0。ライセンスは両方 MIT。Xiaolai フォントのライセンスは PR に書かれておらず未確認
 - **成熟度**: excalidraw-animate は個人の道具で、npm の最終版 2026-04、repo の最終 push 2026-10。Excalidraw 本体は活発だが、次の版で書き出し API が変わる（0.18.1 に固定する）
 - **最小の手順**
   1. excalidraw.com で図を描き、`.excalidraw` を保存（文字は日本語で書き、Excalifont のまま）
   2. dai-shi.github.io/excalidraw-animate で読み込み、Animate モードで順番・長さを調整し、**SVG を書き出す**（`anim.svg`）
-  3. galleria の WSL: `mkdir -p ~/video-tools-trial/exa && cd ~/video-tools-trial/exa`、`anim.svg` を置き、`index.html` に `<body style="margin:0;background:#fff">` と SVG を**インラインで**入れる（`<img>` で読むと `pauseAnimations` を呼べない。推測）
+  3. ゲーミング PC の WSL: `mkdir -p ~/video-tools-trial/exa && cd ~/video-tools-trial/exa`、`anim.svg` を置き、`index.html` に `<body style="margin:0;background:#fff">` と SVG を**インラインで**入れる（`<img>` で読むと `pauseAnimations` を呼べない。推測）
   4. `python3 -m http.server 8000` で配信（[[exp-html-capture-pipeline]] の「file:// で開かない」に合わせる）
   5. capture.mjs を次の形に変える（推測で書いた骨格）:
      ```js

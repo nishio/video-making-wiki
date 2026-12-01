@@ -1,6 +1,6 @@
 ---
 type: source
-summary: 経文・真言・偈・行者問答を動画にする制作（~/sutra-videos、2026-07〜11）の全体像。制作の系統、作品ごとの尺・比率・公開先、正本の置き方、レンダリングの道具、Mac と galleria の分担、公開まわりの決まり
+summary: 経文・真言・偈・行者問答を動画にする制作（~/sutra-videos、2026-07〜11）の全体像。制作の系統、作品ごとの尺・比率・公開先、正本の置き方、レンダリングの道具、Mac とゲーミング PC の分担、公開まわりの決まり
 video_types: [promo, talk, embed]
 sources:
   - ~/sutra-videos/CLAUDE.md
@@ -18,7 +18,7 @@ sources:
 
 ## 何を作ったか
 
-2026-07 から 11 月にかけて、西尾の Mac（一部 galleria）で、経文・真言・漢文偈・行者問答を動画にした。もとは修験道の wiki（mountain）の中で作っていたが、2026-10-06 に制作だけを `~/sutra-videos`（GitHub `nishio/sutra-videos`、private）へ履歴ごと切り出した（commit `402251a`、sutra-videos wiki/log.md 2026-10-06）。経文の意味・出典は mountain 側に残り、sutra-videos は「作り方」だけを持つ。
+2026-07 から 11 月にかけて、西尾の Mac（一部 GPU を積んだ Windows のゲーミング PC）で、経文・真言・漢文偈・行者問答を動画にした。もとは修験道の wiki（mountain）の中で作っていたが、2026-10-06 に制作だけを `~/sutra-videos`（GitHub `nishio/sutra-videos`、private）へ履歴ごと切り出した（commit `402251a`、sutra-videos wiki/log.md 2026-10-06）。経文の意味・出典は mountain 側に残り、sutra-videos は「作り方」だけを持つ。
 
 制作は大きく四つの系統に分かれる。版の名前は西尾の呼び方のまま。
 
@@ -53,15 +53,15 @@ sutra-videos/CLAUDE.md の「動画の制作」節と[[exp-sutra-sync-subtitles]
 - **サムネイル**: 背景だけ画像生成（文字なし）、正確な題名は Pillow で後組み（`make_kakaiju_thumbnail.py`、`make_verse_thumbnails.py`、`make_sutra_publication.py`）
 - **環境の罠**: scipy は Homebrew の python3 に無く pyenv の 3.12 で動いた。第九は `/opt/homebrew/bin/python3.11` 指定。http.server を立てる前に `lsof -i :<port>` で空きを確かめる（般若心経のカノンの制作 2026-10-07）
 
-## Mac と galleria の分担
+## Mac とゲーミング PC の分担
 
-- 正本は GitHub、Mac `~/sutra-videos` と galleria の作業場の `sutra-videos` の両方で pull/push する。「commit したか」でなく「push したか」を見る（sutra-videos/CLAUDE.md）
-- 2026-10-01 の残テは、割り付け（歌声）を Mac、映像を galleria で並行した。galleria 側は Codex が担当し、全編01〜04、分類名追加版、十二因縁の位置調整…と一日で十数版を重ねた（zankoku-hannya/HANDOFF.md）
+- 正本は GitHub、Mac `~/sutra-videos` とゲーミング PC の作業場の `sutra-videos` の両方で pull/push する。「commit したか」でなく「push したか」を見る（sutra-videos/CLAUDE.md）
+- 2026-10-01 の残テは、割り付け（歌声）を Mac、映像をゲーミング PC で並行した。ゲーミング PC 側は Codex が担当し、全編01〜04、分類名追加版、十二因縁の位置調整…と一日で十数版を重ねた（zankoku-hannya/HANDOFF.md）
 - 二拠点に分けたことで起きたこと（実際にあった）:
-  - galleria にはアゲアゲ版の知識（効いた原則）が無く、それを知らないまま「かっこよさ」の改善案を作り始めていた。後から refs/ にコピーして渡した（残酷な般若心経のテーゼの制作 2026-10-01）
+  - ゲーミング PC にはアゲアゲ版の知識（効いた原則）が無く、それを知らないまま「かっこよさ」の改善案を作り始めていた。後から refs/ にコピーして渡した（残酷な般若心経のテーゼの制作 2026-10-01）
   - 同じ「是大神呪」の音声を両拠点で別々に直していた。「二拠点で同じ素材を触るときは、どちらの版を正とするかを本人から両方の session に伝える必要がある」（残酷な般若心経のテーゼの割り付け 2026-10-01）
   - 描画中に別 session が `notes.json` と音声を作り直し、字のタイミングが古く音声が新しい動画ができかけた
-  - galleria の Windows git と WSL git の改行ノイズは `.gitattributes` で LF 固定にして止めた（commit `064b726`）
+  - ゲーミング PC の Windows git と WSL git の改行ノイズは `.gitattributes` で LF 固定にして止めた（commit `064b726`）
 - 2026-10-06 に置き場を一本化してからは bundle の受け渡しも refs/ も不要になった
 
 ## 公開まわりで決まったこと

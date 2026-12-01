@@ -1,6 +1,6 @@
 ---
 type: concept
-summary: 西尾の語「表現手段」の一覧。西尾が既に使った手段と、第 3 回サーベイ（2026-11-09）で調べたまだ使っていない手段（実物の収録、図・データ、2D/3D、人物・声、音、文字、映像を理解するモデルを批評役にする）を、何が表現できるようになるか・効く型・機械・費用・利用条件・成熟度・最小の始め方で 1 表に並べたページ。手順はすべて未検証（galleria で確かめる）
+summary: 西尾の語「表現手段」の一覧。西尾が既に使った手段と、第 3 回サーベイ（2026-11-09）で調べたまだ使っていない手段（実物の収録、図・データ、2D/3D、人物・声、音、文字、映像を理解するモデルを批評役にする）を、何が表現できるようになるか・効く型・機械・費用・利用条件・成熟度・最小の始め方で 1 表に並べたページ。手順はすべて未検証（ゲーミング PC で確かめる）
 video_types: [any]
 sources:
   - web-means-capture-*.md（8）
@@ -17,10 +17,10 @@ sources:
 西尾の目的「作るための手段を調査サーベイし、今後の表現手段を増やすこと」（[[origin-2026-11-09]]）の「表現手段」。ここは**手段の一覧**で、検査と仕上げは [[checks-and-finishing]]、明日から何をやるかは [[ready-to-start-2026-11-10]]。
 
 **読み方**:
-- 「手順」の列はどれも各ページの「着手の仕方」の要約で、**未検証（galleria で確かめる）**。CyEC2 では何も入れず、何も動かしていない。
+- 「手順」の列はどれも各ページの「着手の仕方」の要約で、**未検証（GPU を積んだ Windows のゲーミング PC で確かめる）**。会社の AWS EC2（Ubuntu・aarch64・GPU なし）では何も入れず、何も動かしていない。
 - 版・価格・規約は 2026-11-09 時点の公式ページによる（各ページに日付）。
 - 型の embed は流しっぱなしの前提（[[embed]]）。
-- 機械の略: gW は galleria の WSL、gWin は galleria の Windows、Mac は MacBook。
+- 機械の略: gW はゲーミング PC の WSL、gWin はゲーミング PC の Windows、Mac は MacBook。
 
 ## 既に使った手段（経験）
 
@@ -29,9 +29,9 @@ sources:
 | canvas に `renderFrame(f)` を描き、headless Chrome で 1 コマずつ撮り、ffmpeg で動画にする | promo の 4 本、Polis の OP 様式、般若心経の同期解説 | [[exp-html-capture-pipeline]]、[[exp-polis-magi-op]]、[[exp-sutra-sync-subtitles]] |
 | Pillow の静止スライド＋TTS＋PyAV | クオリアさんの解説 3 本 | [[exp-qualia-video]] |
 | Premiere Pro の手編集 | THINKLET のデモ | [[exp-thinklet-reading-demo-video]] |
-| VOICEVOX（話し声・歌唱）、AivisSpeech、Irodori-TTS、SAPI | ナレーション、読経、替え歌 | [[exp-galleria-tts-and-singing]]、[[exp-sutra-voicevox-singing]] |
-| Wan2.2、FLUX.2 Klein | 短い生成動画、keyframe | [[exp-galleria-local-video-generation]]、[[exp-local-scene-studio]] |
-| MiniMax H3、Live2D、PuppetLoom | キャラクターが話す数秒 | [[exp-qualia-h3-live2d-galleria]]、[[exp-puppetloom]] |
+| VOICEVOX（話し声・歌唱）、AivisSpeech、Irodori-TTS、SAPI | ナレーション、読経、替え歌 | [[exp-gaming-pc-tts-and-singing]]、[[exp-sutra-voicevox-singing]] |
+| Wan2.2、FLUX.2 Klein | 短い生成動画、keyframe | [[exp-gaming-pc-local-video-generation]]、[[exp-local-scene-studio]] |
+| MiniMax H3、Live2D、PuppetLoom | キャラクターが話す数秒 | [[exp-qualia-h3-live2d-gaming-pc]]、[[exp-puppetloom]] |
 | numpy で BGM を合成 | promo の拍 | [[exp-html-capture-pipeline]] |
 
 ## まだ使っていない手段の一覧
@@ -86,7 +86,7 @@ sources:
   - Cap は 60 のつもりが約 58 になる。
   - recordVideo は可変フレームレート。
   - iPhone は Auto FPS で 24 に落ちる。
-  - [[exp-galleria-ffmpeg-measurement-and-delivery]] の「画面録画は VFR になりやすい」と同じ向き。
+  - [[exp-gaming-pc-ffmpeg-measurement-and-delivery]] の「画面録画は VFR になりやすい」と同じ向き。
 - 収録アプリの「読み込みを詰める」編集は、待ちを隠す向き。[[exp-thinklet-reading-demo-video]] が待ちを説明に変えたのと逆で、Gemini の事例（[[web-promo2-gemini-nikola-staged-demos]]）の「時間と因果を偽らない」に触れうる。
 
 ### 図・データ
@@ -109,7 +109,7 @@ sources:
   - 動画への書き出しは条文に明記が無い。
   - 撮る決まりは Remotion の禁止事項（コールバック、seed の無い random、壁時計で進む gsap.to）がそのまま使える。
 - three.js は、撮る直前に描けば描画バッファの消失を避けられる。問題は headless で GPU が切られること。`--use-gl=angle` を使い、最初に `UNMASKED_RENDERER_WEBGL` をログに出して GPU が使われているかを確かめる（[[web-means-3d-threejs-headless-webgl]]）。
-- Blender は galleria の Windows 側で `-b -P` で回すのが近道（[[web-means-3d-blender-bpy-cli]]、[[web-means-3d-blender-grease-pencil]]）。
+- Blender はゲーミング PC の Windows 側で `-b -P` で回すのが近道（[[web-means-3d-blender-bpy-cli]]、[[web-means-3d-blender-grease-pencil]]）。
   - headless の EGL は Linux だけ。
   - pip の bpy 5.2.3 は Python 3.13 専用。
   - 5.0 と 4.3（Grease Pencil）で API が変わり、LLM が覚えている古い書き方とずれる。
@@ -132,11 +132,11 @@ sources:
   - Fish は年商 50 万ドルまで商用可。
   - Live2D は売上 1,000 万円が境で、企業の活動は非営利と認めない。
   - ElevenLabs の Free〜Pro は個人の利用に限る。
-- 口の同期の道具は「既存の口を直す」型で、[[exp-qualia-h3-live2d-galleria]] の「口を直す道具を演技の代わりに置かない」と同じ位置にある。
+- 口の同期の道具は「既存の口を直す」型で、[[exp-qualia-h3-live2d-gaming-pc]] の「口を直す道具を演技の代わりに置かない」と同じ位置にある。
 
 ### 音・文字
 
-- 「楽曲は実用的なローカルモデルが無い」（[[exp-galleria-tts-and-singing]]、2026-09-04 の整理）は古い。ACE-Step 1.5（2026-02、MIT、生成物の商用可）が既にある（[[web-means-sound-ace-step-yue2-diffrhythm]]）。
+- 「楽曲は実用的なローカルモデルが無い」（[[exp-gaming-pc-tts-and-singing]]、2026-09-04 の整理）は古い。ACE-Step 1.5（2026-02、MIT、生成物の商用可）が既にある（[[web-means-sound-ace-step-yue2-diffrhythm]]）。
 - 商用の楽曲サービスは、無料プランを動画に使えない（[[web-means-sound-suno-udio-elevenlabs-music-terms]]）。
 - 素材を使ったら、URL と取得日の台帳を作る。台帳が Content ID の申し立てへの異議の根拠になる（[[web-means-sound-pixabay-youtube-audio-library-freesound]]）。
 - [[exp-polis-magi-op]] の書体（マティス-EB）は、正規に入れる手段の mojimo-EVA が個人契約で、会社の発信物には使えない。OFL の 900 の明朝（Noto Serif CJK JP Black、Zen Old Mincho Black）で置き換えられる（[[web-means-font-morisawa-fonts-bizplus-mojimo]]、[[web-means-font-sil-ofl-noto-zen-mincho]]）。
@@ -179,7 +179,7 @@ sources:
 ### 2026-11-09 動画編集を AI にさせる方法のサーベイから（[[ai-editing]]）
 
 - 「実物の収録」の分野に、**撮った素材の編集を AI にさせる手段**を足す（22 ページ、横断は [[ai-editing]]）。
-  - 自動カット: auto-editor 31.8.0（無音・動きで荒切りし、Premiere・Resolve の XML を出す。galleria WSL、0 円、[[web-edit-auto-auto-editor]]）
+  - 自動カット: auto-editor 31.8.0（無音・動きで荒切りし、Premiere・Resolve の XML を出す。ゲーミング PC の WSL、0 円、[[web-edit-auto-auto-editor]]）
   - テキストで編集: Premiere（日本語に対応）、Resolve Studio の IntelliScript（台本から荒つなぎ、$236）。Descript は日本語に使えない（[[web-edit-text-davinci-resolve-intelliscript-studio]]、[[web-edit-text-descript-underlord]]）
   - 切り抜き: OpusClip など商用と OpenShorts などの OSS。どれも「文字起こし → LLM が区間を選ぶ」（[[web-edit-auto-opusclip]]、[[web-edit-auto-openshorts-ai-youtube-shorts-generator-supoclip-autoclip]]）
   - LLM のエージェント: OTIO で編集ソフトに渡す、ffmpeg で切り貼り、Resolve Studio 21.1 の組み込み MCP、video-use などの skill（[[web-edit-agent-opentimelineio-edl-fcpxml]]、[[web-edit-agent-video-use-and-claude-code-editing-examples]]）

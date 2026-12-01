@@ -60,15 +60,15 @@ sources:
 
 - **アニメ OP 様式の明朝**: [[exp-polis-magi-op]] が借りた様式の元の書体はマティス-EB（Fontworks が「エヴァンゲリオン公式フォント」と書く）。正規に使う道は mojimo-EVA（999 円/年）だが、**個人契約・本人のチャンネル・広告収入までに限られ、会社の発信物や依頼された動画には使えない**。加えて「Webフォントとして使用 ×」で、HTML で描いて headless Chrome で撮る流れ（[[exp-html-capture-pipeline]]）が `@font-face` でファイルを読むと、この「Webフォント」に当たるかが条文から決まらない。OS にインストールしてフォント名で指定する形なら当たらない、と読める（推測）。様式を借りること自体の問題は rights の担当の範囲
 - OFL の Noto Serif CJK JP Black・Zen Old Mincho Black（[[web-means-font-sil-ofl-noto-zen-mincho]]）は、こうした契約の条件が無い代わりに、マティスの字形ではない
-- **Linux で描く流れと商用フォント**: Morisawa Fonts・BIZ+・mojimo は Windows / macOS のアプリでインストールし、オンライン認証で管理する。WSL や CyEC2 の headless Chrome から使うには、フォントのファイルを Linux 側へ写す必要があり、BIZ+ の規約の「技術的な制限を解除」「サーバとして機能するデバイスにインストール」の禁止に触れうる。**商用フォントで描くなら Windows 側の Chrome か Mac で撮る**のが条文に沿う（推測）
+- **Linux で描く流れと商用フォント**: Morisawa Fonts・BIZ+・mojimo は Windows / macOS のアプリでインストールし、オンライン認証で管理する。WSL や会社の AWS EC2（Ubuntu・aarch64・GPU なし）の headless Chrome から使うには、フォントのファイルを Linux 側へ写す必要があり、BIZ+ の規約の「技術的な制限を解除」「サーバとして機能するデバイスにインストール」の禁止に触れうる。**商用フォントで描くなら Windows 側の Chrome か Mac で撮る**のが条文に沿う（推測）
 - BIZ UD ゴシック／明朝は Google Fonts に OFL 版（BIZ UDPGothic・BIZ UDPMincho）があるので、Linux ではそちらを使えばよい
-- Windows 付属フォント（游明朝など）は、galleria の Windows 側で描いて焼き込むなら Microsoft の FAQ の範囲。WSL の Linux から `/mnt/c/Windows/Fonts` を読ませる使い方は FAQ の想定（Windows のアプリ）の外で、未確認
+- Windows 付属フォント（游明朝など）は、GPU を積んだ Windows のゲーミング PC の Windows 側で描いて焼き込むなら Microsoft の FAQ の範囲。WSL の Linux から `/mnt/c/Windows/Fonts` を読ませる使い方は FAQ の想定（Windows のアプリ）の外で、未確認
 - Mac のヒラギノで描いた既存の動画（[[exp-html-capture-pipeline]]、[[exp-sutra-hype-editions]]）は、Apple の許諾の「display ... while running the Apple Software」で描いた画面を動画にしたもの。動画を名指しした許諾の文は無いが、禁止の文も無い
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 商用の書体（リュウミン・新ゴ・UD 書体、マティス-EB）でテロップ・タイトルを作る。効く型: promo（書体の個性）、talk（UD 書体）
-- **機械**: galleria Windows または Mac（フォントの管理アプリが Windows / macOS 用）。Linux（WSL・CyEC2）では使わない
+- **機械**: ゲーミング PC の Windows または Mac（フォントの管理アプリが Windows / macOS 用）。Linux（WSL・EC2）では使わない
 - **費用・アカウント**: 要: アカウント・費用。Morisawa Fonts Select8 26,400 円/年、BIZ+ 3,960 円/年、mojimo-EVA 999 円/年（個人契約のみ・会社の動画は不可）。どれにするかは西尾が決める
 - **最小の手順**: 契約後、Windows 側でフォント管理アプリからインストール → Windows 側の Chrome（または PowerPoint・Premiere）でタイトルを描き、PNG に書き出して WSL の ffmpeg で合成する（推測。描く所だけ Windows に置く）
 - **動いたと言える確かめ方**: Windows 側で書き出した PNG にフォントが当たっている（字形を見本と目で比べる。Chrome なら DevTools の「Rendered Fonts」にフォント名が出る）

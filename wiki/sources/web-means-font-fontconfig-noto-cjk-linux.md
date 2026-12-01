@@ -1,6 +1,6 @@
 ---
 type: source
-summary: Linux（galleria の WSL、CyEC2）で Mac と同じ日本語の絵を出すためのフォントの入れ方を、fontconfig の文書、Ubuntu のパッケージ一覧、ArchWiki の日本語・フォント設定の例、Noto CJK・源ノの README で 2026-11-09 に読んだページ。Ubuntu の fonts-noto-cjk は Regular と Bold だけで全ウェイトは -extra、版は Ubuntu の版で違う。ArchWiki は Chromium が fontconfig の言語の条件に従わないことがあると書く。版を固定するにはフォントのファイルを作品のフォルダに置いて直接指すのが確実
+summary: Linux（ゲーミング PC の WSL、EC2）で Mac と同じ日本語の絵を出すためのフォントの入れ方を、fontconfig の文書、Ubuntu のパッケージ一覧、ArchWiki の日本語・フォント設定の例、Noto CJK・源ノの README で 2026-11-09 に読んだページ。Ubuntu の fonts-noto-cjk は Regular と Bold だけで全ウェイトは -extra、版は Ubuntu の版で違う。ArchWiki は Chromium が fontconfig の言語の条件に従わないことがあると書く。版を固定するにはフォントのファイルを作品のフォルダに置いて直接指すのが確実
 video_types: [any]
 url: https://www.freedesktop.org/software/fontconfig/fontconfig-user.html
 author: freedesktop.org（fontconfig）、Canonical（packages.ubuntu.com）、ArchWiki の寄稿者
@@ -50,20 +50,20 @@ sources:
 
 ## この wiki への含意
 
-- [[exp-html-capture-pipeline]] は「Hiragino Sans など Mac のシステムフォント。別の機械で撮ると変わる」「galleria や CyEC2（Linux）で同じ絵が出るかは試していない」と書く。原因は 2 つに分けられる: (1) フォントが無い・違う（ヒラギノは Linux に無く、別のフォントに置き換わる）、(2) 同じフォントでも描画（ヒンティング・アンチエイリアス）が違う。(1) はフォントを作品に同梱して直接指せば消せる。(2) は残る（推測）
-- 経文の制作で「Noto Serif CJK JP Black（OFL）を入れた」（[[exp-sutra-songs-on-music]]）は Mac の話。galleria で同じものを使うには apt の `fonts-noto-cjk` では足りず（Black が無い）、`-extra` か、リリースのファイルを直接置く
-- 「OS にフォントを入れる」より「作品のフォルダにフォントを置いて `@font-face` で読む」方が、Mac・galleria・CyEC2 で同じフォントの同じ版が当たる。ファミリー名の違い（「Noto Serif JP」と「Noto Serif CJK JP」）や fontconfig の置き換えにも左右されない（推測。fontconfig を通らないため）
+- [[exp-html-capture-pipeline]] は「Hiragino Sans など Mac のシステムフォント。別の機械で撮ると変わる」「GPU を積んだ Windows のゲーミング PC や会社の AWS EC2（Ubuntu・aarch64・GPU なし）で同じ絵が出るかは試していない」と書く。原因は 2 つに分けられる: (1) フォントが無い・違う（ヒラギノは Linux に無く、別のフォントに置き換わる）、(2) 同じフォントでも描画（ヒンティング・アンチエイリアス）が違う。(1) はフォントを作品に同梱して直接指せば消せる。(2) は残る（推測）
+- 経文の制作で「Noto Serif CJK JP Black（OFL）を入れた」（[[exp-sutra-songs-on-music]]）は Mac の話。ゲーミング PC で同じものを使うには apt の `fonts-noto-cjk` では足りず（Black が無い）、`-extra` か、リリースのファイルを直接置く
+- 「OS にフォントを入れる」より「作品のフォルダにフォントを置いて `@font-face` で読む」方が、Mac・ゲーミング PC・EC2 で同じフォントの同じ版が当たる。ファミリー名の違い（「Noto Serif JP」と「Noto Serif CJK JP」）や fontconfig の置き換えにも左右されない（推測。fontconfig を通らないため）
 - HTML に `lang="ja"` を書くのは、Chrome が CJK の代替フォントを選ぶ時の手がかりになる（推測。ArchWiki の「Chromium は fontconfig の言語条件に従わないことがある」と合わせて、フォントを直接指すのが確実）
 - [[exp-polis-magi-op]] の `document.fonts.ready` を待ってから撮る作り、[[exp-html-capture-pipeline]] の `document.fonts.load` を Promise にする作りは、`@font-face` でファイルを読む形と相性が良い（読み込みの完了を待てる）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
-- **何が表現できるようになるか**: Mac で作った HTML の動画を galleria・CyEC2 でも同じ字で撮れる。描く機械を選ばなくなる。効く型: any
-- **機械**: galleria WSL（distro 未確認）。CyEC2 では何も入れない決まりなので、CyEC2 での確認は西尾の判断が出るまでしない
+- **何が表現できるようになるか**: Mac で作った HTML の動画をゲーミング PC・EC2 でも同じ字で撮れる。描く機械を選ばなくなる。効く型: any
+- **機械**: ゲーミング PC の WSL（distro 未確認）。EC2 では何も入れない決まりなので、EC2 での確認は西尾の判断が出るまでしない
 - **入れるもの**: フォントのファイル（[[web-means-font-sil-ofl-noto-zen-mincho]] の手順で版を固定して取得）。OS のパッケージを使う場合は `fonts-noto-cjk-extra`（Ubuntu なら）。費用 0、アカウント不要
 - **最小の手順（WSL）**:
   ```bash
-  cat /etc/os-release | head -3          # distro と版を確かめる（galleria は未確認）
+  cat /etc/os-release | head -3          # distro と版を確かめる（ゲーミング PC は未確認）
   fc-list :lang=ja family | sort -u | head -30   # 今ある日本語フォント
   fc-match "sans-serif:lang=ja"; fc-match "serif:lang=ja"   # 既定で何が当たるか
   # 方法 1（推奨）: 作品に同梱して直接指す。OS は触らない
@@ -82,7 +82,7 @@ sources:
 
 ## Open Questions
 
-- galleria の WSL の distro と版（Ubuntu なら 22.04 か 24.04 か）は未確認。apt で入る Noto CJK の版がそれで決まる
+- ゲーミング PC の WSL の distro と版（Ubuntu なら 22.04 か 24.04 か）は未確認。apt で入る Noto CJK の版がそれで決まる
 - Linux の Chrome と Mac の Chrome で、同じフォントファイルの描画差がどれくらいあるか（実測なし）。動画の圧縮の後で目に見える差かどうか
 - WSL から Windows のフォント（`/mnt/c/Windows/Fonts`）を fontconfig に足す使い方の、ライセンス上の扱い（[[web-means-font-morisawa-fonts-bizplus-mojimo]] の Microsoft の FAQ は Windows のアプリでの使用を想定）
 - 「直」「骨」で日中の字形を見分ける確かめ方は、JP のサブセットのフォントを直接指していれば不要になる。fontconfig 経由（方法 2・3）の時だけ要る

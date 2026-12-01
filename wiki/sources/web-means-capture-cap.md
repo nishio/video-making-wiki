@@ -68,15 +68,15 @@ sources:
 
 ## この wiki への含意
 
-- **galleria（Windows）で使える自動ズームの候補**で、CLI があるので Claude Code から回せる。ただし自動ズームの根拠は「録ったカーソルとクリックのデータ」で、Playwright の CDP 入力では OS のクリックが起きない（cap-demo 自身が virtual input では本物のカーソルは動かないと書き、カーソルを後から合成している）。**台本で動かす撮影に自動ズームは期待できず、寄りは台本側から渡す**（[[web-means-capture-ffmpeg-zoompan-screenstudio-alt]]）
+- **ゲーミング PC（Windows）で使える自動ズームの候補**で、CLI があるので Claude Code から回せる。ただし自動ズームの根拠は「録ったカーソルとクリックのデータ」で、Playwright の CDP 入力では OS のクリックが起きない（cap-demo 自身が virtual input では本物のカーソルは動かないと書き、カーソルを後から合成している）。**台本で動かす撮影に自動ズームは期待できず、寄りは台本側から渡す**（[[web-means-capture-ffmpeg-zoompan-screenstudio-alt]]）
 - **cap-demo の決まりは、西尾の promo の経験と同じ向き**。「読み込み中のコマを残すな」「死んだ時間を詰めろ」は西尾の「死んだ拍」（[[exp-polis-magi-op]]）、「カメラの切り替えは中身の切り替えに合わせる」「動きの体系は 1 つ」は howseen の「一度に動くのは 1 つ」（[[web-opus-howseen-claude-motion-design]]）と同じ。ただし「読み込みを詰める」は待ち時間を隠すことでもあり、THINKLET のデモが待ちを説明に変えたのとは逆（[[exp-thinklet-reading-demo-video]]、[[web-promo2-gemini-nikola-staged-demos]]）
-- **58 fps 問題は経験と一致**: 画面録画は VFR になりやすい（[[exp-galleria-ffmpeg-measurement-and-delivery]]）。どの収録手段でも、書き出しの前に ffprobe で実際の fps を測る、が共通の手順
+- **58 fps 問題は経験と一致**: 画面録画は VFR になりやすい（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）。どの収録手段でも、書き出しの前に ffprobe で実際の fps を測る、が共通の手順
 - **商用ライセンスは西尾が決めること**。西尾の作品の promo が「雇い主の製品・サービスの宣伝・デモ」に当たるかで要否が変わる。迷うなら、自分でソースからビルドした版は対象外（docs の記述）、または MIT の OpenScreen（[[web-means-capture-openscreen]]）を使う
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **表現できるようになること**: Windows の画面を CLI から録り、GUI でクリック位置のズーム・カメラの配置・マスク・文字を付けて書き出す。効く型: promo、talk（話し手のカメラ）、embed
-- **機械**: galleria Windows（CLI は PowerShell）。WSL からは Windows の実行ファイルを呼ぶ形になる（推測。`cap.exe` を WSL から直接呼べるかは未確認）
+- **機械**: ゲーミング PC の Windows（CLI は PowerShell）。WSL からは Windows の実行ファイルを呼ぶ形になる（推測。`cap.exe` を WSL から直接呼べるかは未確認）
 - **入れるもの・費用・アカウント**: Cap Desktop（v0.6.2、cap.so/download の Windows .exe）＋ CLI（同じバイナリ）。**要: アカウント（サインインの手順が公式の流れに入っている）。商用目的なら要: 費用（年 $29 か $58）**。AGPLv3 は自分でビルドする場合の条件
 - **成熟度**: 0.x 版（v0.5.7 2026-07 → v0.6.2 2026-10、ほぼ毎月）。デスクトップアプリは Rust と GPUI に書き直された（README の Repository Map）
 - **最小の手順（PowerShell）**:
@@ -98,6 +98,6 @@ sources:
 ## Open Questions
 
 - Windows でクリック・カーソルのデータが録れるか（docs の自動ズームの記述は OS を限定していない。cap-demo は macOS のみ）
-- CLI から .cap にズーム区間を書く方法（`cap project config set` のキー）。`cap guide --json` を galleria で読むと分かるはず
+- CLI から .cap にズーム区間を書く方法（`cap project config set` のキー）。`cap guide --json` を GPU を積んだ Windows のゲーミング PC で読むと分かるはず
 - サインインなしで Studio Mode のローカル録画・書き出しができるか
 - 個人の発信（西尾の作品の紹介）が「revenue-generating activities」に当たるか。Cap に問い合わせるか、OpenScreen を使うかは西尾が決める

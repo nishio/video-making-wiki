@@ -90,7 +90,7 @@ sources:
 
 - 設計原則は「システムがペースを決める」教材でより効く（g = 0.41 対 0.27）。講演の中で流す embed は、聴衆が止められないのでシステムペースの典型。talk の YouTube 動画も一時停止はできるが、多くの視聴者は流して観る。つまり embed では coherence・signaling・contiguity をより丁寧にやる意味がある
 - 話し手が横にいる embed では、動画を止めて話すことが segmenting（教える側が区切ると g = 0.41）の代わりになりうる。また話し手が流す前に概念の名前を言っておくことは pre-training（Mayer 0.78、独立の推定は見つからず）にあたる。どちらも未検証
-- Mayer の voice 原則（機械より人の声、0.74、7 検定）は TTS を使う [[exp-qualia-video]]・[[exp-galleria-tts-and-singing]] に関係するが、比べた「機械の声」がいつの合成音声かはこのエッセイからは分からない（原典未読）
+- Mayer の voice 原則（機械より人の声、0.74、7 検定）は TTS を使う [[exp-qualia-video]]・[[exp-gaming-pc-tts-and-singing]] に関係するが、比べた「機械の声」がいつの合成音声かはこのエッセイからは分からない（原典未読）
 
 ## Open Questions
 

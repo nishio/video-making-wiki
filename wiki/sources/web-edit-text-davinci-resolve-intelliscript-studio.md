@@ -74,10 +74,10 @@ sources:
 - **任せられる（公式）**: 文字起こし（日本語は Studio の拡張パック、一部 beta）、台本からの荒つなぎとテイクの整理（IntelliScript）、無音の削除（閾値で）、話者に合わせたマルチカムの切替の初版、縦・正方形への Smart Reframe、語の時刻に合わせた字幕アニメ、取り込んだ字幕への語の時刻の付与、物・顔・会話の検索、スレートの読み取り
 - **人に残る（公式）**: IntelliScript の別テイクの選び直し（「preview alternative takes ... enabling and disabling them as needed」）、SmartSwitch の結果の手直し（「letting you finesse the rest」）、無音削除の閾値の調整（「some of the remaining audio sounds "chopped up"」と Guide が注意）。会話による編集のエージェントは、この 2 冊の Guide には無い
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 台本どおりに話した収録（講演の練習・解説のナレーション付き画面収録）を、台本から自動で荒つなぎし、無音を詰め、台本の文字を正にした字幕を語の時刻付きで焼く。効く型: talk（台本のある解説）、embed（流しっぱなしの短い解説）、promo（縦の切り抜き）
-- **機械**: **galleria Windows**（RTX 5080。Neural Engine は GPU）。Mac（Apple Silicon）も可。Linux 版もあるが WSL での GPU 利用は未確認なので Windows 側を推す（推測）
+- **機械**: **ゲーミング PC の Windows**（RTX 5080。Neural Engine は GPU）。Mac（Apple Silicon）も可。Linux 版もあるが WSL での GPU 利用は未確認なので Windows 側を推す（推測）
 - **入れるもの・費用・アカウント**: DaVinci Resolve 21（無料）と **Studio（$236 の表示、要: 購入。西尾が決める）**。AI 編集機能の試しには Studio が要る。拡張の文字起こし言語と IntelliSearch のモデルは Extras Download Manager から
 - **成熟度**: 21.1 が製品ページの表示。20（2025）→ 21（2026）と年 1 回の大きな版
 - **最小の手順（GUI。Guide のメニュー名から）**:

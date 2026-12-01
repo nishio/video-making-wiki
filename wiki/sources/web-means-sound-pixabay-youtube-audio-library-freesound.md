@@ -52,7 +52,7 @@ sources:
 - 効果音ラボ・OpenTracks（[[web-means-sound-soundeffect-lab-maoudamashii-opentracks]]）と同じく、「素材の URL・取得日・ライセンス種別」の台帳が、申し立ての時の唯一の根拠になる
 - numpy で合成した音（[[exp-html-capture-pipeline]]）は台帳が要らない。素材集を混ぜると台帳の手間が増える。物音が要る時だけ素材集を使う、という使い分けが考えられる（推測）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: Content ID に当たらない BGM（オーディオライブラリ）と、実在の物音の大量の選択肢（Freesound・Pixabay）。効く型: talk・promo（YouTube）
 - **機械**: どこでも（ブラウザ）。YouTube オーディオライブラリは YouTube Studio のログインが要る（西尾の YouTube アカウント）。Freesound のダウンロードはアカウント要。Pixabay はアカウント無しでダウンロードできる場合がある（未確認）。費用 0

@@ -9,7 +9,7 @@ sources:
   - web-opus-howseen-claude-motion-design.md
   - exp-gyazo-resumption-video.md
   - exp-thinklet-reading-demo-video.md
-  - exp-galleria-local-video-generation.md
+  - exp-gaming-pc-local-video-generation.md
 ---
 
 # 作品のプロモーション的な動画
@@ -21,7 +21,7 @@ sources:
 | 方法 | 作品の中身を正確に見せる | 手間・費用 | 権利・開示 | 文献・経験 |
 |---|---|---|---|---|
 | 丸ごと生成（ホスト型: Gemini Omni・Veo、Seedance、Kling、Runway） | 根拠が無い。画面の文字はどの社も保証せず測定値も出していない。ByteDance は綴りの誤りを認め、Runway は文字の生成を失敗の主な原因に挙げる。Google は Omni が文字を描けると主張するが英語以外は「評価していない」 | 15 秒 1 案で約 $1（Omni）〜 $6（Veo 3.1）。費用より選別の人手が効く | 透かしは Google が SynthID を必ず入れ、Kling は C2PA。Kling は会員でないと商用不可・表示義務、Dreamina は「一般に非商用」。Sora は 2026-09-24 に API も終了 | [[web-genvid-gemini-omni-veo]]、[[web-genvid-seedance]]、[[web-genvid-sora-kling-runway]] |
-| 丸ごと生成（ローカル: Wan・LTX・HunyuanVideo・MiniMax H3） | 同上 | 16GB に公式で収まるのは HunyuanVideo 1.5（14GB）だけ。galleria の実測では Wan2.2 A14B fp8 が 15.8GB で回った | H3 は公開の場に出す内容に機械生成の目立つ開示を求める。LTX は年間売上 1,000 万ドル以上で有料 | [[web-genvid2-wan-ltx-hunyuanvideo-minimax-h3]]、[[exp-galleria-local-video-generation]] |
+| 丸ごと生成（ローカル: Wan・LTX・HunyuanVideo・MiniMax H3） | 同上 | 16GB に公式で収まるのは HunyuanVideo 1.5（14GB）だけ。ゲーミング PC の実測では Wan2.2 A14B fp8 が 15.8GB で回った | H3 は公開の場に出す内容に機械生成の目立つ開示を求める。LTX は年間売上 1,000 万ドル以上で有料 | [[web-genvid2-wan-ltx-hunyuanvideo-minimax-h3]]、[[exp-gaming-pc-local-video-generation]] |
 | コードで描く（この wiki の経験の方式） | 文字・数値・図は正確に描ける。ただし作品の画面は「描き直した図」になり、実物ではない | 1 本 1 日以内で数版（経験）。費用はほぼ 0 | 図形と文字だけなら権利の確認が要らない | [[exp-html-capture-pipeline]]、[[after-opus55]] |
 | 人が実物を撮って編集する（画面収録・実機） | 実物そのもの | 撮影と編集の手間。THINKLET は約 36 分の編集（時刻から推定） | 実在の人・個人情報の映り込みに注意 | [[exp-thinklet-reading-demo-video]] |
 | 実物をコードで動かして撮る（VHS・shot-scraper） | 実物そのもの。台本どおりに作品を動かして撮り、CI で撮り直せる | 台本を書く手間。作品が変わったら自動で撮り直し | 同上 | [[web-promo2-vhs-shot-scraper-demos-as-code]] |
@@ -59,7 +59,7 @@ sources:
 - Gyazo の 47 秒版（[[exp-gyazo-resumption-video]]）は画面の画像をすべて図形で描き、0.5 秒ごとの叩き込み文字だった。Derek Lieu の「実際の動きで始め、理解する時間を与え、文字と画面を重ねない」と逆
 - 経験の「生成モデルに文字を描かせず後で合成する」「keeper を静止画で選んでから動画にする」（[[experience-lessons-2026-11]]）は、ByteDance・Runway の公式の記述、Vidmento の工程（静止画 → 動画）と一致。Google の Omni の主張とは食い違う
 - fps: Apple のプレビューの上限は 30fps。西尾の canvas の方式の書き出しは 60fps
-- [[exp-galleria-local-video-generation]] に二次情報で載っているホスト型の価格は古い（Seedance 1.5 Pro は 2026-11-11 に退役、Veo 3.1 は Gemini API の Preview が停止、Kling の価格は公式（Runway 経由）では 720p 音声ありで $0.13/s）
+- [[exp-gaming-pc-local-video-generation]] に二次情報で載っているホスト型の価格は古い（Seedance 1.5 Pro は 2026-11-11 に退役、Veo 3.1 は Gemini API の Preview が停止、Kling の価格は公式（Runway 経由）では 720p 音声ありで $0.13/s）
 
 ## Open Questions
 

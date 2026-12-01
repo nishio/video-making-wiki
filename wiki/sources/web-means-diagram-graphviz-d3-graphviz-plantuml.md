@@ -52,20 +52,20 @@ sources:
 
 ## この wiki への含意
 
-- **静止図の道具は「段ごとの画像」にしてから動かす**: Graphviz・PlantUML はアニメを持たないので、段ごとの SVG を作り、[[exp-html-capture-pipeline]] の `renderFrame(f)` で重ねて出す。Graphviz なら**全要素を一つの DOT に書き、まだ出さない要素を `style=invis` にした版を段の数だけ作る**と、配置が段の間で変わらない（担当の知識による推測。galleria で差分画像で確かめる）。Mermaid・D2（[[web-means-diagram-mermaid]]、[[web-means-diagram-d2]]）で段ごとに別の図を描くと配置が変わりうる問題への、一番単純な答え
+- **静止図の道具は「段ごとの画像」にしてから動かす**: Graphviz・PlantUML はアニメを持たないので、段ごとの SVG を作り、[[exp-html-capture-pipeline]] の `renderFrame(f)` で重ねて出す。Graphviz なら**全要素を一つの DOT に書き、まだ出さない要素を `style=invis` にした版を段の数だけ作る**と、配置が段の間で変わらない（担当の知識による推測。GPU を積んだ Windows のゲーミング PC で差分画像で確かめる）。Mermaid・D2（[[web-means-diagram-mermaid]]、[[web-means-diagram-d2]]）で段ごとに別の図を描くと配置が変わりうる問題への、一番単純な答え
 - **d3-graphviz は「図が図に変わる」を自動で補間する**: 段の間でノードが動く・形が変わる・辺が伸びる、を作り手が書かずに得られる。Tversky の Congruence（変化の構造と表現の構造を合わせる、[[web-tversky-2002-animation-can-it-facilitate]]）で言えば、「関係が増える・組み替わる」概念にはこの補間が合う（推測）
 - **ただし時刻は d3 の timer が持つ**: d3-graphviz の遷移は d3-transition で動き、d3-transition は d3-timer（requestAnimationFrame と performance.now）で進む（[[web-means-diagram-d3-transition-veltman]]）。フレーム番号の純関数にはならない。撮るなら (a) timesnap のように時間関数を差し替える（[[web-timesnap-timecut-hyperframes-webcodecs]]）、(b) 遷移を使わず、2 つの段の SVG の座標を自前で補間する、のどちらか。(a) が手早く、(b) が決定的（推測）
-- d3-graphviz は 2024-08 から版が出ていない。動くかは galleria で確かめる
+- d3-graphviz は 2024-08 から版が出ていない。動くかはゲーミング PC で確かめる
 - PlantUML はシーケンス図が得意で、embed の「誰が誰に何を送るか」の順を見せる図に向く。段階表示はシーケンス図を段ごとに切った別ファイルにする（推測）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **増える表現**: ネットワーク・依存関係・木の図が、配置を保ったまま段ごとに現れる embed。d3-graphviz なら図が別の図へ形を変えて移る embed
-- **機械**: galleria WSL（Graphviz は apt）。Windows のインストーラでも可。Mac でも可
+- **機械**: ゲーミング PC の WSL（Graphviz は apt）。Windows のインストーラでも可。Mac でも可
 - **入れるもの**: Graphviz（apt の版。最新は 16.1.1）。d3-graphviz を使うなら npm の `d3-graphviz@5.6.0`・`d3@7`。費用 0、アカウント不要。EPL-2.0（Graphviz）・BSD-3（d3-graphviz）
 - **成熟度**: Graphviz は 2026-11 にもリリース、活発。d3-graphviz は 2024-08 で止まり気味
 - **最小の手順 A（Graphviz の invis で段階表示、WSL）**
-  1. `sudo apt install graphviz fonts-noto-cjk`（galleria で）、`dot -V`
+  1. `sudo apt install graphviz fonts-noto-cjk`（ゲーミング PC で）、`dot -V`
   2. `mkdir -p ~/video-tools-trial/gv && cd $_`。`full.dot` に全ノード・全辺を書き、`fontname="Noto Sans CJK JP"` を graph/node/edge に付ける
   3. 段 k で出す要素の一覧を持つ小さな Python で、段 k より後の要素に `style=invis` を足した `step1.dot`…`stepN.dot` を作る（推測で書く手順）
   4. `for i in 1 2 3 4; do dot -Tsvg step$i.dot -o step$i.svg; dot -Tpng -Gdpi=192 step$i.dot -o step$i.png; done`

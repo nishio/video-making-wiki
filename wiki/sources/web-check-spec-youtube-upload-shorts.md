@@ -76,10 +76,10 @@ sources:
 - **talk**: 字幕は SRT で足りる（スタイルは無視される）。位置を指定したいなら VTT。内容と時間を正本で分けていた経験（[[exp-sutra-sync-subtitles]]）からは、正本→SRT/VTT の書き出しを一つ持てばよい
 - **embed**: YouTube は embed の配信先ではないが、Google Slides に動画を入れるとき YouTube から入れる経路がある（[[web-check-spec-powerpoint-keynote-google-slides-formats]]）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 上げる前に仕様との食い違いを機械で見つける（promo・talk）
-- **機械**: galleria WSL の ffprobe。費用・アカウントなし（アップロードそのものは西尾が決めること）
+- **機械**: ゲーミング PC の WSL の ffprobe。費用・アカウントなし（アップロードそのものは西尾が決めること）
 - **最小の手順**:
   ```sh
   ffprobe -v error -show_entries format=duration,bit_rate:stream=codec_name,profile,width,height,r_frame_rate,avg_frame_rate,pix_fmt,color_space,sample_rate,channels,bit_rate -of default=nw=1 out.mp4

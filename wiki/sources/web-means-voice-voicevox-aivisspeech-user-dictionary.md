@@ -71,7 +71,7 @@ sources:
 | AivisSpeech | 同じ API。複合語・英単語は効かないことがある | Mora の pitch は無視 | 上 |
 | Style-Bert-VITS2 エディタ | `POST /api/user_dict_word`（**JSON 本文**、`surface`・`pronunciation`・`accent_type`・`priority`） | `/api/synthesis` に `moraToneList`（モーラごとの 0/1）を渡せる | [[web-means-voice-style-bert-vits2]] |
 | GPT-SoVITS | `GPT_SoVITS/text/ja_userdic/userdict.csv`（MeCab 形式の CSV）。起動時に hash を見て `pyopenjtalk.mecab_dict_index` で `user.dict` にコンパイル | 辞書の CSV の項目次第（未確認） | `japanese.py` の実装、[[web-means-voice-gpt-sovits]] |
-| Irodori-TTS | 辞書なし（文字列をそのまま読む）。読みはテキストを書き換えて直す | — | [[exp-galleria-tts-and-singing]] |
+| Irodori-TTS | 辞書なし（文字列をそのまま読む）。読みはテキストを書き換えて直す | — | [[exp-gaming-pc-tts-and-singing]] |
 
 ## この wiki への含意
 
@@ -85,13 +85,13 @@ sources:
 
 - 辞書を変えると同じ台本でも音が変わる。[[exp-sutra-sync-subtitles]] の「音声を作り直すときはキャッシュしない」と同じく、辞書の hash が変わったら全区間を作り直す
 - 経験との一致: [[exp-sutra-sync-subtitles]] の失敗は `audio_query` の推定読みを表示ルビへ戻したこと。辞書を整えても `audio_query` の読みは**推定の出力**であり、正本は台本の側に置く、という向きは変わらない
-- 経験との差: [[exp-galleria-tts-and-singing]] の「VOICEVOX の C API（core 0.16.2、配布版 0.25.2）」は HTTP サーバーを使わない経路で、ユーザー辞書の HTTP API は使えない。core 側の辞書 API（`voicevox_user_dict_*`）があるかはこの調査で読んでいない
+- 経験との差: [[exp-gaming-pc-tts-and-singing]] の「VOICEVOX の C API（core 0.16.2、配布版 0.25.2）」は HTTP サーバーを使わない経路で、ユーザー辞書の HTTP API は使えない。core 側の辞書 API（`voicevox_user_dict_*`）があるかはこの調査で読んでいない
 - 規約: VOICEVOX は**クレジット必須**（ソフトウェア規約）、AivisSpeech は本体のクレジット不要。[[exp-qualia-video]] の「VOICEVOX Nemo は公開時にクレジット必須」と合わせ、エンジンを替えると概要欄の文言も替わる
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 読みとアクセントを台本と一緒に版管理したナレーション。効く型は talk・embed（流しっぱなしで読み違いを話し手が補えない embed で特に効く）
-- **機械**: galleria Windows。入れるもの: **なし**（AivisSpeech Engine 1.2.0 は galleria に既に入っている。[[exp-qualia-video]]）。VOICEVOX でも試すなら Engine 0.26.1 の配布版（費用 0、クレジット必須）。アカウント不要
+- **機械**: ゲーミング PC の Windows。入れるもの: **なし**（AivisSpeech Engine 1.2.0 は GPU を積んだ Windows のゲーミング PC に既に入っている。[[exp-qualia-video]]）。VOICEVOX でも試すなら Engine 0.26.1 の配布版（費用 0、クレジット必須）。アカウント不要
 - **成熟度**: VOICEVOX Engine は 2026-10-31 に 0.26.1、更新が続いている。AivisSpeech Engine は 1.2.0（2026-04-30）以後リリースは dev のみ、push は 2026-10-31
 - **最小の手順**（PowerShell。エンドポイントは README から、PowerShell の書き方は推測）:
   ```powershell
@@ -109,7 +109,7 @@ sources:
   # 4) 辞書を repo に書き出す
   Invoke-RestMethod "$B/user_dict" | ConvertTo-Json -Depth 5 | Out-File -Encoding utf8 user_dict.json
   ```
-  （style ID `888753763` は [[exp-galleria-tts-and-singing]] の「まお／おちつき」。ID は `/speakers` で確かめ直す）
+  （style ID `888753763` は [[exp-gaming-pc-tts-and-singing]] の「まお／おちつき」。ID は `/speakers` で確かめ直す）
 - **動いたと言える確かめ方**: (1) 手順 3 で連結したモーラ列が登録した読み（`コエツキ`）を含み、手順 1 と違う。(2) `user_dict.json` に登録語の UUID が入る。(3) Engine を再起動しても `GET /user_dict` に残る。(4) 合成した WAV を [[exp-qualia-video]] で「こわつき」「せいしつ」と聞こえた所だけ人が聴いて、聞こえ方が直ったか判定する（モーラ列が正しくても耳で違うことがありうる）
 - **所要の見込み（推測）**: 30 分〜1 時間。既存の `generate_aivis_voice.ps1` に `import_user_dict` の 1 行を足すのは 30 分程度
 
@@ -117,5 +117,5 @@ sources:
 
 - AivisSpeech で `accent_phrases` の `accent`（アクセント核の位置）を書き換えたら効くのか。README は Mora の pitch を無視すると書くが、AccentPhrase の `accent` については書いていない
 - AivisSpeech の「複合語や英単語は辞書が効かないことがある」がどの程度の頻度か（実測なし）
-- VOICEVOX core（C API）の辞書の扱い（[[exp-galleria-tts-and-singing]] の経路で辞書が使えるか）
+- VOICEVOX core（C API）の辞書の扱い（[[exp-gaming-pc-tts-and-singing]] の経路で辞書が使えるか）
 - `accent_type` の値をどう決めるか。辞書（NHK アクセント辞典など）を引くのか、耳で決めるのか。tdmelodic の説明は読んでいない

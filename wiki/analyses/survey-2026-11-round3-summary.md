@@ -19,7 +19,7 @@ sources:
 - **主な出力は [[ready-to-start-2026-11-10]]**（明日から着手できること 11 項目と、解説動画の案）。
 - 第 1 回は [[survey-2026-11-summary]]、第 2 回は [[survey-2026-11-round2-summary]]。
 
-**決まり**: CyEC2 では何も入れず、何も動かしていない（西尾の決定）。手順はすべて**未検証（galleria で確かめる）**で、確かめ方を添えた。アカウント・課金・API キーの取得はしていない。
+**決まり**: 会社の AWS EC2（Ubuntu・aarch64・GPU なし）では何も入れず、何も動かしていない（西尾の決定）。手順はすべて**未検証（GPU を積んだ Windows のゲーミング PC で確かめる）**で、確かめ方を添えた。アカウント・課金・API キーの取得はしていない。
 
 ## 着手前の「既にあるもの／足りないもの」
 
@@ -27,11 +27,11 @@ wiki を読んで作った表（Mac 側の候補を元に直したもの）。
 
 | 候補 | 既にあるもの | 足りないもの | 担当 |
 |---|---|---|---|
-| a 実物の収録 | VHS・shot-scraper（web-promo2-vhs-shot-scraper-demos-as-code）、howseen の Playwright 撮影の注意、THINKLET の Premiere 手編集 | Playwright の録画 API、OBS（galleria Windows）、自動ズームの画面収録アプリ、実機・カメラ撮影の最小構成 | means-capture |
+| a 実物の収録 | VHS・shot-scraper（web-promo2-vhs-shot-scraper-demos-as-code）、howseen の Playwright 撮影の注意、THINKLET の Premiere 手編集 | Playwright の録画 API、OBS（ゲーミング PC の Windows）、自動ズームの画面収録アプリ、実機・カメラ撮影の最小構成 | means-capture |
 | a 図・データ | Tufte・Bateman（原則のみ） | Excalidraw・tldraw・Mermaid・D2 の段階描画、D3・Observable・Flourish のアニメーション | means-diagram |
 | a 2D/3D | AE/Lottie/Rive（web-after-effects-lottie-rive）、three.js は流行の作品の道具として名前だけ | GSAP のライセンス（2025 の無償化）、SVG、three.js を render(t) で撮る手順、Blender Python・Grease Pencil、Theatre.js | means-3d |
 | a 人物・声 | 経験: SAPI・AivisSpeech・VOICEVOX・Irodori-TTS・MiniMax H3・Live2D・PuppetLoom。voice principle の研究 | Style-Bert-VITS2 ほか公開 TTS と商用日本語 TTS の比較、自分の声の複製、口の同期の公開モデル、アバター。読み辞書の運用 | means-voice |
-| a 音・文字 | ラウドネス規格、Moreno & Mayer。経験: numpy 合成 BGM、Suno 等は外部頼みという galleria の 2026-09 調査 | BGM・効果音の生成モデル（公開・商用）と素材集の利用条件、日本語フォントの利用条件 | means-sound-font |
+| a 音・文字 | ラウドネス規格、Moreno & Mayer。経験: numpy 合成 BGM、Suno 等は外部頼みというゲーミング PC の 2026-09 調査 | BGM・効果音の生成モデル（公開・商用）と素材集の利用条件、日本語フォントの利用条件 | means-sound-font |
 | a 批評役のモデル | round 2「モデルは聞けない・通しで見られない」、howseen の新しいエージェントにコマを見せる、TheoremExplainAgent の VLM と人間の差 | 動画・音声を入力できるモデル（API・公開）と、評価の一致の実測 | means-critic |
 | b 閃光 | ITU-R BT.1702・NHK 基準・WCAG（PEAT・Harding は名前だけ、未読） | IRIS・PEAT などの入手と使い方、判定の根拠、R3 を回す手順 | check-flash-subs |
 | b 字幕 | Netflix ja・BBC の規則、経験: 内容と時間の正本の分離、Whisper API（OpenAI） | 日本語の強制アライメント（WhisperX 等、ローカル）、BudouX、SRT/ASS の焼き込み、配信先の字幕ファイル | check-flash-subs |
@@ -92,7 +92,7 @@ Mac 側の候補からの直し:
 |---|---|---|
 | 般若心経アゲアゲ版のレビューを R1 だけで回した（[[exp-sutra-hype-editions]]） | 閃光は BPM で決まる（[[web-check-flash-ea-iris]]） | R3 を測る（[[ready-to-start-2026-11-10]] の 1） |
 | `loudnorm=I=-16:TP=-1.5:LRA=11`（[[exp-html-capture-pipeline]]） | 作者のブログの 1 パスの例と同じで、dynamic で動く | 2 パスに置き換える（同 5） |
-| 「楽曲は実用的なローカルモデルが無い」（[[exp-galleria-tts-and-singing]]、2026-09-04） | ACE-Step 1.5（2026-02、MIT） | 経験の側が古い。exp 側に Updates |
+| 「楽曲は実用的なローカルモデルが無い」（[[exp-gaming-pc-tts-and-singing]]、2026-09-04） | ACE-Step 1.5（2026-02、MIT） | 経験の側が古い。exp 側に Updates |
 | 「Suno は有料でも自らを author と称する」（同） | 2026-09-03 版の規約に当たる条文が無い | 古い版を読んだ可能性。両方残す |
 | 「包括契約は作曲の権利だけ」（[[exp-forest-misc-video-notes]]、[[exp-polis-magi-op]]） | 公式は「作詞・作曲」 | 書き方の違い。原盤は別、は一致 |
 | マティス-EB を使った（[[exp-polis-magi-op]]） | mojimo は個人契約・本人のチャンネルだけ | 会社の発信物に使えない。OFL の 900 の明朝で置き換えられる |
@@ -105,7 +105,7 @@ Mac 側の候補からの直し:
 
 ## 次に調べること・すること
 
-1. [[ready-to-start-2026-11-10]] の 1〜11 を galleria で回し、各ページの「着手の仕方」に実測を Updates で足す。手順が通らなければ、そこを直す。
+1. [[ready-to-start-2026-11-10]] の 1〜11 をゲーミング PC で回し、各ページの「着手の仕方」に実測を Updates で足す。手順が通らなければ、そこを直す。
 2. 解説動画（候補）の型・相手・尺・出す場所・声を、西尾が決める。
 3. 日本語の画面文字・日本語の音声での、批評役の精度（研究が見つからなかった）。
 4. NHK のアナウンサーの話す速さの一次資料。

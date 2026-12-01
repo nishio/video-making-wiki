@@ -42,7 +42,7 @@
 - 西尾の指示「特にOpus5.5が出たあとのもの、bytedanceなどで動画を丸ごと生成する系のもの、普遍的なデザイン知識、の3領域」で、8 つの担当に分けて並行で読んだ。途中で B の問いが「作品のプロモーション的な動画を作る上での最良の方法」に直され、丸ごと生成の 2 担当の範囲を絞り、作品紹介の作法の担当を足した
 - A（Opus 5.5 以後）: web-opus-* 8、web-opus2-* 7。B（作品の promo）: web-promo2-* 8、web-genvid-* 3、web-genvid2-* 5。C（デザイン）: web-motion-* 7、web-type-* 7、web-layout-* 8
 - 新規 concepts: after-opus55、work-promotion-video、design-fundamentals。Updates: promo、talk、embed、video-tools-comparison、narration-bgm-sound、three-video-types
-- 経験ページへの Updates: exp-sutra-hype-editions と exp-polis-magi-op（閃光の基準。R3 は要確認）、exp-galleria-local-video-generation（価格・VRAM の二次情報が古い）、exp-html-capture-pipeline（Shorts 3 分、X の 40fps）
+- 経験ページへの Updates: exp-sutra-hype-editions と exp-polis-magi-op（閃光の基準。R3 は要確認）、exp-gaming-pc-local-video-generation（価格・VRAM の二次情報が古い）、exp-html-capture-pipeline（Shorts 3 分、X の 40fps）
 - 訂正: web-movez-opus-motion-design-course（Thariq の言葉の範囲、brief contagion の出どころ、Substack 版で本文が読める）、web-opus2-awesome-claude-5-5-videos
 
 ## [2026-11-09 04:35] filing-back | 第 2 回サーベイのまとめ
@@ -94,13 +94,13 @@
 ## [2026-11-09 19:10] file back | tsugigami の広告動画のメイキング（Mac の grasp-nishio のセッションから）
 
 - 新規 sources/exp-tsugigami-promo.md: 起点の西尾の発言、できあがりの場面表、作り（実アプリの録画＋Grok Imagine の人物動画の合成）、v1〜v6 の西尾の指摘と直し、分かったこと（自動操作の後の状態確認、場面のつなぎ、四隅の追跡、画面の向き、モデルが描いた線をインクに、冒頭 3 秒）、数字、落とし穴、YouTube の開示
-- Updates: concepts/work-promotion-video（暫定の答えの形の実例）、sources/exp-galleria-local-video-generation（ホスト型 Grok Imagine の i2v の初使用）
+- Updates: concepts/work-promotion-video（暫定の答えの形の実例）、sources/exp-gaming-pc-local-video-generation（ホスト型 Grok Imagine の i2v の初使用）
 - 公開: https://youtube.com/shorts/1qKsNrwIxCk
 
 ## [2026-11-09 19:14] filing-back | 解説動画「動画の作り方 2026年11月」とプロセス動画の制作・公開（Mac の grasp-nishio のセッションから）
 
 - 新規 sources/exp-explainer-video-2026-11.md: 起点の西尾の発言、作り（ナレーションの長さが時刻表、引用は ffmpeg の overlay、make.sh）、三つの声の聞き比べ、AivisSpeech の核の指定で直した語、指定が効かなかったエフエフエムペグ、F0 の測定が半分の高さを拾った誤り、レビューの受け取り方（Drive・ドキュメントのコメント・db つきの非公開ページ）、プロセス動画への西尾の指摘
-- Updates: sources/exp-galleria-tts-and-singing（Open Questions の「AivisSpeech と耳で比べた記録が無い」への答え、核の指定の挙動）
+- Updates: sources/exp-gaming-pc-tts-and-singing（Open Questions の「AivisSpeech と耳で比べた記録が無い」への答え、核の指定の挙動）
 - 公開: 本編 https://youtu.be/IDkRFwiFXFI 。プロセス動画の URL は未記録
 
 ## [2026-11-09 19:25] file back | exp-tsugigami-promo に時系列（解説動画の材料）
@@ -175,7 +175,7 @@
 
 ## [2026-11-10 18:04] ingest | Grok Imagine の能力の実測（週の枠の余りを使った実験の報告から）
 - 新規: sources/exp-grok-imagine-capability-probe（REPORT.md の数値: 動画 565 本・静止画 103 枚、週の枠は約 430〜450 USD 相当、費用と速さの表、lite・参照画像・終わりの画像・keyframes・日本語の文字・画風・縦横比・発話・カメラワーク。判定は grok-4.3 が 6 コマの一覧画像で付けたもので人の目では見ていない、と明記）
-- Updates: concepts/expression-means・promo・talk・embed（手法）、sources/exp-tsugigami-promo（一致と食い違い: 生成の速さ）、exp-galleria-local-video-generation、exp-galleria-ffmpeg-measurement-and-delivery（i2v の aspect_ratio の無視を再確認。Updates の節を新設）
+- Updates: concepts/expression-means・promo・talk・embed（手法）、sources/exp-tsugigami-promo（一致と食い違い: 生成の速さ）、exp-gaming-pc-local-video-generation、exp-gaming-pc-ffmpeg-measurement-and-delivery（i2v の aspect_ratio の無視を再確認。Updates の節を新設）
 - 書いていないもの: galleria の中のパスと運用の決まり、認証まわり、Grok の判定の notes
 - public repo なので commit までで止め、push していない
 
@@ -187,7 +187,7 @@
 - public repo なので commit までで止め、push していない
 
 ## [2026-11-11 02:09] lint | galleria の中のパスを wiki 全体から消した（西尾の決定、2026-11-11）
-- 12 ページ（sources/exp-galleria-local-video-generation・exp-local-scene-studio・exp-polis-magi-op・exp-puppetloom・exp-qualia-h3-live2d-galleria・exp-qualia-video・exp-sutra-videos-overview・exp-tsugigami-promo・web-check-flash-ea-iris・web-means-3d-blender-bpy-cli・web-means-voice-style-bert-vits2・web-means-voice-voicevox-aivisspeech-user-dictionary）: Windows のユーザーの下のパスを「galleria の作業場の <repo> の <ファイル>」や `<… の置き場>` に置き換えた。出典は repo とファイルの名前で示す
+- 12 ページ（sources/exp-gaming-pc-local-video-generation・exp-local-scene-studio・exp-polis-magi-op・exp-puppetloom・exp-qualia-h3-live2d-gaming-pc・exp-qualia-video・exp-sutra-videos-overview・exp-tsugigami-promo・web-check-flash-ea-iris・web-means-3d-blender-bpy-cli・web-means-voice-style-bert-vits2・web-means-voice-voicevox-aivisspeech-user-dictionary）: Windows のユーザーの下のパスを「galleria の作業場の <repo> の <ファイル>」や `<… の置き場>` に置き換えた。出典は repo とファイルの名前で示す
 - push 前の git grep（`C:/Users`・`C:\Users`・`claude-win`・`Users/nishi`）: 0 件。置かないもの全体の git grep も該当なし。git の履歴は書き換えていない
 
 ## [2026-11-11 23:13] filing-back | 事例紹介の置き場所と名前は今のまま（西尾の答え）、書かないものの出どころの直し
@@ -223,3 +223,19 @@
 ## [2026-12-01 18:53] filing-back | DojoCast の制作ノートのソースのページから突き合わせの analyses へのリンク
 
 - sources/web-coderdojo-dojocast-36-making-note: Updates に [[external-use-dojocast-2026-12]] へのリンク。ほかにこのセッションで file back していないものは無い
+
+## [2026-12-01 22:00] lint | 機械の呼び名「galleria」を読む人に伝わる言い方に書き換え
+
+- 西尾の指摘「galleria という一般に伝わらない表現を見つけた、GPU を積んだ Windows のゲーミング PC、などと書きかえるべき」
+- 本文の galleria を、各ページで初めて出る所は「GPU を積んだ Windows のゲーミング PC」、以降と見出し・フロントマター・表は「ゲーミング PC」に（127 ページ、約 480 箇所）。galleria-wiki は「ゲーミング PC 側の wiki」
+- ページ名も改名（西尾「この repo 内のファイル名は変えていいよ」）: exp-galleria-ffmpeg-measurement-and-delivery → exp-gaming-pc-ffmpeg-measurement-and-delivery、exp-galleria-local-video-generation → exp-gaming-pc-local-video-generation、exp-galleria-tts-and-singing → exp-gaming-pc-tts-and-singing、exp-gyazo-resumption-plan-galleria → exp-gyazo-resumption-plan-gaming-pc、exp-qualia-h3-live2d-galleria → exp-qualia-h3-live2d-gaming-pc。リンクは log の過去の記録の中も含めて張り替えた（リンク先が無くならないように）。GitHub 上の旧 URL は切れる
+- そのままにしたもの: 他の repo のファイルのパス（entities/galleria.md など）、この log の過去の記録の本文
+- CLAUDE.md の「書き方」に、手元の呼び名で書かない決まりと対応を足した
+
+## [2026-12-01 22:20] lint | 機械の呼び名「CyEC2」を「EC2」に書き換え
+
+- 西尾「CyEC2 も "EC2" とかにして、OS の情報が必要？」
+- 本文の CyEC2 を、各ページで初めて出る所は「会社の AWS EC2（Ubuntu・aarch64・GPU なし）」、以降と見出し・フロントマター・表は「EC2」に。もとが「CyEC2（Linux）」「CyEC2（aarch64）」の所は初出の形に含めた
+- OS などを添えた理由: この wiki で EC2 が出てくる話は、フォントの入り方（Linux）、Chrome などビルド済みバイナリの有無（aarch64）、動かせるもの（GPU なし）に効くため
+- そのままにしたもの: 西尾の発言の引用「…ならCyEC2にやらせといて」（2 か所）、この log の過去の記録
+- CLAUDE.md の「書き方」の決まりに CyEC2 の対応を足した（CLAUDE.md の本文は Ubuntu 26.04 と版まで書いた）

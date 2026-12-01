@@ -61,7 +61,7 @@ sources:
 | Studio | 100 万文字 | $160 / 100 万文字 |
 
 - 「Audio tokens correspond to 25 tokens per second of audio」。Gemini 3.8 Flash TTS の 2026 年の単価なら 1 分の音声の出力は 1,500 トークンで約 $0.0135（担当の計算）
-- [[exp-galleria-tts-and-singing]] によれば Gemini 3.8 Flash TTS の全クリップに SynthID が入る
+- [[exp-gaming-pc-tts-and-singing]] によれば Gemini 3.8 Flash TTS の全クリップに SynthID が入る
 
 ### Azure AI Speech
 
@@ -100,12 +100,12 @@ sources:
 
 - **OpenAI の `gpt-4o-mini-tts` の終了（2027-01-06）は経験に直接効く**: [[exp-democracy-river-video]] の英語版は `en/tts.py` で `gpt-4o-mini-tts`（voice onyx）を呼んでいる。2027-01-06 以後はそのままでは再生成できず、Realtime API の `gpt-realtime-2.1-mini` へは「change of API workflow」。英語版を作り直す予定があるなら、それまでに音声を固定（WAV と SHA-256 を残す）しておくのが安全
 - **日本語の読みを台本で決めたいなら Google の yomigana が最も表現力がある**（読みとアクセント核を 1 つの記法で、語ごとにインラインで）。[[web-means-voice-voicevox-aivisspeech-user-dictionary]] の AquesTalk 風記法（VOICEVOX）と同じ発想で、台本の speech 欄に `<phoneme>` を書けば [[exp-sutra-sync-subtitles]] の「音声への入力（speech）」欄をそのまま SSML にできる（推測）
-- Gemini-TTS と OpenAI は指示文だけで、読みを決定論的に固定する手段が書かれていない。[[exp-qualia-h3-live2d-galleria]] の「生成モデルは語・発音・数値のような離散的な記号を誤る」の向きで、記号の正しさが要る talk・embed のナレーションでは**台本の書き換え（かなに開く）＋耳の検査**が要る
+- Gemini-TTS と OpenAI は指示文だけで、読みを決定論的に固定する手段が書かれていない。[[exp-qualia-h3-live2d-gaming-pc]] の「生成モデルは語・発音・数値のような離散的な記号を誤る」の向きで、記号の正しさが要る talk・embed のナレーションでは**台本の書き換え（かなに開く）＋耳の検査**が要る
 - **開示**: OpenAI は利用ポリシーで「AI-generated and not a human voice」の明示を求める（TTS ガイド）。[[exp-qualia-video]] が義務でなくても「本人・公式の音声ではない」と書いたのと同じ向き
 - 価格の桁: 10 分のナレーション（日本語で約 3,000 文字と仮定、担当の推測）は Chirp 3 HD で約 $0.09、Gemini 3.8 Flash TTS（2026 年）で約 $0.14（出力のみ）。ローカルの AivisSpeech は 0。費用は選定の決め手にならず、決め手は読みの直しやすさ・声・規約
-- 型: すべて any。商用 TTS は galleria を使わずどこからでも呼べる（API キーは西尾が決める）
+- 型: すべて any。商用 TTS は GPU を積んだ Windows のゲーミング PC を使わずどこからでも呼べる（API キーは西尾が決める）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: アクセントまで台本で指定した日本語ナレーション（Google の yomigana）。型は talk・embed
 - **機械**: どこでも（HTTP API）。入れるもの: なし（curl）。**要: Google Cloud のアカウント・課金の有効化・API キーかサービスアカウント**（西尾が決める）。費用: Chirp 3 HD は月 100 万文字まで無料枠（pricing ページ）。利用条件: Google Cloud の規約（未読）

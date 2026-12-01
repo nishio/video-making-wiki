@@ -52,7 +52,7 @@ sources:
 ## Open Questions
 
 - 粒子系の 1 分に約 10 分のうち、描画と PNG の受け渡しのどちらが支配的か測っていない。描画が支配的なら WebCodecs に変えても速くならない
-- Mac の Hiragino 依存（[[exp-html-capture-pipeline]]）は、HyperFrames の「Docker でフォントを固定」で解決できるか。CyEC2（Linux）で同じ絵が出るか試していない
+- Mac の Hiragino 依存（[[exp-html-capture-pipeline]]）は、HyperFrames の「Docker でフォントを固定」で解決できるか。会社の AWS EC2（Ubuntu・aarch64・GPU なし）で同じ絵が出るか試していない
 - Remotion のライセンスが西尾の発信物（個人か会社か）にどう当たるかは、条文と所属で決まる。判断していない
 - embed を Motion Canvas の presentation mode で作る（スライドとして送る）方式と、mp4 をスライドに貼る方式を比べていない（[[embed]]）
 

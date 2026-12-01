@@ -58,11 +58,11 @@ sources:
 - **商用で手元で回せる効果音の生成モデルは少ない**。2026-11 時点で条件が一番軽いのは Stable Audio Open（登録・年商条件・「Powered by Stability AI」の表示）。それ以外は ElevenLabs の有料プランか、素材集（[[web-means-sound-soundeffect-lab-maoudamashii-opentracks]]、[[web-means-sound-pixabay-youtube-audio-library-freesound]]）
 - embed（流しっぱなし）は会場の PA で鳴る。環境音のループ（ElevenLabs の looping、30 秒×ループ）は embed の背景に合う候補
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 画面の出来事に合わせた実在の物音（1〜10 秒）と、継ぎ目の無い環境音のループ。効く型: talk・embed（控えめな SE）、promo（impact・whoosh の質感）
 - **機械と入れるもの**:
-  - 案 A（手元、商用は条件付き）: galleria WSL に Stable Audio Open 1.0（diffusers の `StableAudioPipeline`）。GPU 要・VRAM の見込み 8GB 前後（推測。1B パラメータを fp16 で、公式の記述は無い）。要: Hugging Face アカウントとモデルのゲートへの同意（西尾が決める）。商用なら Stability AI への登録
+  - 案 A（手元、商用は条件付き）: ゲーミング PC の WSL に Stable Audio Open 1.0（diffusers の `StableAudioPipeline`）。GPU 要・VRAM の見込み 8GB 前後（推測。1B パラメータを fp16 で、公式の記述は無い）。要: Hugging Face アカウントとモデルのゲートへの同意（西尾が決める）。商用なら Stability AI への登録
   - 案 B（API）: ElevenLabs Sound Effects。要: アカウント・API キー・費用（Starter $5/月以上で商用）
 - **成熟度**: Stable Audio Open 1.0 は 2024 公開で更新は少ないが diffusers に取り込み済み。ElevenLabs は v3 が現行
 - **最小の手順（案 A、WSL、モデルカードの diffusers の例より）**:
@@ -87,7 +87,7 @@ sources:
 
 ## Open Questions
 
-- Stable Audio Open の VRAM の実測は公式に無い。galleria で `nvidia-smi` の最大値を記録する
+- Stable Audio Open の VRAM の実測は公式に無い。GPU を積んだ Windows のゲーミング PC で `nvidia-smi` の最大値を記録する
 - MMAudio・HunyuanVideo-Foley の「映像から音」は embed の作り方（無音の画面収録に後から音）に合うが、MMAudio は非商用、Hunyuan は地域とユーザー数の条件。業務の発信物に使えるかは西尾が決める
 - ElevenLabs の効果音が Content ID に当たる事故（他人が同じ生成物を登録する）は、生成物が非独占かどうかに依る。ElevenLabs が出力を他の利用者に重ねて出すかは書かれていない
 - 2026 年に入って出た公開の効果音モデル（商用可のもの）は、この調査では見つけていない（探索は README を読んだ 6 件のみ）

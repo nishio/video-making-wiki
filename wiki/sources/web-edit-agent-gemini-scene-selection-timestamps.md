@@ -72,7 +72,7 @@ sources:
 ## 費用・アカウント・利用条件
 
 - Gemini: [[web-means-critic-gemini-video-understanding]] のとおり（要: API キー。無料枠の入力は人が読むことがある。未公開の素材・第三者の写る素材は有料枠のみ）。10 分の講演を static の既定で入れると約 6 万トークン（docs の「~100 tokens/秒」から）、3.8 Flash で入力は約 $0.045
-- Qwen3-VL: Apache-2.0、ローカル（galleria の GPU）。素材は外に出ない
+- Qwen3-VL: Apache-2.0、ローカル（GPU を積んだ Windows のゲーミング PC の GPU）。素材は外に出ない
 
 ## この wiki への含意
 
@@ -80,10 +80,10 @@ sources:
 - **THINKLET のデモ（[[exp-thinklet-reading-demo-video]]）のような素材は動画モデルの出番**: iPhone で撮った実機の映像は、声の質問と端末の反応（回答の再生）が音で取れるが、「本の見開きが写った瞬間」「画面が切り替わった瞬間」は映像にしかない。static で fps を 2〜4 に上げ、「端末が回答を話し始めた時刻」「本の見開きがはっきり写っている区間」を MM:SS で挙げさせ、切る位置は人か音の検出で詰める、という分担が筋（このページの提案、未検証）
 - **promo の拍に合わせた素材選びには粗い**: 1 秒の単位では、拍（0.2〜0.5 秒）に合わせて切る西尾の promo（[[exp-sutra-hype-editions]]）の素材選びには足りない。候補の区間を選ばせるまでにとどめる
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: 撮った素材（講演の録画・画面収録・実機の映像）から「使う区間の候補」を時刻付きの JSON で出させ、そのまま ffmpeg で切って並べた下書きを作る。効く型: promo（実物の収録から見せ場を選ぶ）、talk（講演から要点の区間を選ぶ）
-- **機械**: どこでも（API）。galleria WSL で `uv run --with google-genai`。**要: API キー・費用（西尾が決める）**。手順の骨格は [[web-means-critic-gemini-video-understanding]] の `critic_gemini.py` と同じで、問いと出力の形だけ変える
+- **機械**: どこでも（API）。ゲーミング PC の WSL で `uv run --with google-genai`。**要: API キー・費用（西尾が決める）**。手順の骨格は [[web-means-critic-gemini-video-understanding]] の `critic_gemini.py` と同じで、問いと出力の形だけ変える
 - **成熟度**: 動画入力は Gemini 1.5 以来。agentic は 2026-09-01
 - **最小の手順**（WSL。公式の upload と processing の書き方を元にし、問いと JSON の形はこのページの提案）:
   ```bash

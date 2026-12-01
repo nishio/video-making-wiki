@@ -3,17 +3,17 @@ type: source
 summary: クオリアさんの 1 枚絵から PuppetLoom（レイヤー PSD から 2D パペットを作る OSS）で動くキャラクター動画を作ろうとした 2026-09-08 の試み。前段の See-Through（1 枚絵のレイヤー分解）がオンラインのデモにしか無く、接続拒否とログイン要求で止まり、リギングと録画には進まなかった
 video_types: [talk, any]
 sources:
-  - galleria の作業場の PuppetLoom の README.ja.md（上流 github.com/CheshireMew/PuppetLoom の clone、最終 commit f545608 2026-08-28）
-  - galleria の作業場の PuppetLoom の docs/VIDEO_REFERENCE_FINDINGS.md
-  - galleria の作業場の PuppetLoom の work/layering-review/（git 管理外。2026-09-08 の request.json / result.json）
-  - galleria-wiki raw/2026-09-09-qualia-puppetloom-see-through-experiment.md
+  - ゲーミング PC の作業場の PuppetLoom の README.ja.md（上流 github.com/CheshireMew/PuppetLoom の clone、最終 commit f545608 2026-08-28）
+  - ゲーミング PC の作業場の PuppetLoom の docs/VIDEO_REFERENCE_FINDINGS.md
+  - ゲーミング PC の作業場の PuppetLoom の work/layering-review/（git 管理外。2026-09-08 の request.json / result.json）
+  - ゲーミング PC 側の wiki の raw/2026-09-09-qualia-puppetloom-see-through-experiment.md
 ---
 
 # PuppetLoom でクオリアさんを動かす試み
 
 ## 何をしようとしたか
 
-既存のクオリアさん画像と音声から、レイヤー分けした 2D キャラクターの動画を作れるかを試した（galleria-wiki raw 2026-09-09）。PuppetLoom は上流の OSS をそのまま clone したもので、西尾側の変更は無い（`git status` で未追跡の `work/` だけ）。
+既存のクオリアさん画像と音声から、レイヤー分けした 2D キャラクターの動画を作れるかを試した（ゲーミング PC 側の wiki の raw 2026-09-09）。PuppetLoom は上流の OSS をそのまま clone したもので、西尾側の変更は無い（`git status` で未追跡の `work/` だけ）。
 
 PuppetLoom がすること（README.ja.md の要約）:
 
@@ -27,15 +27,15 @@ PuppetLoom がすること（README.ja.md の要約）:
 - PuppetLoom の Skill と手順を読み、「1 枚絵 → See-Through で分層 PSD → PuppetLoom の inspect / create / verify / record」の経路を選んだ
 - 512×512 の参照画像を不透明な白背景の PNG にし、比較用に 1024px 正方へ正規化した（`work/layering-review/<run>/request.json`）
 - 1 回目: See-Through のオンラインデモへの接続が Windows のソケット権限エラー（WinError 10013）で失敗（`result.json`）
-- 2 回目: アップロードまでは進んだが、ModelScope Studio がログイン・登録（携帯電話番号など）を求め、そこで止めた（galleria-wiki raw）
+- 2 回目: アップロードまでは進んだが、ModelScope Studio がログイン・登録（携帯電話番号など）を求め、そこで止めた（ゲーミング PC 側の wiki の raw）
 
 ## 分かったこと・落とし穴
 
-- PuppetLoom は 1 枚の PNG をそのままキャラクターとして扱う道具ではなく、**分層済みの PSD が前提**の制作・検証基盤だった（galleria-wiki raw の結論）
+- PuppetLoom は 1 枚の PNG をそのままキャラクターとして扱う道具ではなく、**分層済みの PSD が前提**の制作・検証基盤だった（ゲーミング PC 側の wiki の raw の結論）
 - 1 枚絵の分層を外部のオンラインサービスに頼ると、アカウント登録と画像の外部送信が要る。避けるなら分層 PSD を別の経路で用意するか、PuppetLoom を使わない簡易な経路に切り替える
 - 上流の `docs/VIDEO_REFERENCE_FINDINGS.md` は、別の動画プロジェクトの画面から読み取れる機能（意味点・姿勢テンプレート・自動巡検・作用レイヤーの確認）を参考にした記録で、ソースの無いものから「中で何を使っているか」を断言しない書き方をしている
 
 ## Open Questions
 
 - 分層 PSD をローカルで作れれば、解説動画の話し手キャラクターとして使えるか（口パク・瞬きのある話し手は、qualia の「静止が既定」の規則と両立するか）は未検証。[[exp-qualia-video]] の C 案（Wan2.2 の微小な動き）は不採用だった
-- 同じ時期のクオリアさんの 3D / VRM 経路の試み（galleria-wiki raw 2026-09-06, 09-08）はこのページでは扱っていない
+- 同じ時期のクオリアさんの 3D / VRM 経路の試み（ゲーミング PC 側の wiki の raw 2026-09-06, 09-08）はこのページでは扱っていない

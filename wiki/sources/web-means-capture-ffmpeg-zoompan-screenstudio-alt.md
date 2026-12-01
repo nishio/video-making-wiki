@@ -53,13 +53,13 @@ sources:
 
 - **寄る位置は台本から渡せば、ログ取りの道具は要らない**。screenstudio-alt・Screen Studio・Cap・OpenScreen はみな「録画中の OS の入力をログにする」が、Playwright の台本で動かすなら、クリックの時刻と座標は台本が知っている（[[web-means-capture-playwright-screencast]] の clicks.json）。そこから zoompan の式か、OpenScreen の zoomRegions（[[web-means-capture-openscreen]]）を作る
 - **西尾の方式の延長で書ける**。西尾の canvas の方式は「時刻表（TL）から 1 コマを描く純関数」だった（[[exp-html-capture-pipeline]]）。寄りの区間の表 `[{t0,t1,z,cx,cy}]` は同じ形の時刻表で、screenstudio-alt の `render.py` がやっていること（元のコマからの切り出し＋cosine）は、西尾の capture.mjs の側に「収録した動画を canvas に drawImage して寄る」として書ける（推測。動画の 1 コマを正確な時刻で canvas に出す手間がある）
-- **ffmpeg だけで済ませる経路は、揺れの不具合が残っている**。zoompan は 10 年以上 open の揺れがあり、前に拡大を入れる回避でも「近くで見ると分かる」とコメントされている。promo で大きく映す寄りには、元のコマから補間付きで切り出す方式（screenstudio-alt の render.py、OpenScreen の描画）を優先し、ffmpeg は下書き・確認用にとどめる（推測。揺れの程度は galleria で測る）
+- **ffmpeg だけで済ませる経路は、揺れの不具合が残っている**。zoompan は 10 年以上 open の揺れがあり、前に拡大を入れる回避でも「近くで見ると分かる」とコメントされている。promo で大きく映す寄りには、元のコマから補間付きで切り出す方式（screenstudio-alt の render.py、OpenScreen の描画）を優先し、ffmpeg は下書き・確認用にとどめる（推測。揺れの程度は GPU を積んだ Windows のゲーミング PC で測る）
 - **寄りの道具ごとの効き方は「1 つの動きの体系」の決まりに関わる**。cap-demo は「Never stack 2D zoom segments on 3D shots」、howseen は「カメラのズームは対数空間で補間し、ズームインとアウトを続けない」と書く（[[web-means-capture-cap]]、[[web-opus-howseen-claude-motion-design]]）。寄りは区間を分け、続けて寄り引きしない
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **表現できるようになること**: 台本で撮った画面収録に、クリックの時刻に合わせて滑らかに寄って戻るカメラを、アプリを使わずに付ける。効く型: promo、embed
-- **機械**: galleria WSL（ffmpeg と python3 があり、追加は無し）
+- **機械**: ゲーミング PC の WSL（ffmpeg と python3 があり、追加は無し）
 - **入れるもの・費用**: 無し（既にある ffmpeg・python3）。費用 0
 - **成熟度**: ffmpeg の zoompan は古くからあるが、揺れの不具合が open
 - **最小の手順（WSL）**: 入力は CFR に直した 1920×1080・30fps の `take.mp4` と、`clicks.json`（`[{"t":秒,"x":px,"y":px}]`、1920×1080 の座標）。区間の決め方（クリックの 0.4 秒前から寄り始め 1.6 秒後まで、0.5 秒で寄る、1.8 倍）は推測で置いた値
@@ -103,7 +103,7 @@ sources:
 
 ## Open Questions
 
-- zoompan を `d=1` で動画に使ったとき、2026 年の ffmpeg（galleria の 9.0.1）で、Trac #4298 の「frames are dropped」が起きるか
+- zoompan を `d=1` で動画に使ったとき、2026 年の ffmpeg（ゲーミング PC の 9.0.1）で、Trac #4298 の「frames are dropped」が起きるか
 - 拡大の倍率 S を 2 にしたときと 3 にしたときの揺れと速さの差
 - screenstudio-alt の「crop した完成品より約 1.3 倍鮮明」の測り方
 - クリック以外（文字入力・スクロール）で寄るべきかは、FocuSee（入力の区間でも寄る、[[web-means-capture-focusee-recordly]]）と screenstudio-alt（入力の塊で寄る）が「寄る」側。根拠の研究は見ていない

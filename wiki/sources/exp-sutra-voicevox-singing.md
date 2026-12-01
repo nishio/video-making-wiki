@@ -80,7 +80,7 @@ VOICEVOX は 93.75fps で時間を刻む。指定した長さは丸められる�
 - **並行 session とポートを取り合う**。全編合成中に別 session が同じ port 50121 のエンジンで試聴を作っていて、3声目の合成が失敗した。合成の前に `pgrep -fl "port 50121|make_sutra_canon"` と `build/audio` の最新ファイルの時刻を見る。別の作業が止め忘れたエンジンが 28GB 抱えていたこともある
 - 第九のスクリプトは、既存の VOICEVOX プロセスへ接続も停止もせず、専用の port でエンジンを起動して finally で止める形にした（`make_ode_to_joy_short.py`）
 - 既定の 50021 は Ollama と衝突したので 50121 で起動した（火界咒音声合成ツール）
-- galleria（Windows）ではエンジンが Windows 側にあり、WSL から届くかを最初に確かめる必要があった（zankoku-hannya/HANDOFF.md）
+- ゲーミング PC（Windows）ではエンジンが Windows 側にあり、WSL から届くかを最初に確かめる必要があった（zankoku-hannya/HANDOFF.md）
 
 ## ミックス
 

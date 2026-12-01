@@ -3,8 +3,8 @@ type: source
 summary: X Premium+ の週の枠を使い切って Grok Imagine（video-1.5・video-1.5-lite・image-2.0）の能力と費用を測った実験（2026-11-10、約 31 分で動画 565 本・静止画 103 枚）。週の枠は Imagine 換算で約 430〜450 USD 相当。lite は i2v でほぼ同じ品質のまま約 4.5 分の 1 の費用で 2 倍速い。参照画像でキャラクターが保て、終わりの画像でループ、keyframes で図の段階的な組み上がりが作れ、image-2.0 は日本語の文字を正確に描く。中身の判定は Grok（grok-4.3）が 6 コマの一覧画像を見て付けたもので、人の目では見ていない。22:30 版で判定 668 件がすべて終わり、解説の場面は静止画 + lite × 4 で t2v full × 2 と同じ品質を半分の費用で出せる、名前のついたカメラワークは通りにくい、画風付きの静止画からの i2v は full が上、参照 2 枚でキャラクターを図の中に置くのは効かない、が加わった（Updates）
 video_types: [promo, talk, embed]
 sources:
-  - 実験の報告 REPORT.md（2026-11-10 の初版と 22:30 版）。実験の記録（usage_log.jsonl ほか）と生成物は galleria にあり、写していない
-  - exp-tsugigami-promo.md、exp-galleria-local-video-generation.md、exp-galleria-ffmpeg-measurement-and-delivery.md（それまでの Grok Imagine の経験）
+  - 実験の報告 REPORT.md（2026-11-10 の初版と 22:30 版）。実験の記録（usage_log.jsonl ほか）と生成物はゲーミング PC にあり、写していない
+  - exp-tsugigami-promo.md、exp-gaming-pc-local-video-generation.md、exp-gaming-pc-ffmpeg-measurement-and-delivery.md（それまでの Grok Imagine の経験）
 ---
 
 # Grok Imagine の能力の実測（2026-11-10）
@@ -12,8 +12,8 @@ sources:
 ## 起点
 
 - X Premium+ の週の枠の余りを使って、Grok Imagine の能力と費用を測った実験（2026-11-10）。週の枠を使い切るまで生成した
-- 実験は Claude Code が galleria から Grok Imagine の API を呼んで行った
-- それまでの使用は tsugigami の広告動画の人物の 12 本だけ（[[exp-tsugigami-promo]]、[[exp-galleria-local-video-generation]] の Updates）
+- 実験は Claude Code が GPU を積んだ Windows のゲーミング PC から Grok Imagine の API を呼んで行った
+- それまでの使用は tsugigami の広告動画の人物の 12 本だけ（[[exp-tsugigami-promo]]、[[exp-gaming-pc-local-video-generation]] の Updates）
 
 ## 判定の仕方（読む前に）
 
@@ -122,7 +122,7 @@ sources:
 ### 8. 縦横比と解像度
 
 - t2v は `aspect_ratio` が効く（16:9 1280×720、9:16 720×1280、1:1 720×720、21:9 1456×624）
-- i2v は開始画像の比率になり、`aspect_ratio` は無視される（9:16 の画像に 16:9 を指定 → 720×1280）。[[exp-galleria-ffmpeg-measurement-and-delivery]] の「3:4 を頼んで 960 x 960」と同じ
+- i2v は開始画像の比率になり、`aspect_ratio` は無視される（9:16 の画像に 16:9 を指定 → 720×1280）。[[exp-gaming-pc-ffmpeg-measurement-and-delivery]] の「3:4 を頼んで 960 x 960」と同じ
 
 ### 9. 音声と日本語の発話
 

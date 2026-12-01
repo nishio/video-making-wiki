@@ -69,7 +69,7 @@ sources:
 ## 着手の仕方（未検証）
 
 - **何が表現できるようになるか**: Vrew で日本語の話の収録から字幕付きの短縮版を作る。Final Cut Pro では英語の素材の字幕と、既存の動画のショット分割。効く型: talk（字幕付きの短縮版）、promo（切り抜き）
-- **機械**: Vrew は galleria Windows か Mac（Ubuntu 版もあるが WSL の GUI では未確認）。Final Cut Pro は **Mac のみ**（Apple シリコン）
+- **機械**: Vrew はゲーミング PC の Windows か Mac（Ubuntu 版もあるが WSL の GUI では未確認）。Final Cut Pro は **Mac のみ**（Apple シリコン）
 - **入れるもの・費用・アカウント**: Vrew は無料版から（**要: アカウントの可能性が高い。推測**）。料金・規約は公式ページを人がブラウザで読んで確かめる。Final Cut Pro は ¥50,000 の買い切りか Creator Studio（1 か月無料）。**どちらも費用・登録は西尾が決める**
 - **成熟度**: Final Cut Pro は 2026 に 12.0→12.4 と 4 回更新。Vrew は 4.8.2
 - **最小の手順（Vrew、GUI。サイトの機能名から。メニューの細部は推測）**:

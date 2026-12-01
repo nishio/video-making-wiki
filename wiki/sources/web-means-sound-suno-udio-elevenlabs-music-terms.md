@@ -81,15 +81,15 @@ sources:
 
 ## この wiki への含意
 
-- galleria の 2026-09-04 の判断「収益化する作品の楽曲は ElevenLabs Music を第一候補、Suno/Udio は scratch に留める（Suno は有料 plan でも自らを author と称するため）」（[[exp-galleria-tts-and-singing]]）と照らすと:
+- GPU を積んだ Windows のゲーミング PC の 2026-09-04 の判断「収益化する作品の楽曲は ElevenLabs Music を第一候補、Suno/Udio は scratch に留める（Suno は有料 plan でも自らを author と称するため）」（[[exp-gaming-pc-tts-and-singing]]）と照らすと:
   - Udio は 2025-11 の版で既に「YouTube への掲載禁止」で、scratch 以外に使えない。一致
-  - Suno の 2026-09-03 版は Pro/Premier に「assigns to you all of its right」と書く。「有料でも Suno が author と称する」に当たる条文は、この版では見つからなかった。ただし「ダウンロードの割当の範囲だけ商用可」「著作権が生じる保証は無い」の条件が新しく付いている。判断の根拠が古い版だった可能性がある（galleria の整理が読んだ版は経験ページから分からない）
+  - Suno の 2026-09-03 版は Pro/Premier に「assigns to you all of its right」と書く。「有料でも Suno が author と称する」に当たる条文は、この版では見つからなかった。ただし「ダウンロードの割当の範囲だけ商用可」「著作権が生じる保証は無い」の条件が新しく付いている。判断の根拠が古い版だった可能性がある（ゲーミング PC の整理が読んだ版は経験ページから分からない）
   - ElevenLabs Music は Free でダウンロード不可。動画に使うには最低 Starter（$5/月）。**Free〜Pro は「For Individual Use Only」**。会社の発信物（[[work-promotion-video]] の文脈）に使うなら Scale（10 人未満の組織）以上が条文上の候補で、ここは西尾が決めること
 - **Content ID との関係**: 生成した曲は非独占のことが多い（Suno の Basic は Suno の所有、ElevenLabs は他の利用者も似た曲を作りうる）。YouTube の規則では、非独占・CC・効果音・ループは登録できない。自分の動画が誰かの Content ID に当たる事故は、他人が同じ素材（または似た生成物）を不正に登録した時に起きる。素材集の側の注意は [[web-means-sound-soundeffect-lab-maoudamashii-opentracks]]
 - 概要欄の「音楽: オリジナル（プログラムで合成）」（[[exp-html-capture-pipeline]]）のように、生成サービスを使ったら「音楽: ElevenLabs Music で生成（Starter プラン、2026-11 の規約）」のように版まで書いておくと、後で規約が変わっても判断を辿れる（推測。規約はプランと版で権利が変わるため）
 - promo は曲が主役なのでクレジット・権利の確かさが要る。talk・embed の控えめなインストなら、手元のモデル（[[web-means-sound-ace-step-yue2-diffrhythm]]）か numpy 合成で外部規約を避けられる
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 歌付き・インストの完成度の高い曲を、ブラウザで数分で作る。効く型: promo
 - **機械**: どこでも（ブラウザ）。API は Starter 以上（ElevenLabs）

@@ -59,16 +59,16 @@ sources:
 ## この wiki への含意
 
 - **ネット動画で効くのは「放送の範囲」より「色空間の札（タグ）」**。西尾の HTML の作り方は、canvas の PNG（sRGB・フルレンジの RGB）を ffmpeg で `-pix_fmt yuv420p` の H.264 にしている（[[exp-html-capture-pipeline]]）。このとき (1) どの行列で RGB→YUV にしたか、(2) 出力に BT.709 の札が付いているか、が配信先での色に効く。YouTube は札が無ければ BT.709 とみなすので、実際に BT.601 の行列で変換されていると色が少しずれる（推論。ffmpeg の既定の行列は文書に明記が無く、確かめていない）
-- 確かめ方は `ffprobe` の `color_space`・`color_primaries`・`color_transfer`・`color_range`。明示したいなら `-vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`（推測で組んだもの。galleria で確かめる）
+- 確かめ方は `ffprobe` の `color_space`・`color_primaries`・`color_transfer`・`color_range`。明示したいなら `-vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`（推測で組んだもの。GPU を積んだ Windows のゲーミング PC で確かめる）
 - **BRNG は「画面の何割が 16–235 の外か」の数字**。HTML で純白（#fff）・純黒（#000）を使うと、リミテッドレンジに変換された時点で 235・16 に収まるはずで、BRNG は出ないのが期待（推論）。出るなら変換か符号化の段ではみ出している。EBU は 1% を超えたら警告、と書く
 - **limiter をかけるかどうか**: EBU は legaliser に慎重であれと書き、ネット配信では YouTube が自分でリミテッドに変換する。西尾の用途では「測って記録し、問題が出たら変換の設定を直す」で足り、limiter で切る場面は少ない（推論）
 - **閃光の検査との関係**: signalstats の YAVG・YDIF はコマごとの明るさとその変化。閃光の判定（[[web-motion-itu-r-bt1702-ofcom-nhk-minpo-flash-guidelines]]）の素朴な前段に使えるが、判定の基準そのものではない（判定の道具は閃光の担当のページ）
 - 型ごと: どの型にも共通（any）。embed で会場のプロジェクタに出すとき、PC の再生ソフトがリミテッドをフルとして扱うと黒が浮く・白が飛ぶ、という問題は放送の範囲の問題と同じ根（推測。会場での記録は無い）
 
-## 着手の仕方（未検証。galleria で確かめる）
+## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか / 効く型**: 書き出した動画の色の札・範囲を毎回機械で点検し、配信先で色がずれる・黒が浮く原因を潰す（any）
-- **機械・入れるもの**: galleria WSL の ffmpeg・ffprobe だけ。費用・アカウントなし
+- **機械・入れるもの**: ゲーミング PC の WSL の ffmpeg・ffprobe だけ。費用・アカウントなし
 - **成熟度**: signalstats・limiter は ffmpeg に長く入っている。R 103 は 2020 年版
 - **最小の手順**:
   ```sh
@@ -82,7 +82,7 @@ sources:
   # 4. 札を付けて書き出した版と比べる（推測の設定）
   ffmpeg -i in.mp4 -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:v libx264 -crf 16 -c:a copy in_709.mp4
   ```
-  `movie=` の中のパスは WSL の相対パスにする（Windows のパスは `:` と `\` で壊れる。[[exp-galleria-ffmpeg-measurement-and-delivery]]）
+  `movie=` の中のパスは WSL の相対パスにする（Windows のパスは `:` と `\` で壊れる。[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）
 - **動いたと言える確かめ方**: 1 で `color_space=bt709` などが出る（未指定なら `unknown`）。2 の `sig.csv` に全コマの行があり、BRNG が 0〜1 の数。3 で純白・純黒の場面が赤くならない。4 の後に 1 を回して bt709・tv が付いている
 - **所要の見込み**（推測）: 30 分〜1 時間
 

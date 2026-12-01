@@ -77,7 +77,7 @@ sources:
 （表は上の各文献の記述からこのページでまとめたもの。速さの比較は実測していない）
 
 - **西尾の Open Question「WebCodecs など速い経路は試していない」への答えの候補**: 西尾の方式は 1 コマごとに PNG を作り（圧縮）、base64 の文字列で Node へ渡し、ffmpeg が PNG を復号して再び H.264 に符号化している。WebCodecs ＋ Mediabunny の `CanvasSource` なら、canvas から直接エンコードしてファイルにできる。ただし粒子系の 1 分に約 10 分（実測）のうち、どれだけが描画でどれだけが PNG の受け渡しかは測っていない。描画が支配的なら経路を変えても速くならない。
-- **「1 画素ずれ」問題**: HyperFrames が書く「フォントと Chrome の版の差で機械ごとにずれる」は、[[exp-html-capture-pipeline]] の Open Question（Mac の Hiragino 依存、galleria・CyEC2 で同じ絵が出るか未確認）と同じ問題。HyperFrames の答えは Docker で固定。[[exp-polis-magi-op]] の Mac→galleria の移し替えで Chrome のパスや node_modules が差分になった件も、同じ方向の解決ができる。
+- **「1 画素ずれ」問題**: HyperFrames が書く「フォントと Chrome の版の差で機械ごとにずれる」は、[[exp-html-capture-pipeline]] の Open Question（Mac の Hiragino 依存、GPU を積んだ Windows のゲーミング PC・Ubuntu・aarch64・GPU なしの会社の AWS EC2 で同じ絵が出るか未確認）と同じ問題。HyperFrames の答えは Docker で固定。[[exp-polis-magi-op]] の Mac→ゲーミング PC の移し替えで Chrome のパスや node_modules が差分になった件も、同じ方向の解決ができる。
 - **エージェント向け**: HyperFrames は CLI が非対話・lint・コマを見る、を最初から持つ。西尾の方式で Claude Code がやっていた「`capture.mjs stills` で秒を指定して静止画を撮る」「コンタクトシート」（[[exp-html-capture-pipeline]]）を道具側が持っている形。
 
 ## Open Questions

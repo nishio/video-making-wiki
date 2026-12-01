@@ -1,15 +1,15 @@
 ---
 type: source
-summary: galleria で動画を扱ったときの ffmpeg・計測・受け渡しの落とし穴。秒は pts でしか取れない、カットは色ヒストグラムで、周期は scene score の自己相関で出す、作り直した動画を同じファイル名で上書きすると相手は古いものを見続ける、Unity は batchmode で PNG 連番にして ffmpeg で MP4 にする
+summary: ゲーミング PC で動画を扱ったときの ffmpeg・計測・受け渡しの落とし穴。秒は pts でしか取れない、カットは色ヒストグラムで、周期は scene score の自己相関で出す、作り直した動画を同じファイル名で上書きすると相手は古いものを見続ける、Unity は batchmode で PNG 連番にして ffmpeg で MP4 にする
 video_types: [any]
 sources:
-  - galleria-wiki wiki/video-timing-measurement.md（raw 2026-09-09-video-timing-measurement.md）
-  - galleria-wiki wiki/replace-in-place-serves-the-old-file.md（raw 2026-09-21-lifepose-unity-headless-render.md）
-  - galleria-wiki wiki/unity-headless-batchmode.md、wiki/lifeposesystem.md
-  - galleria-wiki wiki/video-loop-period-detection.md、wiki/first-last-frame-video-interpolation.md（「補間器は仕事で選ぶ」節。raw 2026-09-15-sprite-gen-repo.md）
+  - ゲーミング PC 側の wiki の wiki/video-timing-measurement.md（raw 2026-09-09-video-timing-measurement.md）
+  - ゲーミング PC 側の wiki の wiki/replace-in-place-serves-the-old-file.md（raw 2026-09-21-lifepose-unity-headless-render.md）
+  - ゲーミング PC 側の wiki の wiki/unity-headless-batchmode.md、wiki/lifeposesystem.md
+  - ゲーミング PC 側の wiki の wiki/video-loop-period-detection.md、wiki/first-last-frame-video-interpolation.md（「補間器は仕事で選ぶ」節。raw 2026-09-15-sprite-gen-repo.md）
 ---
 
-# galleria での ffmpeg・計測・受け渡しの落とし穴（2026-09）
+# ゲーミング PC での ffmpeg・計測・受け渡しの落とし穴（2026-09）
 
 ## 手元の動画から時刻を測る（2026-09-09、実際に踏んだ）
 
@@ -25,11 +25,11 @@ sources:
 - **周期は scene score の自己相関で出る。** `ffmpeg -copyts -ss 2 -to 22 -i IN -an -vf "scale=160:90,select='gte(scene,0)',metadata=print:file=loop.txt" -f null NUL`。`-copyts` が無いと pts が 0 起点に戻る。160 x 90 に落としても結果はほとんど変わらず段違いに速い。VFR なので自己相関の前に等間隔へ補間する（`np.interp`）。出た周期が作画の更新の刻み（例: 1/12 秒）と一致したら、動きでなく再描画の刻みを拾っている疑い。相関 0.5 前後は「だいたい周期的」で確定ではない。
 - **フェードは `signalstats` の `YAVG` で出る。** 前半の中央値に対して 80% を割った時刻がフェード開始。
 - **切り出しは CFR に直して渡す。** `ffmpeg -ss 57.5 -t 10.233 -i IN -an -vf "fps=60" -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p OUT.mp4`。`-ss` を `-i` の前に置くと高速シークで、尺は `-t` で切る（`-to` と混ぜない）。見せる版は別に作る（`scale=1280:-2`、`-crf 20`、`-movflags +faststart`）。コマ単位で調べる区間はフル解像度の PNG 連番にする。
-- galleria にはもともと ffmpeg が無かった。`winget install --id Gyan.FFmpeg --scope user` で 9.0.1 full build が入る（管理者権限不要）。動画モデルを取る前に ffmpeg を入れる、と local-video-generation のページにも書かれている。
+- GPU を積んだ Windows のゲーミング PC にはもともと ffmpeg が無かった。`winget install --id Gyan.FFmpeg --scope user` で 9.0.1 full build が入る（管理者権限不要）。動画モデルを取る前に ffmpeg を入れる、と local-video-generation のページにも書かれている。
 
 ## 作り直した動画を同じ名前で上書きすると、相手には古いまま出る（2026-09-21、実際に踏んだ）
 
-LifePose の待機モーション動画を 3 回作り直し、毎回 `Vita_Idle_LifePose.mp4` に上書きして同じ URL を案内した。所有者からは 3 回とも「まだ直っていない」と返ってきた。1 回目は本当に直っていなかったが、2 回目は生成物の方は直っていた。galleria の配信スクリプト `serve_sites.py` が HTML 以外に `private, max-age=3600` を付けていて、Mac / iPhone 側がキャッシュを使っていた。こちらの確認は `Invoke-WebRequest` の 200 とバイト数だけで、それは「サーバが新しいものを持っている」ことしか示さない。
+LifePose の待機モーション動画を 3 回作り直し、毎回 `Vita_Idle_LifePose.mp4` に上書きして同じ URL を案内した。所有者からは 3 回とも「まだ直っていない」と返ってきた。1 回目は本当に直っていなかったが、2 回目は生成物の方は直っていた。ゲーミング PC の配信スクリプト `serve_sites.py` が HTML 以外に `private, max-age=3600` を付けていて、Mac / iPhone 側がキャッシュを使っていた。こちらの確認は `Invoke-WebRequest` の 200 とバイト数だけで、それは「サーバが新しいものを持っている」ことしか示さない。
 
 - **差し替えるならファイル名を変える**（`lifepose_v3_standing.mp4` → `lifepose_v4_life100.mp4` のように版を名前に入れる）。
 - **古い名前は消す。** 消せば 404 になり、古いものを見ていたことが相手の側でも分かる。
@@ -42,9 +42,9 @@ LifePose の待機モーション動画を 3 回作り直し、毎回 `Vita_Idle
 - Unity Hub の CLI は成功しても exit 255 を返す。失敗と誤認しない。
 - 購入アセット（LifePoseSystem）の規約は「購入者本人のみ、再配布不可。完成した動画・画像は商用可」と記録されている。（lifeposesystem.md）
 
-## 生成 clip からループを切り出す（他 repo の主張、galleria では未実行）
+## 生成 clip からループを切り出す（他 repo の主張、ゲーミング PC では未実行）
 
-sprite-gen という repo の記録を読んだもの。galleria-wiki も「本機では未実行、リポジトリの主張」としている。
+sprite-gen という repo の記録を読んだもの。ゲーミング PC 側の wiki も「本機では未実行、リポジトリの主張」としている。
 
 - 「一番似ている後続フレームで切る」は歩行で壊れ、脚が入れ替わった半周期ずれの姿に着地する（side walk で周期 28 のところ 39、run で 17 のところ 25 を選んだ）。**先に周期を測り、その周期に対して継ぎ目の良い開始点を選ぶ。** 周期プロファイル `P[L] = mean_j |f[j] − f[j+L]|` の、最深の谷の 15% 以内にある最小の極小を取る（半周期の谷は全周期の 55〜70% の深さしかない）。
 - 環境動画のループ化では、位置の距離に速度の差の項を足す（`β ≈ 5`）。ちらつく clip で位置は合うが速度が跳ぶ切り口を避けられた（継ぎ目の平均絶対差 1.65 → 0.87）。
@@ -53,7 +53,7 @@ sprite-gen という repo の記録を読んだもの。galleria-wiki も「本�
 
 ## Open Questions
 
-- 計測の手順（pts、HSV ヒストグラム、自己相関）は参考素材の切り出しのためだった。何の素材で何に使ったかは galleria-wiki に書かれていない。
+- 計測の手順（pts、HSV ヒストグラム、自己相関）は参考素材の切り出しのためだった。何の素材で何に使ったかはゲーミング PC 側の wiki に書かれていない。
 
 ## Updates
 
