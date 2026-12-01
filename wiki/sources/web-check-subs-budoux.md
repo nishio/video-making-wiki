@@ -96,3 +96,10 @@ python3 wrap_ja.py script.txt 13 > cards.txt
 - 1 枚の字幕にどこまで入れるか（文の途中で 2 枚に分けるときの切り方）は BudouX の外の問題。字幕の速さ（1 秒 4〜6 字。[[web-check-ja-toyokura-yamada-2017-subtitle-4-chars]]）と合わせて決める
 - 経文・真言・漢文の読み下しに BudouX を当てたときの崩れ方（試していない）
 - headless Chrome で `word-break: auto-phrase` が効くか（フォントや Chrome の版で変わるか）
+
+## Updates
+
+### 2026-12-01 外の 1 本で使われた（[[web-coderdojo-dojocast-36-making-note]]）
+
+- CoderDojo Japan の DojoCast 第 36 回（2026-12-01）は、このページから「語の途中で切らない」という目標を得たが、BudouX は入れず、句読点と助詞の後で切る簡易な規則で代えた、とページに書いている（1 行 18 字・2 行まで）。どちらが良いかの比べは無い
+- 同ページの校正では、別の AI に字幕の全文を読ませて「語の途中の改行」も洗った。簡易な規則の取りこぼしを校正で拾う作り

@@ -126,3 +126,12 @@ ffmpeg -y -i sub.ass sub.srt && ffmpeg -y -i sub.srt sub.vtt
 - YouTube の Auto-sync が日本語で使えるか、精度はどうか（ヘルプは「speech recognition が対応する言語」としか書かない）
 - 焼き込み字幕と YouTube の字幕ファイルを両方出すと、字幕を有効にした視聴者には二重に出る。焼き込みのある版で別ファイルを出すべきか（学会の必須要件は満たす必要がある）
 - WebVTT の位置指定を使って、焼き込みのテロップと重ならない位置に配信用の字幕を出せるか
+
+## Updates
+
+### 2026-12-01 外の 1 本で使われた（[[web-coderdojo-dojocast-36-making-note]]）
+
+- CoderDojo Japan の DojoCast 第 36 回（Zoom の収録 42 分、2026-12-01）が、このページの「日本語は libass の自動の折り返しに任せず、自分で \N を入れて WrapStyle=2」をそのまま採り、同じ字幕を SRT（書式なし・UTF-8）にして YouTube の CC にも上げた、とページに書いている。字幕の札は 858 枚（1 行 18 字・2 行まで）、ASS を 2 層（縁と字）にして話者ごとに字の色を変えた
+- **Mac の注意（このページの「機械」に抜けていた）**: 同ページによると、Homebrew の ffmpeg には libass が無く、subtitles・ass フィルタと drawtext が使えない。公式の ffmpeg-full（keg-only）を入れてそのパスで呼んだ。上の手順の `ffmpeg -hide_banner -filters | grep -E " (ass|subtitles) "` は Mac でも最初に回す
+- 同ページ: 字幕を 1 か所直したときは、変わった札の区間だけ焼き直して 15 秒（42 分の動画）。全編を焼き直さない作りで校正を何周も回せた、と書く
+- 上の Open Questions「焼き込みと YouTube の字幕ファイルを両方出すと二重に出る」について、同ページは両方を出している。二重に見えることをどう扱ったかは書いていない

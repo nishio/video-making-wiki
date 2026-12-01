@@ -7,7 +7,7 @@ sources:
   - 同 gitlog/（video-making-explainer 25 commit、video-making-process 9 commit の git log --stat、tsugigami-promo/making のファイル時刻）
   - exp-explainer-video-2026-11.md、exp-tsugigami-making.md、exp-tsugigami-promo.md、exp-html-capture-pipeline.md、exp-galleria-tts-and-singing.md
   - explainer-script-factcheck-2026-11.md
-  - 踏んだ失敗と直し方: exp-galleria-ffmpeg-measurement-and-delivery.md、exp-qualia-video.md、exp-gyazo-resumption-video.md、exp-democracy-river-video.md、exp-sutra-sync-subtitles.md、talk-three-videos-2026-11.md、experience-lessons-2026-11.md
+  - 踏んだ失敗と直し方: exp-galleria-ffmpeg-measurement-and-delivery.md、exp-qualia-video.md、exp-gyazo-resumption-video.md、exp-democracy-river-video.md、exp-sutra-sync-subtitles.md、talk-three-videos-2026-11.md、experience-lessons-2026-11.md、web-coderdojo-dojocast-36-making-note.md（外の 1 本）
 ---
 
 # 解説動画（talk）の作り方 — 3 本で使った手順（2026-11）
@@ -102,6 +102,7 @@ youtube/UPLOAD.md    投稿の設定・タイトル・説明欄
 - 起きた: 「各社の広告の資料は、そろって最初の 3 秒」など、wiki のページから書いた台本の主張が原典と食い違っていた（15 個のうちそのまま使えたのは 1 個）。気づいた: CyEC2 が原典を開いて確かめた。次は: 台本の言い切りは wiki のページでなく原典で確かめ、言い方を直した案の文まで作る（[[explainer-script-factcheck-2026-11]]）
 - 起きた: 自動字幕が年号・単位・固有名詞を間違えた。次は: TTS や ASR の推定を画面の字や数字の根拠にしない。画面に出す数字と役割語は一次ソースで確かめる（[[experience-lessons-2026-11]]、[[exp-sutra-sync-subtitles]]、[[exp-democracy-river-video]]）
 - 起きた: タイトルで「AI」とぼかして「全部は AI に見せなかった」と書いたが、実際は 1 万枚をモデルに見せていて論理が崩れた。気づいた: 西尾の指摘。次は: 「AI」と書かずモデル名を出す（[[exp-gyazo-resumption-video]]、[[exp-html-capture-pipeline]]）
+- 起きた（外の 1 本）: 文字起こしの聞き違い（カタカナの団体名・地名など）を AI に直させると、AI が出す「正しい表記」も外れることがあった。次は: 固有名詞は公式のページを開いて照らしてから直す。字幕の全文を別の AI に敵対的に読ませ、指摘も出どころを開いてから直す（CoderDojo Japan の DojoCast 第 36 回、2026-12-01。[[web-coderdojo-dojocast-36-making-note]]）
 
 ## 3. 声
 
@@ -181,6 +182,7 @@ python tts/accent.py show "少なくとも三通りあって、"   # 句ごと�
 - 起きた: アクセント句だけを切り出した query が 500 になった。次は: 短い文脈の文を丸ごと合成し、対象の句を拍の文字列で探して書き換える（`accent.py clips2`）（[[exp-explainer-video-2026-11]]）
 - 起きた: Whisper の語の時刻が英字の語でずれた（「M」〜「グ」が実際は「エフエムペ」あたり）。次は: 拍の区切りはスペクトログラムと音量から読む（[[exp-explainer-video-2026-11]]）
 - 起きた: 尺に入れるために SAPI の読む速さを上げた（発話 148.7 秒 → 85.8 秒）が、評価された問題は速さでなく読みと声質だった。気づいた: 人の評価。次は: 速さで押し込まない。声は全編の前に短い共通原稿で聞き比べる（[[exp-qualia-video]]）
+- 起きた（外の 1 本）: Mac の Claude Code のサンドボックスの中で whisper-cli が Metal を初期化できず止まった。次は: `-ng`（CPU）で回す（CoderDojo Japan の DojoCast 第 36 回、2026-12-01。[[web-coderdojo-dojocast-36-making-note]]。西尾の Mac では確かめていない）
 
 ## 4. 時刻表
 
@@ -217,6 +219,7 @@ python3 tts/cues.py   # メイキング: 語の手前までの合成の長さ ×
 - 起きた: 一行の中で順に出す 3 つの項目が、声とずれて出た。気づいた: 西尾。次は: 語の手前までを別に合成した長さで時刻を測る（cues.py）。audio_query はモーラの長さを返さない（0）（[[exp-tsugigami-making]]）
 - 起きた: 効果音の時刻を `O + 8.3` のような式で書き、正規表現で読んで空振りし、例外を握りつぶして 0 件になり、v1〜v3 で効果音が鳴っていなかった。どう気づいたかは記録に無い。次は: 時刻は値として評価して読む（node で評価する）。読めなかったら止める（[[exp-tsugigami-promo]]）
 - 起きた: 字幕を読む速さで書いた 60 秒の台本（英語版）が、合成音声では約 107 秒になった。次は: 時刻表は台本の字数でなく、合成した声の長さから作る（[[exp-democracy-river-video]]、[[experience-lessons-2026-11]]）
+- 起きた（外の 1 本）: 字幕を作るファイルを `ruby -i` でその場で書き換え、途中で失敗してファイルが空になり、字幕を作るスクリプトを一つ失った。次は: 別名に書いてから置き換える（CoderDojo Japan の DojoCast 第 36 回、2026-12-01。[[web-coderdojo-dojocast-36-making-note]]）
 
 ## 5. 描画
 
@@ -289,6 +292,8 @@ python3 compose.py stills 40  # メイキング: 静止画に引用のそのコ�
 - 起きた: 録画スクリプトがメニューを開いた後につまみをもう一度押して閉じ、紙が継がれていないまま撮った（アプリの不具合と思って依頼した）。気づいた: CyEC2 の切り分け。次は: 素材を自動操作で撮るときは、操作の後に状態を確かめ、違えば止める（[[exp-tsugigami-promo]]）
 - 起きた: opencv の fps を使い、フレーム番号 ÷ fps で 68.65 秒の画面録画を 70.08 秒と測った。次は: 引用元の秒は ffprobe の pts で取る。VFR を疑う（[[exp-galleria-ffmpeg-measurement-and-delivery]]）
 - 起きた: ffmpeg の `-vf`・`-af` の中に Windows のパスを書いて壊れた（`\` がエスケープ、`:` が区切り）。次は: filter の引数には相対名で渡す（[[exp-galleria-ffmpeg-measurement-and-delivery]]）
+- 起きた（外の 1 本）: Mac の Homebrew の ffmpeg に libass が無く、字幕の焼き込み（subtitles・ass フィルタ）と drawtext が使えなかった。次は: 始める前に `ffmpeg -hide_banner -filters | grep -E " (ass|subtitles|drawtext) "` で確かめ、無ければ ffmpeg-full（keg-only）を入れてそのパスで呼ぶ（CoderDojo Japan の DojoCast 第 36 回、2026-12-01。[[web-coderdojo-dojocast-36-making-note]]）
+- 起きた（外の 1 本）: yuv のまま overlay で重ねると、奇数の座標が偶数に切り捨てられて位置がずれた。次は: `format=rgb` にしてから重ねる（同。理由が色差の間引きかは確かめていない）
 
 ## 7. 検査
 
@@ -399,3 +404,9 @@ ffmpeg -y -i out/explainer_draft$N.mp4 -c:v libx264 -crf 30 -preset slow -vf sca
 ### 2026-11-10 事例紹介へのリンク
 
 - 西尾「nishioの過去作品も適宜事例紹介ページに載せて、そこから必要なところにリンクがあるべき」。1〜6・8・9 の段の頭に、参考になる作品を [[nishio-works]] へのリンクで足した
+
+### 2026-12-01 外の制作の記録から（[[web-coderdojo-dojocast-36-making-note]]）
+
+- CoderDojo Japan の DojoCast 第 36 回の制作ノート（Zoom の収録 42 分を、Claude Code と字幕つきの動画とポッドキャストに。この wiki を手がかりにしたと書く）が「wiki へのフィードバック」として挙げた落とし穴を、段ごとの「踏んだ失敗と直し方」に「起きた（外の 1 本）」として 5 行足した（2 事実確認・3b・4・6 に 2 行）。西尾の 3 本で起きたことではなく、西尾の機械では確かめていない
+- 足していないもの: ScreenFlow の書き出しが少し暗い、素材の差し替えはアプリを閉じてから（ScreenFlow の作りに限る。ソースのページに残した）
+- ページの提案「Homebrew の ffmpeg に無いフィルタとサンドボックスの中の GPU は、着手の仕方の節に」は、段の行（6・3b）に入れて受けた。独立の「機械の準備」の節を作るかは決めていない

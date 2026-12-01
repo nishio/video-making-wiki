@@ -104,3 +104,11 @@ sources:
 - 文書の「dynamic のときだけ 192 kHz」（現行文書・ソース）と、ffmpeg-normalize の CLI 文書の「EBU 正規化は入力を 192 kHz に変える」（[[web-check-loudness-ffmpeg-normalize]]）は言い方が違う。後者は dynamic に落ちる場合を含めた安全側の書き方か。実物で確かめる
 - `stats_file` がどの版から入ったかは確かめていない。9.0.2 で使えれば手順 2 の python は要らない
 - ナレーション＋BGM の mix で、線形のまま `LRA=11` を満たすか。満たさないなら LRA の目標を上げるのと dynamic を受け入れるのとどちらが良いか（R 128 は 1 分未満で LRA を使うなと書く。[[web-ebu-r128-itu-bs1770]]）
+
+## Updates
+
+### 2026-12-01 外の 1 本で使われた（[[web-coderdojo-dojocast-36-making-note]]）
+
+- CoderDojo Japan の DojoCast 第 36 回（2026-12-01）が、このページの「loudnorm は条件を満たさないと黙って dynamic になる」から、書き出した後に測り直して差だけ足す作りにした、とページに書いている。目標は -16 LUFS、42 分の録画を約 3 分で仕上げた
+- 同ページ: **mp3 にすると平均が下がるので、mp3 も測る**（ポッドキャストは mp3 128 kbps）。この wiki の手順は mp4 の音しか測っていなかった。書き出す形ごとに測り直す
+- 同ページ: 雑音の除去・話者ごとの音量の差の打ち消しも含めて ffmpeg だけで Auphonic の作業を置き換え、過去の録音と Auphonic の書き出しの組（確かめ用 24 組）で、1 秒ごとの音量の相関は中央値 0.804、True Peak は全組 -1 dBTP 以下。この wiki では確かめていない

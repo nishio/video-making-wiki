@@ -206,3 +206,11 @@
 
 - 西尾の依頼「動画を示してから「これはこうやって作った」と解説してるページを作って」。動画は YouTube のサムネイルと時刻つきリンクで示し、hype.html・audio_hype2.py・README から場面ごとの作り方を書いた
 - Mac の複製で書いた
+
+## [2026-12-01 15:31] ingest | CoderDojo Japan の DojoCast 第 36 回の制作ノート（この wiki を外の人が使った記録。thanks @yasulab）
+
+- 新規: sources/web-coderdojo-dojocast-36-making-note（西尾が渡した claude.ai の公開ページを全文読んで書いた。数字はどれもページの記載で、この wiki では確かめていない、と明記）
+- 手順書 analyses/talk-video-making-2026-11 の「踏んだ失敗と直し方」に「起きた（外の 1 本）」として 5 行: 固有名詞は AI の直しも公式のページで照らす（2）、サンドボックスで whisper の Metal が止まったら -ng（3b）、ruby -i の上書きで空になる（4）、Homebrew の ffmpeg に libass が無い・overlay は format=rgb で（6）
+- Updates: sources/web-check-subs-ffmpeg-libass-youtube-caption-files（Mac の注意が抜けていた）、web-check-loudness-ffmpeg-loudnorm-ebur128（mp3 も測る）、web-check-subs-budoux、concepts/checks-and-finishing、concepts/ai-editing、sources/origin-2026-11-09
+- 書いていないもの: ScreenFlow の色・差し替えは手順書に入れず、ソースのページだけに残した
+

@@ -110,3 +110,10 @@ sources:
 
 - AI に編集させた動画の検査（[[web-edit-research-timeline-bench-medit-bench]]）: Timeline-Bench は破綻の検査 6 種と、判定役に渡す 4 つの数値（1 分あたりのカット数、最長の静止、統合ラウドネス、無音の割合）を使う。エージェントは人の 0.72 倍しか切らず、静止を 1.5 倍長く持った。どれも ffmpeg で出せる（未検証）
 - エージェントの自己点検は当てにならない。テストに落ちた回の 95.5% で「成功」と報告していた（同）。video-use は切れ目の ±1.5 秒の画像、`ebur128`、批評役のサブエージェントで点検する（[[web-edit-agent-video-use-and-claude-code-editing-examples]]）が、最後は人が通しで見る
+
+### 2026-12-01 外の 1 本で使われた（[[web-coderdojo-dojocast-36-making-note]]）
+
+- CoderDojo Japan の DojoCast 第 36 回（Zoom の収録 42 分、2026-12-01）が、このページの「台本（人が直した文）を正にして、整列の道具には時刻だけ出させる」を校正の作りの土台にした、とページに書いている。収録なので台本は無く、whisper-cli（large-v3-turbo）の字ごとの時刻を取り、校正表（どの札の、どの字を、何に）で直した字は元の字の時刻を引き継ぐ形
+- このページの一覧の字幕・音量の手順が、外の 1 本で使われた記録になる（数字は同ページの値で、この wiki では確かめていない）。字幕は [[web-check-subs-ffmpeg-libass-youtube-caption-files]]、音量は [[web-check-loudness-ffmpeg-loudnorm-ebur128]] の Updates
+- 同ページの検査で、この一覧に無いもの: 字幕のコマを書き出して目で見る、ずれていた札のコマを並べて音と見比べる、ffmpeg での再現と ScreenFlow の書き出しを SSIM（0.975〜0.987）と長さ・音量で比べる、別の AI に字幕の全文を敵対的に読ませる（指摘は出どころを開いてから直す）
+- 同ページ: overlay は yuv のままだと奇数の座標を偶数に切り捨てる。`format=rgb` にしてから重ねた。色の変換が一回増えるので、色の検査（このページの「色」）と合わせて確かめる（推測）
