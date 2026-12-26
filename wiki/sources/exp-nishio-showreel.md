@@ -6,8 +6,8 @@ sources:
   - ~/nishio-showreel/README.md, 60s/README.md, 60s/assets/MANIFEST.md（冒頭の方針のみ参照）
   - ~/nishio-showreel/youtube/UPLOAD.md, youtube/UPLOAD_15s.md
   - ~/nishio-showreel/src/reel.html, reel_v.html, capture.mjs, audio.py, 60s/src/capture60.mjs, 60s/src/audio60.py
-  - connecting-dot-design wiki/use-cases/profile-videos.md
-  - grasp-nishio の Claude Code session 4754c834（2026-09-25〜27、西尾の発言）
+  - ConnectingDots の設計メモ（非公開）の wiki/use-cases/profile-videos.md
+  - 西尾の横断の作業記録（非公開）の Claude Code session 4754c834（2026-09-25〜27、西尾の発言）
   - (git 管理外の作業場。commit なし)
 ---
 
@@ -51,7 +51,7 @@ URL と出典リンクは `~/nishio-showreel/README.md` と `youtube/UPLOAD*.md`
 
 - 15 秒日本語版を見た西尾の反応は「great, 英語版も作って。」（2026-09-25）。英語版・縦長版・1 分版へと広がった。
 - 写真を使わない 15 秒版は「すべてプログラムで描画」なので権利の確認が要らず、そのまま公開できた（`youtube/UPLOAD_15s.md`）。
-- 同じ事実の集合から、長さ（15 秒 / 1 分）・言語（日 / 英）・向き（横 / 縦）の違う 4 本ができた。設計 wiki 側ではこれを「同じ事実を別の解像度と形式で見せた」と記録している（connecting-dot-design `profile-videos.md`）。
+- 同じ事実の集合から、長さ（15 秒 / 1 分）・言語（日 / 英）・向き（横 / 縦）の違う 4 本ができた。設計 wiki 側ではこれを「同じ事実を別の解像度と形式で見せた」と記録している（ConnectingDots の設計メモ（非公開）の `profile-videos.md`）。
 
 ## 詰まったこと・落とし穴
 

@@ -102,7 +102,7 @@ ffmpeg -i ../out/video_noaudio.mp4 -i ../out/audio.wav -c:v copy -c:a aac -b:a 2
 
 ## 画面に出す事実の扱い
 
-4 件とも、README に「画面の主張 → 一次ソース」の表を置いた。役割語（主催・アドバイザー・共著など）は一次ソースで確かめたものだけ出し、確かめられないものは弱めるか出さない。講演・トークにない数字や締めの言葉を足した場合は「動画で新たに足したもの」と明記した（words 版）。発信物では「AI」と書かずモデル名を出す（[[exp-gyazo-resumption-video]] の西尾の指摘から。grasp-nishio `wiki/rules/name-the-model-not-ai.md`）。
+4 件とも、README に「画面の主張 → 一次ソース」の表を置いた。役割語（主催・アドバイザー・共著など）は一次ソースで確かめたものだけ出し、確かめられないものは弱めるか出さない。講演・トークにない数字や締めの言葉を足した場合は「動画で新たに足したもの」と明記した（words 版）。発信物では「AI」と書かずモデル名を出す（[[exp-gyazo-resumption-video]] の西尾の指摘から。西尾の横断の作業記録（非公開）の `wiki/rules/name-the-model-not-ai.md`）。
 
 ## Open Questions
 

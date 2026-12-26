@@ -6,9 +6,9 @@ sources:
   - ~/gyazo-resumption-video/README.md, benchmark-request.md, youtube/UPLOAD.md（commit 3cd64c8, 2e1557d）
   - ~/gyazo-resumption-video/src/hype.html, audio_hype2.py, capture.mjs, out/render*.log
   - ゲーミング PC 側の wiki の wiki/gyazo-delivery-resumption-video.md, raw/2026-09-30-gyazo-video-production-on-mac.md（Mac の複製で参照）
-  - grasp-nishio LOG.md [2026-09-30] 制作 + file back | Gyazo配信再開の解説動画 …
-  - grasp-nishio wiki/rules/name-the-model-not-ai.md
-  - grasp-nishio の Claude Code session 2d32ec8d（2026-09-30、西尾の発言）
+  - 西尾の横断の作業記録（非公開）の LOG.md [2026-09-30] 制作 + file back | Gyazo配信再開の解説動画 …
+  - 西尾の横断の作業記録（非公開）の wiki/rules/name-the-model-not-ai.md
+  - 西尾の横断の作業記録（非公開）の Claude Code session 2d32ec8d（2026-09-30、西尾の発言）
 ---
 
 # Gyazo 配信再開の解説動画（v1 → v3e）

@@ -53,7 +53,7 @@ sources:
 - **画風（アニメ）は TikTok で不要**。コードで描くモーション・図形（[[exp-html-capture-pipeline]]）は「AI が作った動画」に当たるかがまず曖昧だが、当たるとしても写実的でないので、TikTok・Meta とも開示の要件の外になる読みが自然
 - **歌声合成の曲**: Meta の「AI 生成のボーカルで作った曲」は要ラベルの例。般若心経の曲（[[exp-sutra-songs-on-music]]、VOICEVOX の歌声）を Instagram・Facebook に出すなら当たる。TikTok では「実在の人の声をまねた」ものでなければ、リアルな人・場面ではないので要件の外と読める
 - **promo**: 生成モデルのリアルなカットを入れた promo（[[work-promotion-video]]）は、TikTok・Meta ともラベルが要る側。生成元の C2PA が残っていれば両社とも自動で付ける可能性がある
-- 開示の方法: TikTok は自分の字幕・透かしでもよいと書く。最初から画面に「声: AivisSpeech（まお）」のような表示を焼き込めば、TikTok の要件と grasp-nishio の「モデル名を明示する」を同時に満たせる（担当の推論）
+- 開示の方法: TikTok は自分の字幕・透かしでもよいと書く。最初から画面に「声: AivisSpeech（まお）」のような表示を焼き込めば、TikTok の要件と西尾の横断の作業記録（非公開）の「モデル名を明示する」を同時に満たせる（担当の推論）
 
 ## Open Questions
 

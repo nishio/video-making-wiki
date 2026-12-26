@@ -3,9 +3,9 @@ type: source
 summary: この wiki を材料に「動画の作り方 2026年11月」（解説、6 分 36 秒）と、その作り方を見せるプロセス動画（5 分 51 秒）を作って YouTube に出した経験（2026-11-09）。台本の主張を原典で確かめ、声は三つを聞き比べてまおに決め、AivisSpeech のアクセント核の指定で語ごとのイントネーションを直した。指定が効かない語（エフエフエムペグ）があり、確かめる側の F0 の測定も一度半分の高さを拾って誤った
 video_types: [talk]
 sources:
-  - Mac の ~/video-making-explainer（本編。script-draft.md、tts/lines.json・synth.py・overrides.json・accent.py・compare_*.py、src/build_timeline.py・explainer.html・capture.mjs、compose.py、make.sh、youtube/UPLOAD.md）。commit 2ac02f1〜9c67dc6
-  - Mac の ~/video-making-process（プロセス動画。フォークした Claude が作った。analysis/ に F0 の測定と図のスクリプト、youtube/UPLOAD.md）。commit ccb3143〜60b59fa
-  - grasp-nishio LOG.md の 2026-11-09 の各項、grasp-nishio の Claude Code session 78f23845（西尾の発言）
+  - Mac の解説動画の作業場（非公開。本編。script-draft.md、tts/lines.json・synth.py・overrides.json・accent.py・compare_*.py、src/build_timeline.py・explainer.html・capture.mjs、compose.py、make.sh、youtube/UPLOAD.md）。commit 2ac02f1〜9c67dc6
+  - Mac のプロセス動画の作業場（非公開。フォークした Claude が作った。analysis/ に F0 の測定と図のスクリプト、youtube/UPLOAD.md）。commit ccb3143〜60b59fa
+  - 西尾の横断の作業記録（非公開）の LOG.md の 2026-11-09 の各項、西尾の横断の作業記録（非公開）の Claude Code session 78f23845（西尾の発言）
   - 西尾のレビュー: Google ドキュメントのコメント 2 回、claude.ai の非公開ページ 2 枚（声の聞き比べ、イントネーションの指定）の保存データ
 ---
 
@@ -99,7 +99,7 @@ sources:
 
 ## プロセス動画（フォークした Claude が作った）
 
-本線の会話をフォークし、別の作業場（~/video-making-process）で並行に作った。西尾の指摘:
+本線の会話をフォークし、別の作業場（プロセス動画の作業場（非公開））で並行に作った。西尾の指摘:
 - 「8時間の大部分は人間が寝てたから紹介すべきではない」→ 経過時間を出さない
 - 「AI が間違えたこと」の節は「無益なのでこのセクション削れる？」→ 削った。失敗談でなく手順として書く
 - 「MacBookはMacBookである必然性がなければ「普段使いのラップトップ」とかで」

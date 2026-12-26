@@ -3,8 +3,8 @@ type: analysis
 summary: 解説動画（talk）を、台本 → 事実確認 → 声 → 時刻表 → 描画 → 引用の重ね → 検査 → レビューの受け取り → 公開の順に作る手順。2026-11-09 に同じ作りで作った 3 本（本編「動画の作り方 2026年11月」、プロセス動画、tsugigami のメイキング）の作業場のファイルから書いた。各手順に、どの動画のどのファイルで確かめたかと、何本で確かめたかを付ける。各段に、wiki の経験のページから集めた「踏んだ失敗と直し方」（起きた・気づいた・次は・出典）を寄せ、直したらその場で一行足す。skill video-making から最初に読まれるページ
 video_types: [talk]
 sources:
-  - Mac の ~/video-making-explainer、~/video-making-process、~/tsugigami-promo/making のテキストの写し（EC2 の ~/handoffs-from-mac/2026-11-09-talk-materials/。音・映像・画像・out/ は写していない）
-  - 同 gitlog/（video-making-explainer 25 commit、video-making-process 9 commit の git log --stat、tsugigami-promo/making のファイル時刻）
+  - Mac の解説動画の作業場（非公開）、プロセス動画の作業場（非公開）、~/tsugigami-promo/making のテキストの写し（EC2 の ~/handoffs-from-mac/2026-11-09-talk-materials/。音・映像・画像・out/ は写していない）
+  - 同 gitlog/（解説動画の作業場（非公開） 25 commit、プロセス動画の作業場（非公開） 9 commit の git log --stat、tsugigami-promo/making のファイル時刻）
   - exp-explainer-video-2026-11.md、exp-tsugigami-making.md、exp-tsugigami-promo.md、exp-html-capture-pipeline.md、exp-gaming-pc-tts-and-singing.md
   - explainer-script-factcheck-2026-11.md
   - 踏んだ失敗と直し方: exp-gaming-pc-ffmpeg-measurement-and-delivery.md、exp-qualia-video.md、exp-gyazo-resumption-video.md、exp-democracy-river-video.md、exp-sutra-sync-subtitles.md、talk-three-videos-2026-11.md、experience-lessons-2026-11.md、web-coderdojo-dojocast-36-making-note.md（外の 1 本）
@@ -16,8 +16,8 @@ sources:
 
 | 略 | 動画 | 作業場（Mac） | 経験のページ |
 |---|---|---|---|
-| 本編 | 「動画の作り方 2026年11月」6:36 https://youtu.be/IDkRFwiFXFI | ~/video-making-explainer | [[exp-explainer-video-2026-11]] |
-| プロセス | 「「動画の作り方」の作り方」5:51 https://youtu.be/Ezzcld2rbL8 | ~/video-making-process | [[exp-explainer-video-2026-11]] の「プロセス動画」 |
+| 本編 | 「動画の作り方 2026年11月」6:36 https://youtu.be/IDkRFwiFXFI | 解説動画の作業場（非公開） | [[exp-explainer-video-2026-11]] |
+| プロセス | 「「動画の作り方」の作り方」5:51 https://youtu.be/Ezzcld2rbL8 | プロセス動画の作業場（非公開） | [[exp-explainer-video-2026-11]] の「プロセス動画」 |
 | メイキング | tsugigami の広告動画のメイキング 6:40 https://youtu.be/aXGEaLMI7Fs | ~/tsugigami-promo/making | [[exp-tsugigami-making]] |
 
 3 本の比較（使い回せたもの、毎回直しが入った所）は [[talk-three-videos-2026-11]]。
@@ -259,8 +259,8 @@ NOSUB=1 node capture.mjs stills 3 # 字幕なし（プロセス・メイキン�
 - 起きた: 音の聞き比べが、何が始まるのか分からないまま鳴った。気づいた: 西尾「音の聴き比べの前には聴き比べが始まるというひとことがひつよう」。次は: 始まる前の一言と、鳴っている音の名札を出す（[[exp-explainer-video-2026-11]]）
 - 起きた: 飾りの場面絵が画面の 36% を占めた。気づいた: 人の評価「意味のない飾り画像の面積が多すぎる」。次は: 実画像・工程・比較といった証拠に面積を配る（[[exp-qualia-video]]）
 - 起きた: Homebrew の Python 3.13/3.14 の numpy が壊れていた。次は: 動く版（3.11）で回し、README に書く（[[exp-html-capture-pipeline]]）
-- 起きた: EC2 で、~/.cache/puppeteer の Chrome（フォルダ名が linux_arm のものも）が x86-64 の実行ファイルで「Exec format error」になり撮れなかった。気づいた: `chrome --version` を実行して。次は: arm64 の機械では Playwright の headless shell（`npx playwright install chromium-headless-shell`、playwright-core から `chromium.launch`）で撮る（2026-11-13、EC2 の ~/llm-wiki-explainer-video の src/capture.mjs、1 本で確かめた）
-- 起きた: Mac の外では Hiragino Sans が無く、代わりの字体で撮られる。次は: Noto Sans JP（OFL）を作業場に置いて @font-face で読み、撮る前に `document.fonts.check` で読めたかを確かめ、読めていなければ止める（2026-11-13、EC2 の ~/llm-wiki-explainer-video の src/capture.mjs）
+- 起きた: EC2 で、~/.cache/puppeteer の Chrome（フォルダ名が linux_arm のものも）が x86-64 の実行ファイルで「Exec format error」になり撮れなかった。気づいた: `chrome --version` を実行して。次は: arm64 の機械では Playwright の headless shell（`npx playwright install chromium-headless-shell`、playwright-core から `chromium.launch`）で撮る（2026-11-13、EC2 の LLM Wiki 解説動画の作業場（非公開）の src/capture.mjs、1 本で確かめた）
+- 起きた: Mac の外では Hiragino Sans が無く、代わりの字体で撮られる。次は: Noto Sans JP（OFL）を作業場に置いて @font-face で読み、撮る前に `document.fonts.check` で読めたかを確かめ、読めていなければ止める（2026-11-13、EC2 の LLM Wiki 解説動画の作業場（非公開）の src/capture.mjs）
 - 起きた: 2 本目の撮影を 1 本目の終わりの後に回そうと、`while pgrep -f "node capture.mjs video"; do sleep 10; done; …` を裏で走らせたら、条件の文字列を含むループのシェル自身に pgrep -f が当たり続け、1 本目が終わっても 11 時間あまり抜けなかった。気づいた: Mac の Claude が出力の空の out/ と、ループのシェルの PID を見て。次は: 待ちは撮影のプロセスの PID を控えて `wait`（または `while kill -0 <PID>`）にする。pgrep -f を使うなら自己一致しない形（`pgrep -x node` と引数の確かめ）にし、待ちの上限の時間を付ける（2026-11-13〜14、EC2 の ~/logos-explainer-video）
 
 ## 6. 引用の重ね
@@ -366,7 +366,7 @@ ffmpeg -y -i out/explainer_draft$N.mp4 -c:v libx264 -crf 30 -preset slow -vf sca
 - 見本として他の声を鳴らすなら、説明欄と最後の画面に声のクレジットを書く（プロセス 60b59fa「最後の画面に…見本の声のクレジット」、UPLOAD.md「VOICEVOX:ずんだもん」）
 
 **確かめた**
-- 〔3 本〕UPLOAD.md の形と、モデル名を説明欄に書くこと（grasp-nishio の決まり「動画ではモデル名を明示する」）
+- 〔3 本〕UPLOAD.md の形と、モデル名を説明欄に書くこと（西尾の横断の作業記録（非公開）の決まり「動画ではモデル名を明示する」）
 - AI の使用: 本編とメイキングは「はい」（引用した広告動画に、生成 AI で作った写真のようにリアルな人物が出る）。プロセスの UPLOAD.md は「西尾が決める」として判断の材料を並べ、どう答えたかは写しに無い
 - チャプターの 10 秒の理由は本編の UPLOAD.md の記述「YouTube は 10 秒未満が一つでもあるとチャプター全体が無効」。この wiki で原典は確かめていない
 

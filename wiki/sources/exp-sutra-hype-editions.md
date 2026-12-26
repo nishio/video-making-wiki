@@ -3,10 +3,10 @@ type: source
 summary: 般若心経の漢字版・アゲアゲ版（128→176BPM の EDM 読経）、真言言えるかな、アゲアゲ行者問答の制作経験。「テンションが上がることが正義」「変化が止まると下がる」「お経の構造をそのまま演出と曲の構造にする」という西尾のレビューから出た原則と、速いものは静止画で評価できない・声が埋もれる・太鼓が聞こえないなどの落とし穴
 video_types: [promo]
 sources:
-  - sutra-videos wiki/analyses/般若心経漢字版の制作.md
-  - sutra-videos wiki/analyses/真言言えるかなの設計と校訂.md
-  - sutra-videos wiki/analyses/アゲアゲ行者問答の構想.md
-  - sutra-videos wiki/analyses/同期解説動画の制作パターン.md（2026-09-25, 09-27 Updates）
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/般若心経漢字版の制作.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/真言言えるかなの設計と校訂.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/アゲアゲ行者問答の構想.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/同期解説動画の制作パターン.md（2026-09-25, 09-27 Updates）
   - scripts/make_sutra_kanji_video.py, make_sutra_kanji_preview.py, make_sutra_hype.py, make_mantra_ieru.py, make_gyoja_mondo_hype.py
   - output/hannya-shingyo-hype/blog/making.md
   - commit bcf5ef9, 37f68d4, 20367dc, 44fd423, 6447859, 74064fc, f348f51, d8e7a66, 4036450
@@ -121,7 +121,7 @@ sources:
 - 閃光は BPM で決まるので、**R1（128BPM）のレビューでは R2・R3 を判断できない**。R3 は 1 モーラ（16 分音符）約 85ms、話す速さに直すと約 11.7 モーラ／秒。測る道具と手順は [[web-check-flash-ea-iris]]、[[ready-to-start-2026-11-10]] の 1
 - 般若心経の系列では、宗教の用途を禁じる素材（OpenTracks（旧 DOVA-SYNDROME））と声（AivisSpeech の ACML の声）がある（[[web-rights-cc-ofl-asset-license-checklist]]）
 
-### 2026-11-10 公開 URL（Mac の ~/sutra-videos の記録、oembed で西尾のチャンネルと確認）
+### 2026-11-10 公開 URL（Mac の経文・真言の動画の作業場（非公開）の記録、oembed で西尾のチャンネルと確認）
 
 - 読経版「読経できるかな？ 般若心経【読経版】」https://youtu.be/0LLjDnq16uk （題名の【読経版】で、上の表の読経版 v3.9 と対応をつけた）
 - 「真言言えるかな？【中ボス慈救咒・ラスボス火界咒】」https://youtu.be/KLWEdhb-Ajk

@@ -166,7 +166,7 @@ sources:
   - 一致する点: 西尾は Premiere で手で編集した。auto-editor も OpusClip（Pro）も Premiere の XML を出すので、「荒切りは自動、仕上げは Premiere」の分担がそのまま作れる。
   - 食い違う点: 「待ち時間 30 秒を説明に変える」判断は、どの道具の規則にも無い。研究で AI が人に及ばなかったペースと構成の判断そのものに当たる。
   - 西尾の Premiere は 25.0 で、UXP の正式版（25.6）も、OTIO の読み込み（26.0）も無い版。
-- **解説動画の合成**: Mac 側で THINKLET のデモと Gyazo の動画を ffmpeg の overlay で枠に重ねた（~/video-making-explainer の compose.py）。この機械には無いので読んでいない。video-use の重ねの決まり（重ねは PTS をずらす、字幕は最後）との突き合わせは、Mac 側でやる。
+- **解説動画の合成**: Mac 側で THINKLET のデモと Gyazo の動画を ffmpeg の overlay で枠に重ねた（解説動画の作業場（非公開）の compose.py）。この機械には無いので読んでいない。video-use の重ねの決まり（重ねは PTS をずらす、字幕は最後）との突き合わせは、Mac 側でやる。
 
 ## 日本語の対応（公式の記述）
 
@@ -221,7 +221,7 @@ sources:
 
 ## Updates
 
-- 2026-11-09 21:40（Mac の grasp-nishio のセッション）: 西尾の Mac の Premiere を **27.0.0（Premiere Pro 2027）** に上げた。Media Encoder も 27.0.0。
+- 2026-11-09 21:40（Mac の西尾の横断の作業記録（非公開）のセッション）: 西尾の Mac の Premiere を **27.0.0（Premiere Pro 2027）** に上げた。Media Encoder も 27.0.0。
   - 上げる前は 25.3.0（`/Applications/Adobe Premiere Pro 2025` の Info.plist）。上の「経験との突合」にある 25.0 は、25.3.0 が正しい。
   - 上げたのは西尾。Creative Cloud のアプリから更新した。2025 は「以前のバージョンを削除」で消えたので、27 で保存したプロジェクトを開ける古い版は手元にない。
   - 契約: Premiere Pro 単体プラン（年間契約・月払い）。Gmail に 2026-09-02 の更新の通知があり、解約のメールはない。続いている見込みだが、Adobe のアカウント画面では確かめていない。27 への更新に追加の費用はかからない。「最小の始め方」の 5 にある「今の契約で足りるか」には、これで答えが出た。

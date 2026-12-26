@@ -18,7 +18,7 @@ sources:
 
 - **手順はすべて未検証（GPU を積んだ Windows のゲーミング PC で確かめる）**。会社の AWS EC2（Ubuntu・aarch64・GPU なし）では何も入れず、何も動かしていない。コマンドは各ページの「着手の仕方」を要約したもので、全文と推測で補った所はそのページにある。
 - ゲーミング PC の作業場は WSL の `~/video-tools-trial` を想定している。GPU を使う項目は「GPU 要・VRAM の見込み」だけを書いた（lease の仕組みは通す前提）。
-- 西尾の動画の書き出し元（`~/sutra-videos`、`~/nishio-showreel` など）は Mac にある。ゲーミング PC に要るときは Mac から scp で渡す。公開済みの動画はダウンロードしない。
+- 西尾の動画の書き出し元（経文・真言の動画の作業場（非公開）、`~/nishio-showreel` など）は Mac にある。ゲーミング PC に要るときは Mac から scp で渡す。公開済みの動画はダウンロードしない。
 - アカウント・課金・API キーが要る項目は「要」と書き、決めるのは西尾。
 - 所要はどれも推測。
 - 一覧の背景は [[expression-means]]（手段）と [[checks-and-finishing]]（検査）にある。
@@ -65,7 +65,7 @@ sources:
   mkdir -p ~/video-tools-trial/iris && cd ~/video-tools-trial/iris
   uv venv && . .venv/bin/activate && uv pip install iris-pse-detection==1.1.2 numpy
   # 陽性対照: 全画面 5Hz・全画面 2Hz・左 20% だけ 5Hz の合成動画（ffmpeg -f lavfi … geq）を作り、それぞれ iris に通す
-  # 本番: Mac から書き出し元を送る（scp ~/sutra-videos/output/<アゲアゲ版>/<動画>.mp4 <ゲーミングPC>:~/video-tools-trial/iris/hype.mp4）
+  # 本番: Mac から書き出し元を送る（scp <経文・真言の動画の作業場>/output/<アゲアゲ版>/<動画>.mp4 <ゲーミングPC>:~/video-tools-trial/iris/hype.mp4）
   ffprobe -v error -show_entries stream=r_frame_rate,avg_frame_rate,nb_frames hype.mp4   # CFR か確かめる
   iris hype.mp4 -j -o results/ ; echo "exit=$?"
   python3 -I summarize.py results/hype/framedata.csv                                       # 秒ごとの表

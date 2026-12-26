@@ -96,7 +96,7 @@ Free では Underlord・フィラー削除などは「Limited」。
 
 - **日本語の講演・画面収録には、2026-11 時点では土台の文字起こしが使えない**。西尾の素材（日本語の講演・デモ）で Descript の「消すと切れる」編集・フィラー削除・Edit for Clarity・Create clips を使う根拠は無い。英語の素材か、英語の字幕翻訳・吹き替えを作るときに限られる
 - 切り抜きの選択（Create clips）は、[[exp-shortmovie-draft-generator]] が LLM に企画 5 案を作らせ人が選んだのと同じ仕事を製品の中でやる。ただし Descript の基準は「most engaging moments」で、shortmovie-draft-generator が持っていた「冒頭 2 秒」「肯定的な内容に」「タイムスタンプは字幕データを正に」のような決まりを外から渡せるのは自由記述の観点の欄だけ
-- **Edit for Clarity の「Reword for flow」は話者の声を AI 音声で言い換える**。発信物で話者の発言を合成で書き換えることになり、grasp-nishio の「設計意図を検証済みの効果として書かない」以前に、本人の発言の改変の問題がある（推測。公式は「AI-generated edits appear in blue」と見分けられるようにしている）
+- **Edit for Clarity の「Reword for flow」は話者の声を AI 音声で言い換える**。発信物で話者の発言を合成で書き換えることになり、西尾の横断の作業記録（非公開）の「設計意図を検証済みの効果として書かない」以前に、本人の発言の改変の問題がある（推測。公式は「AI-generated edits appear in blue」と見分けられるようにしている）
 - MCP で Claude Code から編集させられる設計は、この wiki の「AI が台本とコードで回す」方式（[[exp-html-capture-pipeline]]）と相性がよい。ただし書き出しの mp4 は公開しないと手元に来ないので、ffprobe などの検査（[[web-check-loudness-ffmpeg-loudnorm-ebur128]]）に回す前に公開の手順が挟まる
 - Claude Motion → Descript の連携は、コードで描いたアニメ（[[web-opus-anthropic-claude-motion]]）に声・画面収録・字幕を足す仕上げ場として使える、と Descript は書いている。届くのは平たい動画なので、文字の誤りは Claude 側で直す
 

@@ -73,7 +73,7 @@ YouTube ヘルプセンターの公式ポリシーページ（英語版と日本
 - **AI 生成の音楽は「動画の中心」なら開示が要る**。般若心経の曲（[[exp-sutra-songs-on-music]]）は歌声が VOICEVOX の合成、伴奏は MIDI の再生で、「AI 生成の音楽」に当たるか（歌声合成は AI 生成か）は条文から決まらない。Suno のような曲の生成を使ったら、開示が要る側
 - **promo**: 生成モデルで実在の場所・人のリアルな映像を足すと開示が要る（マウイ島の例がそのまま宣伝動画）。[[work-promotion-video]] の「丸ごと生成は中身を見せないカットに限る、使ったら開示する」と同じ向き。Veo 3.1（Vertex）や Kling の出力は C2PA・透かしを持つ（[[web-genvid-gemini-omni-veo]]、[[web-genvid-sora-kling-runway]]）。その C2PA が最終の mp4 まで残れば、YouTube が自動で外せないラベルを付ける。編集で消えるかは [[web-rights-c2pa-c2patool-content-credentials]] で確かめる
 - **embed**: スライドに埋め込む動画は YouTube に上げないことが多いが、上げる場合は talk と同じ
-- grasp-nishio の決まり「動画ではモデル名を明示する」は、YouTube の義務より広い自主的な開示になる。義務の欄（AI use）と、説明欄・画面の自主表示を分けて決めるとよい
+- 西尾の横断の作業記録（非公開）の決まり「動画ではモデル名を明示する」は、YouTube の義務より広い自主的な開示になる。義務の欄（AI use）と、説明欄・画面の自主表示を分けて決めるとよい
 
 ## Open Questions
 

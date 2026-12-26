@@ -89,7 +89,7 @@ sources:
 
 - **経験と一致**: [[exp-shortmovie-draft-generator]] の 1 は、LLM がカット区間を作り、切り出し・縦動画化・concat・字幕の焼き込み・BGM を決まった ffmpeg のコード（`video_processing.py`）がやる分担だった。2026-10 の 2 つの道具も同じ分担。違いは、経験の道具には**区間の端の fade と単語境界への吸着が無い**こと（コードから読める範囲。音の「プツッ」が出たかの記録は無い）
 - **「3 秒延長」との対応**: 西尾が入れた「全カットの end に 3 秒足す」（[[exp-shortmovie-draft-generator]]）は、文献の「文字起こしは単語の終わりを 50〜150 ms 早く置く」「Out を最大 250 ms 後ろへ」と同じ向きの補正。ただし 3 秒は桁が 1 つ大きく、YouTube の字幕の chunk の終わりの粗さか、切り抜きの余韻のためか（Open Question のまま）
-- **Mac の解説動画の合成**: Mac 側で解説動画のために、ffmpeg の overlay で THINKLET のデモと Gyazo の動画を枠に重ねた（`~/video-making-explainer` の `compose.py`）。**この機械（Ubuntu・aarch64・GPU なしの会社の AWS EC2）には無いので読めない**。video-use の Hard Rule 4（overlay は `setpts=PTS-STARTPTS+T/TB` で開始時刻に合わせる）と Rule 1（字幕は最後）が、その合成で効いていたか・ずれが出たかは Mac 側で compose.py を読んで突き合わせる
+- **Mac の解説動画の合成**: Mac 側で解説動画のために、ffmpeg の overlay で THINKLET のデモと Gyazo の動画を枠に重ねた（解説動画の作業場（非公開）の `compose.py`）。**この機械（Ubuntu・aarch64・GPU なしの会社の AWS EC2）には無いので読めない**。video-use の Hard Rule 4（overlay は `setpts=PTS-STARTPTS+T/TB` で開始時刻に合わせる）と Rule 1（字幕は最後）が、その合成で効いていたか・ずれが出たかは Mac 側で compose.py を読んで突き合わせる
 - 計測の側は既存の [[exp-gaming-pc-ffmpeg-measurement-and-delivery]]（GPU を積んだ Windows のゲーミング PC での ffmpeg の測り方）と [[web-check-loudness-ffmpeg-loudnorm-ebur128]] がそのまま使える。video-use も最後に `ebur128` で測れ（「You cannot listen: say so, and report the numbers」）と書く
 
 ## 着手の仕方（未検証。ゲーミング PC で確かめる）

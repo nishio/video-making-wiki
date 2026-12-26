@@ -59,7 +59,7 @@ sources:
 - 配信面の操作は助言で渡さず成果物に焼き込む。X では最初のコマがサムネイルになるので動画の頭に焼き込む（promo。[[exp-democracy-river-video]]、[[exp-forest-misc-video-notes]]）
 - 無音自動再生の場では字幕だけで話が通じるようにする（promo。[[exp-words-as-public-goods-video]]、[[exp-democracy-river-video]]）
 - 作り直した版はファイル名を変えて渡す。同じ名前で上書きすると相手のキャッシュで古い版が出る。秒は pts から取り、VFR の素材は CFR に直す（any。[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）
-- 「AI」とぼかさずモデル名と実測を出す（promo。[[exp-gyazo-resumption-video]]。grasp-nishio の決まり name-the-model-not-ai）
+- 「AI」とぼかさずモデル名と実測を出す（promo。[[exp-gyazo-resumption-video]]。西尾の横断の作業記録（非公開）の決まり name-the-model-not-ai）
 - 別版はサムネイルの言葉・配色・帯で区別する（promo。[[exp-sutra-videos-overview]]）
 
 ## 実測の反応（数が少ないので参考）

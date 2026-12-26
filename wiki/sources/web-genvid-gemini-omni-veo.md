@@ -101,7 +101,7 @@ Veo 3.1 の画面内の文字について、読んだページに公式の記述
 
 [[exp-gaming-pc-local-video-generation]] の「試していないもの」にある「Veo 3.1 は 48kHz の同期音声と台詞」（二次情報）は、2026-11 時点では Gemini API の Veo 3.1 Preview が停止しているので古い。Gemini API で同じことをするなら Omni になる。
 
-grasp-nishio の決まり「動画ではモデル名を明示する」に従うなら、使ったのが `gemini-omni-1.2-flash` か `veo-3.1-generate-001` かを書く。1.1 は 12-03 から 1.2 に自動で回されるので、同じ ID でも中身が変わる点に注意。
+西尾の横断の作業記録（非公開）の決まり「動画ではモデル名を明示する」に従うなら、使ったのが `gemini-omni-1.2-flash` か `veo-3.1-generate-001` かを書く。1.1 は 12-03 から 1.2 に自動で回されるので、同じ ID でも中身が変わる点に注意。
 
 ## Open Questions
 

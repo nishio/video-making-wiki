@@ -99,7 +99,7 @@ sources:
 - **機械**: ゲーミング PC の WSL（Python 版）。C++ 版はゲーミング PC の WSL か Windows（Visual Studio）。Mac でも Python 版は動くはず（推測）
 - **入れるもの**: `iris-pse-detection` 1.1.2（PyPI、2026-01-22）＋ numpy・opencv-python・scipy。GPU 不要。費用 0、アカウント不要。MIT（元の IRIS は BSD-3）
 - **成熟度**: 元の IRIS は 2025-01 から更新なし。Python 版は 2026-01 に一日で出た個人の移植で、使用例・検証の記録は見つけていない
-- **素材**: 公開した動画をダウンロードしない。**書き出し元の mp4** を使う。アゲアゲ版は sutra-videos の `output/` 配下（Mac の `~/sutra-videos`。ファイル名は未確認。`output/<slug>-<edition>/` の決まり（[[exp-sutra-videos-overview]]）から `output/hannya-shingyo-hype*/` の中と推測）。GPU を積んだ Windows のゲーミング PC の作業場の `sutra-videos` には生成物が無いかもしれない（`build/` は gitignore）。無ければ Mac から scp で渡す。ゲーミング PC で作り直す（`make_sutra_hype.py`）のは、ヒラギノ W9（macOS のフォント）を使うので避ける
+- **素材**: 公開した動画をダウンロードしない。**書き出し元の mp4** を使う。アゲアゲ版は経文・真言の動画の作業場（非公開）の `output/` 配下（Mac 側。ファイル名は未確認。`output/<slug>-<edition>/` の決まり（[[exp-sutra-videos-overview]]）から `output/hannya-shingyo-hype*/` の中と推測）。GPU を積んだ Windows のゲーミング PC 側の同じ作業場には生成物が無いかもしれない（`build/` は gitignore）。無ければ Mac から scp で渡す。ゲーミング PC で作り直す（`make_sutra_hype.py`）のは、ヒラギノ W9（macOS のフォント）を使うので避ける
 
 ### 最小の手順（般若心経アゲアゲ版の R3 を測る）
 
@@ -109,7 +109,7 @@ mkdir -p ~/video-tools-trial/iris && cd ~/video-tools-trial/iris
 uv venv && . .venv/bin/activate
 uv pip install iris-pse-detection==1.1.2
 # 書き出し元の mp4 を置く（Mac から。ファイル名は手元で確かめる）
-#   Mac: scp ~/sutra-videos/output/<アゲアゲ版のディレクトリ>/<動画>.mp4 <ゲーミングPC>:~/video-tools-trial/iris/hype.mp4
+#   Mac: scp <経文・真言の動画の作業場>/output/<アゲアゲ版のディレクトリ>/<動画>.mp4 <ゲーミングPC>:~/video-tools-trial/iris/hype.mp4
 ffprobe -v error -show_entries stream=r_frame_rate,avg_frame_rate,nb_frames -show_entries format=duration -of default=nw=1 hype.mp4
 iris hype.mp4 -j -o results/ ; echo "exit=$?"
 ```

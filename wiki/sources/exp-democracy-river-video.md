@@ -7,8 +7,8 @@ sources:
   - ~/democracy-river-video/src/river.html, river_en.html, thumb.mjs, audio.py, audio_en.py
   - ~/democracy-river-video/en/narration.json, tts.py, timing.py, mix.py
   - llm-wiki analyses/講演の短尺動画化では制約は配信面から来る-20260930.md
-  - grasp-nishio LOG.md [2026-09-30] ingest + 制作 | CfJ Summit 2025 …
-  - grasp-nishio の Claude Code session a689ece3（2026-09-29〜30、西尾の発言）
+  - 西尾の横断の作業記録（非公開）の LOG.md [2026-09-30] ingest + 制作 | CfJ Summit 2025 …
+  - 西尾の横断の作業記録（非公開）の Claude Code session a689ece3（2026-09-29〜30、西尾の発言）
   - (git 管理外の作業場。commit なし)
 ---
 
@@ -17,7 +17,7 @@ sources:
 ## 何を作ったか
 
 - 元: 西尾の講演「デジタル民主主義の川の流れを見る」（Code for Japan Summit 2025 の事前動画、34 分、YouTube）
-- 日本語版: 60 秒・1920×1080・60fps のマスターと、X 用 1080p30（17MB）。字幕と合成 BGM だけ、写真なし。X に 2026-09-29 投稿、YouTube にも投稿（README、grasp-nishio LOG 2026-09-30）
+- 日本語版: 60 秒・1920×1080・60fps のマスターと、X 用 1080p30（17MB）。字幕と合成 BGM だけ、写真なし。X に 2026-09-29 投稿、YouTube にも投稿（README、西尾の横断の作業記録（非公開）の LOG 2026-09-30）
 - 英語版: 87 秒、英語字幕＋合成音声のナレーション、最後に「Code for Japan Summit 2025 の講演の要約」と示す画面（2026-09-30）
 - 作り方の共通部分は [[exp-html-capture-pipeline]]。capture.mjs と音源関数は [[exp-nishio-showreel]] から流用
 
@@ -67,7 +67,7 @@ sources:
 - **YouTube のチャプター**: 1 つでも 10 秒未満があると全体が無効になる。英語版では「川」と「系譜」を 1 つにまとめた
 - **自動字幕の誤り**: 年号の聞き違い（2020 → 実際は 2024）、単位の取り違え、講演の回ごとに違う数値。西尾の Cosense と既存 wiki で突き合わせ、確かめられない数値は画面に出さなかった
 - 英語のセッション名・講演名は制作時の訳で、公式の英題は未確認（README）
-- 字幕の取得では手元の yt-dlp が古くて失敗し、最新版を使った（grasp-nishio LOG 2026-09-30）
+- 字幕の取得では手元の yt-dlp が古くて失敗し、最新版を使った（西尾の横断の作業記録（非公開）の LOG 2026-09-30）
 
 ## 西尾のフィードバックと変えたこと
 

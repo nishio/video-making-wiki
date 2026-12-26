@@ -5,7 +5,7 @@ video_types: [any]
 sources:
   - 西尾との対話（2026-11-09）「クオリアさんの解説動画は8月のもので、その後にOpus5.5がすごいとなって自己紹介動画を作ったんだよね？」
   - exp-*.md（各行の出典）
-  - tweet-memo sources/movez-opus-motion-design-course.md（Opus 5.5 の公開日 2026-09-22）
+  - Tweet のメモの wiki（非公開）の sources/movez-opus-motion-design-course.md（Opus 5.5 の公開日 2026-09-22）
 ---
 
 # 制作の時系列（2026-07〜10）
@@ -23,7 +23,7 @@ sources:
 | 2026-08〜09 | クオリアさん journey（6 分 33 秒）、H3・Live2D の版 | ゲーミング PC。FLUX.2・Wan2.2・VOICEVOX | [[exp-qualia-video]]、[[exp-qualia-h3-live2d-gaming-pc]] |
 | 2026-08-27 | THINKLET の読書支援のデモ（52 秒） | 西尾が Premiere Pro で手作業。ずんだもんのナレーション 3 本 | [[exp-thinklet-reading-demo-video]] |
 | 2026-09-09 前 | LT の準備（8 分） | 台本をずんだもんに読ませて尺を測った | [[exp-lt-20260909]] |
-| **2026-09-22** | **Opus 5.5 の公開** | 公開直後に「コードで描くモーション動画」が流行した（tweet-memo の Movez の記事） | [[web-movez-opus-motion-design-course]] |
+| **2026-09-22** | **Opus 5.5 の公開** | 公開直後に「コードで描くモーション動画」が流行した（Tweet のメモの wiki（非公開）の Movez の記事） | [[web-movez-opus-motion-design-course]] |
 | 2026-09-25 | showreel 15 秒（日・英）、1 分版 | Mac の Claude（Opus 5.5）。canvas の `renderFrame(f)` を headless Chrome で 1 コマずつ撮り ffmpeg、BGM は numpy で合成。依頼の 15 秒版は流行の一行プロンプトの形（下） | [[exp-nishio-showreel]]、[[exp-html-capture-pipeline]] |
 | 2026-09-26〜27 | 真言言えるかな、般若心経のアゲアゲ版・漢字版・カノン v1 | Mac。YouTube・X に公開 | [[exp-sutra-hype-editions]]、[[exp-sutra-songs-on-music]] |
 | 2026-09-29〜30 | 講演 34 分 → X 用 60 秒（日・英） | 同じ方式 | [[exp-democracy-river-video]] |

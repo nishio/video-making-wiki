@@ -8,7 +8,7 @@ sources:
   - ~/thinklet wiki/log.md「[2026-08-28] file back | 解説動画と実ターンの待ち時間」
   - ~/thinklet wiki/decisions/hands-free-query-and-audible-feedback.md（41 行目）
   - ~/Documents/Adobe/Premiere Pro/25.0/読書支援.prproj と書き出し ~/Documents/読書支援.mp4（ffprobe と、プロジェクト内の素材パスを読んだ）
-  - grasp-nishio llm-wiki-lt-20260909/構成検討.md（78 行目・144 行目）
+  - 西尾の横断の作業記録（非公開）の llm-wiki-lt-20260909/構成検討.md（78 行目・144 行目）
   - ~/thinklet EVENT_AUDIO.md（commit 8703b97）
 ---
 
@@ -37,7 +37,7 @@ sources:
 
 ## LT との関係（embed の候補）
 
-- 2026-09-09 の LT の準備では「デモ動画 https://youtu.be/-heTyY0l3qc（単一見開きをAIが読んで理解、2〜30秒）→ スライドに使える」と書かれ、語り順（9/4 に西尾が確認）の ④(a) で「ハンズフリー読書支援（THINKLET、デモ動画あり）」とされた（grasp-nishio llm-wiki-lt-20260909/構成検討.md）
+- 2026-09-09 の LT の準備では「デモ動画 https://youtu.be/-heTyY0l3qc（単一見開きをAIが読んで理解、2〜30秒）→ スライドに使える」と書かれ、語り順（9/4 に西尾が確認）の ④(a) で「ハンズフリー読書支援（THINKLET、デモ動画あり）」とされた（西尾の横断の作業記録（非公開）の llm-wiki-lt-20260909/構成検討.md）
 - 2026-10-02 の THINKLET 開発者イベントの 3 分 LT は「事前録画した映像で行い、THINKLET 上のライブ解説はしない」と決めた（thinklet EVENT_AUDIO.md、2026-09-30）
 - **どちらの LT で、この 52 秒の動画を実際にスライドに埋め込んで流したかは、記録で確かめていない。** 10/2 の「事前録画した映像」がこの動画か、別に撮ったものかも未確認
 - 埋め込んだのなら、これは [[three-video-types]] の embed（プレゼンの中に埋め込んで使う特定概念の解説）の、この wiki で最初の実例になる。ライブのデモが端末のマイク競合や電池で危ういときに、録画で置き換える、という使い方

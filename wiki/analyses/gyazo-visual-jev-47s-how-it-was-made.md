@@ -7,7 +7,7 @@ sources:
   - exp-gyazo-resumption-plan-gaming-pc.md
   - exp-html-capture-pipeline.md
   - ~/gyazo-resumption-video/src/hype.html, src/audio_hype2.py, src/capture.mjs, README.md, youtube/UPLOAD.md（commit 2e1557d）
-  - grasp-nishio の Claude Code session 2d32ec8d（2026-09-30、モデルは claude-opus-5-5）
+  - 西尾の横断の作業記録（非公開）の Claude Code session 2d32ec8d（2026-09-30、モデルは claude-opus-5-5）
 ---
 
 # 「Visual Jev 4BでGyazoを仕分ける」はこうやって作った

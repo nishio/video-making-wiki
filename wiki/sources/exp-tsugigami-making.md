@@ -25,7 +25,7 @@ sources:
 
 ## 作り（README.md の表のまま）
 
-フォーク A の ~/video-making-process の作りを写して使う（README.md「読むだけで、あちらは触らない」）。
+フォーク A のプロセス動画の作業場（非公開）の作りを写して使う（README.md「読むだけで、あちらは触らない」）。
 
 ```
 tts/build_lines.py    script-draft1.md の〔mN_NN〕の行 → tts/lines.json（読みは READ でかなに開く）

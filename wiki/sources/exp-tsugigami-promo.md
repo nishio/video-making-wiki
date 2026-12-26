@@ -10,7 +10,7 @@ sources:
   - ゲーミング PC の作業場の tsugigami-promo の gen-video/manifest.json（Grok Imagine の生成記録）
   - ゲーミング PC 側の wiki の raw/2026-11-09-grok-imagine-opening-shot-tsugigami.md
   - tsugigami repo f3df723、decisions/2026-11-09_ページの間を紙で埋める.md（EC2 のセッションによるアプリ側の修正）
-  - grasp-nishio LOG.md の 2026-11-09 の tsugigami の各項、grasp-nishio の Claude Code session c5372788（西尾の発言）
+  - 西尾の横断の作業記録（非公開）の LOG.md の 2026-11-09 の tsugigami の各項、西尾の横断の作業記録（非公開）の Claude Code session c5372788（西尾の発言）
 ---
 
 # tsugigami の広告動画（26 秒、YouTube ショート）
@@ -31,9 +31,9 @@ sources:
 
 | 時刻 | 出来事 |
 |---|---|
-| 10:15 | 西尾「~/video-making-promo/HANDOFF.md を読んで」。この会話はフォーク B で、同じ時間にフォーク A が「動画を作るプロセスの解説動画」を作っていた（grasp-nishio LOG 2026-11-09 11:50）。前のセッションの引き継ぎで、「キャッチーな広告動画を作る実験」は何の広告かが未定だった。Claude は wiki の promo のページを読み、「何の広告か」を最初の問いとして返した（候補: 西尾の作品／考え方や概念／題材を決めずにキャッチーさ自体の比較） |
+| 10:15 | 西尾「~/video-making-promo/HANDOFF.md を読んで」。この会話はフォーク B で、同じ時間にフォーク A が「動画を作るプロセスの解説動画」を作っていた（西尾の横断の作業記録（非公開）の LOG 2026-11-09 11:50）。前のセッションの引き継ぎで、「キャッチーな広告動画を作る実験」は何の広告かが未定だった。Claude は wiki の promo のページを読み、「何の広告か」を最初の問いとして返した（候補: 西尾の作品／考え方や概念／題材を決めずにキャッチーさ自体の比較） |
 | 10:24 | 西尾「tsugigamiを題材にしましょう」（さほどすごくないサービスの良いところを見つけるチャレンジ、iPad と Apple Pencil の見た目） |
-| 10:24〜10:27 | Claude が tsugigami を調べた。**ソースコードは読んでいない**。読んだのは repo の CLAUDE.md・README・git log、開発 wiki の index・overview・requirements、raw の西尾の会話（「消えないと信じられること」「Notability 置き換えの要件会話」）、grasp-nishio の LOG、Downloads の書き出し JSON（線 129 本） |
+| 10:24〜10:27 | Claude が tsugigami を調べた。**ソースコードは読んでいない**。読んだのは repo の CLAUDE.md・README・git log、開発 wiki の index・overview・requirements、raw の西尾の会話（「消えないと信じられること」「Notability 置き換えの要件会話」）、西尾の横断の作業記録（非公開）の LOG、Downloads の書き出し JSON（線 129 本） |
 | 10:27 | Claude が「良いところ」を強い順に 5 つ提案: 1 開いたら紙、2 足りなければ継ぐ、3 線 1 本が GitHub の履歴になる、4 Web で動く、5 iPad 自身を実験機にした。形は 30〜40 秒・縦 4:5・字幕だけ、冒頭は「ノートアプリを開くと、まず広告。」、作りは実写の手元＋公開サイトの画面収録、生成は使わない。西尾に実写の撮影を頼み、本物の手書き線を使ってよいかを聞いた |
 | 10:34 | 西尾「よくあるノートアプリを開くと、まず広告 とまでは言えない」「3〜5、これはエンジニア的解説すぎる」「一般人が見て『すごい！かっこいい！使おう！』」。残ったのは 1 と 2 |
 | 10:36 | 西尾「実写にはしない、iPadにはめ込み合成」「必要なら好感を持たれるような日本人女性による使用シーンを生成」「本物の手書き線は使わない、女性的なきれいな手書き文字」 |

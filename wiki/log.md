@@ -3,7 +3,7 @@
 ## [2026-11-09 01:10] ingest | 起点と、MacBook・galleria の制作経験 24 ページ
 
 - 西尾の依頼（未踏ジュニアの文脈で安川さんと話し、解説動画の知識は有用そうとなった）で wiki を作った。起点は sources/origin-2026-11-09.md、CLAUDE.md に動画の型（promo/talk/embed）と「置かないもの」を足した
-- MacBook の Claude（grasp-nishio のセッション）が 5 つの担当に分けて抽出: Mac の HTML capture 系 5 ページ、sutra-videos 5、解説・LT・切り抜き・森の散在記録 4、galleria-wiki（Mac の複製）5、galleria の制作ディレクトリ（ssh で読むだけ）4。qualia の重複 2 ページは外し、そちらにだけあった点を exp-qualia-video に統合
+- MacBook の Claude（西尾の横断の作業記録（非公開）のセッション）が 5 つの担当に分けて抽出: Mac の HTML capture 系 5 ページ、経文・真言の動画の作業場（非公開） 5、解説・LT・切り抜き・森の散在記録 4、ゲーミング PC 側の wiki（非公開、Mac の複製）5、galleria の制作ディレクトリ（ssh で読むだけ）4。qualia の重複 2 ページは外し、そちらにだけあった点を exp-qualia-video に統合
 - 横断の整理: concepts/three-video-types.md（経験の範囲では型を分けたのは流す場所。embed の経験は無い）、analyses/experience-lessons-2026-11.md
 - 除外: 私生活・宗教実践の場所、galleria の私的領域と成人向けの実験、第三者の名前と権利者、接続先、版権曲の中身
 - 次: CyEC2 の Claude Code でネット上の知見をサーベイ（sources/web-*）
@@ -34,7 +34,7 @@
 - Mac の Claude が書いた（CyEC2 のセッションの待機中に Mac の clone で編集して push）
 - 西尾の回答: embed は「流しっぱなしの前提」、THINKLET の動画も「流しっぱなし」→ embed・three-video-types・survey summary の Updates。サーベイの「話し手が時間を握る（Rosling 型）」は西尾の embed の前提ではない
 - 西尾の chat の補足（YouTube 5 本）を origin の Updates に原文で。残テは 2026-10-01 に公開済みで、exp-sutra-songs-on-music の「未公開」は古かった。Gyazo 47 秒版は本人評価「Jevの凄さのアピール重視で技術の詳細を伝えるには適切ではない」
-- 新規: exp-timeline-2026（Opus 5.5 公開 9/22 前後の時系列）、web-movez-opus-motion-design-course・web-taelin-bend-nge-feedback（tweet-memo の要約から。元投稿は未読）
+- 新規: exp-timeline-2026（Opus 5.5 公開 9/22 前後の時系列）、web-movez-opus-motion-design-course・web-taelin-bend-nge-feedback（Tweet のメモの wiki（非公開）の要約から。元投稿は未読）
 
 
 ## [2026-11-09 04:30] ingest | 第 2 回サーベイ（web- 53 ページ）と横断の concept 3 ページ
@@ -74,11 +74,11 @@
 ## [2026-11-09 08:46] decision | 「動画の作り方の解説動画」を作る（西尾の決定）
 
 - 西尾: 公開済みの動画の閃光の検査は今やらない。解説動画が重要。一般向け（AI を日常的に使いこなす技術力のある人、最初は未踏ジュニア）、2026-11 時点のノウハウを「三つの型」と「型ごとのノウハウ」で、声は TTS、YouTube で一般公開
-- origin と ready-to-start の Updates に記録。台本の草稿は Mac の ~/video-making-explainer で作る
+- origin と ready-to-start の Updates に記録。台本の草稿は Mac の解説動画の作業場（非公開）で作る
 
 ## [2026-11-09 09:01] filing-back | analyses/explainer-script-factcheck-2026-11: 解説動画の台本草稿の 15 の主張を原典で確かめた
 
-- そのまま可 1（Claude は動画を直接は出せない）、言い方を直す 14、削る 0。直した文の案付き。台本（Mac の ~/video-making-explainer）は直していない
+- そのまま可 1（Claude は動画を直接は出せない）、言い方を直す 14、削る 0。直した文の案付き。台本（Mac の解説動画の作業場（非公開））は直していない
 - 3 つの担当（配信先の規則・AI のモデルの docs・研究）が原典を開き、項目 15 はまとめ役が wiki の範囲で確かめた
 - wiki のずれを Updates に: promo（最初の 3 秒 → 3〜5 秒）、web-digiday（YouTube のホームは音なし）、web-promo2-apple（2.3.4 はプレビュー動画だけ、2.3.14）、web-opus-hculap・howseen（hold の例外）、after-opus55（聞けないは API の条件つき）、design-fundamentals（拍の同期の研究）、web-motion-wcag（版の日付、英国の基準）、web-check-ja-speech-rate-mora（石本の要旨と本文の食い違い）、web-muller（d の中身）、web-embed-ladner（"Sometimes it is good to"）
 
@@ -91,13 +91,13 @@
 
 ## [2026-11-09 10:57] lint | 241 ページ、重複・孤立・壊れたリンク・未登録・フロントマター不備すべて 0
 
-## [2026-11-09 19:10] file back | tsugigami の広告動画のメイキング（Mac の grasp-nishio のセッションから）
+## [2026-11-09 19:10] file back | tsugigami の広告動画のメイキング（Mac の西尾の横断の作業記録（非公開）のセッションから）
 
 - 新規 sources/exp-tsugigami-promo.md: 起点の西尾の発言、できあがりの場面表、作り（実アプリの録画＋Grok Imagine の人物動画の合成）、v1〜v6 の西尾の指摘と直し、分かったこと（自動操作の後の状態確認、場面のつなぎ、四隅の追跡、画面の向き、モデルが描いた線をインクに、冒頭 3 秒）、数字、落とし穴、YouTube の開示
 - Updates: concepts/work-promotion-video（暫定の答えの形の実例）、sources/exp-gaming-pc-local-video-generation（ホスト型 Grok Imagine の i2v の初使用）
 - 公開: https://youtube.com/shorts/1qKsNrwIxCk
 
-## [2026-11-09 19:14] filing-back | 解説動画「動画の作り方 2026年11月」とプロセス動画の制作・公開（Mac の grasp-nishio のセッションから）
+## [2026-11-09 19:14] filing-back | 解説動画「動画の作り方 2026年11月」とプロセス動画の制作・公開（Mac の西尾の横断の作業記録（非公開）のセッションから）
 
 - 新規 sources/exp-explainer-video-2026-11.md: 起点の西尾の発言、作り（ナレーションの長さが時刻表、引用は ffmpeg の overlay、make.sh）、三つの声の聞き比べ、AivisSpeech の核の指定で直した語、指定が効かなかったエフエフエムペグ、F0 の測定が半分の高さを拾った誤り、レビューの受け取り方（Drive・ドキュメントのコメント・db つきの非公開ページ）、プロセス動画への西尾の指摘
 - Updates: sources/exp-gaming-pc-tts-and-singing（Open Questions の「AivisSpeech と耳で比べた記録が無い」への答え、核の指定の挙動）
@@ -119,7 +119,7 @@
 ## [2026-11-09 23:03] filing-back | talk の手順書、解説動画 3 本の比較、tsugigami のメイキングの exp ページ（Mac からの依頼、作業場の写しから）
 
 - 依頼: ~/handoffs-from-mac/2026-11-09-talk-materials/HANDOFF.md（西尾「このWikiってビデオを作るHowについてはどれくらい書いてある？」「今回の4本の動画の作業の話は入ってる？」「(b)」= 作業場のコードも渡す）
-- 材料: Mac の ~/video-making-explainer・~/video-making-process・~/tsugigami-promo/making のテキストの写しと gitlog（音・映像・画像・out/ は無し）。CyEC2 の外へは出していない
+- 材料: Mac の解説動画の作業場（非公開）・プロセス動画の作業場（非公開）・~/tsugigami-promo/making のテキストの写しと gitlog（音・映像・画像・out/ は無し）。CyEC2 の外へは出していない
 - 新規 analyses/talk-video-making-2026-11.md: 台本 → 事実確認 → 声（選ぶ・読み・イントネーション）→ 時刻表 → 描画 → 引用の重ね → 検査 → レビューの受け取り → 公開。各手順にコマンドと、どの動画のどのファイルで確かめたか、何本で確かめたか。意図・文献を分けた
 - 新規 analyses/talk-three-videos-2026-11.md: 3 本の並び（書き出しの回数、時刻）、使い回せたもの、毎回直しが入った所（読み・引用の選び方と見せ方・表示の時刻・言い方・音量・開示）、3 本目で楽になったこと／ならなかったこと
 - 新規 sources/exp-tsugigami-making.md: exp-tsugigami-promo の Updates 4 行では、写した所と足した所（VIS、cues.py、素材の長さ）が書けないので独立させた
@@ -151,7 +151,7 @@
   - 言葉は公共財の LT の 50 秒版: 投稿されたかが分からず、宛先の問題で未決
   - Polis × アニメ OP の 55 秒: 制作停止、公開していない
   - クオリアさんの journey v4: 公開の記録が無い
-  - お経・真言の動画（sutra-videos）: 公開した 4 本の記録はあるが URL が wiki に無く、宗教実践に近い題材なので迷う。西尾の判断待ち
+  - お経・真言の動画: 公開した 4 本の記録はあるが URL が wiki に無く、宗教実践に近い題材なので迷う。西尾の判断待ち
   - 2021 年の画面収録の解説動画（Regroup・Kozaneba）: 公開先も現存も分からない
   - 動画になっていない・作品として公開していないもの（LLM Wiki 1 分解説シリーズ、PuppetLoom、クオリアさんの H3・Live2D の実験、local-scene-studio、切り抜き案の道具、LT 2026-09-09 は生の発表）
 - Updates: concepts/talk・promo・embed・three-video-types、analyses/talk-video-making-2026-11（1〜6・8・9 の段の頭に事例）
@@ -164,10 +164,10 @@
 - CLAUDE.md・index.md: 正本の GitHub を private → public。CLAUDE.md の置かないものに「public repo なので、push 前に置かないものが入っていないか git grep で確かめる」
 - push 前の git grep（Restricted・Windows の private のパス・認証情報・社内・私生活の語など）: 置かないものの該当なし
 - README の「この wiki から作った動画」に 3 本目（tsugigami の広告動画のメイキング「広告動画を AI と作った ― 画面は本物、人物は生成」、aXGEaLMI7Fs）をサムネイルのリンクで足し、広告動画本体（YouTube ショート）と exp-tsugigami-making・exp-tsugigami-promo へつないだ（西尾の追加の依頼）
-- 西尾の答え待ち: sutra-videos の扱い、entities/nishio-works の置き場所
+- 西尾の答え待ち: 経文・真言の動画の作業場（非公開）の扱い、entities/nishio-works の置き場所
 
 ## [2026-11-10 12:49] filing-back | 事例紹介にショーリール 1 分版と経文・真言の動画 6 本を載せた（西尾の答え）
-- entities/nishio-works: promo にショーリール 1 分版（N82ljzZCFs4。西尾「載せてよい（第三者の撮影の写真があっても可）」）。「経文・真言の動画（sutra-videos）」の節を新設し、Mac が ~/sutra-videos の記録から oembed で西尾のチャンネルと確かめた 6 本（アゲアゲ メロディ版・読経版、真言言えるかな、カノン 2 本、般若心経）を exp-sutra-* と対応をつけて並べた（西尾「なんで？のせていいよ」）。手順書の段の表の 3. 声・9. 公開に事例を足した
+- entities/nishio-works: promo にショーリール 1 分版（N82ljzZCFs4。西尾「載せてよい（第三者の撮影の写真があっても可）」）。「経文・真言の動画」の節を新設し、Mac が経文・真言の動画の作業場（非公開）の記録から oembed で西尾のチャンネルと確かめた 6 本（アゲアゲ メロディ版・読経版、真言言えるかな、カノン 2 本、般若心経）を exp-sutra-* と対応をつけて並べた（西尾「なんで？のせていいよ」）。手順書の段の表の 3. 声・9. 公開に事例を足した
 - 対応を確かめていないもの: カノン KjvsBlcZVtk（v1 と思われる）、「般若心経」Y9366zKpRRI（どの版か）。そう書いた
 - 載せていないもの: 残酷な般若心経のテーゼ（Mac の 6 本に無く、替え歌の権利の決着も未確認。nishio-works の Open Questions）
 - Updates: sources/exp-nishio-showreel、exp-sutra-videos-overview、exp-sutra-hype-editions、exp-sutra-songs-on-music、exp-sutra-sync-subtitles に URL
@@ -227,7 +227,7 @@
 ## [2026-12-01 22:00] lint | 機械の呼び名「galleria」を読む人に伝わる言い方に書き換え
 
 - 西尾の指摘「galleria という一般に伝わらない表現を見つけた、GPU を積んだ Windows のゲーミング PC、などと書きかえるべき」
-- 本文の galleria を、各ページで初めて出る所は「GPU を積んだ Windows のゲーミング PC」、以降と見出し・フロントマター・表は「ゲーミング PC」に（127 ページ、約 480 箇所）。galleria-wiki は「ゲーミング PC 側の wiki」
+- 本文の galleria を、各ページで初めて出る所は「GPU を積んだ Windows のゲーミング PC」、以降と見出し・フロントマター・表は「ゲーミング PC」に（127 ページ、約 480 箇所）。その機械の wiki の repo 名は「ゲーミング PC 側の wiki」
 - ページ名も改名（西尾「この repo 内のファイル名は変えていいよ」）: exp-galleria-ffmpeg-measurement-and-delivery → exp-gaming-pc-ffmpeg-measurement-and-delivery、exp-galleria-local-video-generation → exp-gaming-pc-local-video-generation、exp-galleria-tts-and-singing → exp-gaming-pc-tts-and-singing、exp-gyazo-resumption-plan-galleria → exp-gyazo-resumption-plan-gaming-pc、exp-qualia-h3-live2d-galleria → exp-qualia-h3-live2d-gaming-pc。リンクは log の過去の記録の中も含めて張り替えた（リンク先が無くならないように）。GitHub 上の旧 URL は切れる
 - そのままにしたもの: 他の repo のファイルのパス（entities/galleria.md など）、この log の過去の記録の本文
 - CLAUDE.md の「書き方」に、手元の呼び名で書かない決まりと対応を足した

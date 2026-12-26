@@ -3,7 +3,7 @@ type: analysis
 summary: 2026-11-09 に同じ作りで作った解説動画 3 本（本編「動画の作り方 2026年11月」、プロセス動画、tsugigami のメイキング）を並べた比較。使い回せたのはコード一式（写して使う）・声・語ごとのイントネーションの指定・原稿の受け渡し・投稿の書式。毎回直しが入ったのは読み、引用の選び方と見せ方（修正前を見せる、素材の長さ）、言い方、音量。3 本目は書き出し四回で済んだが、声選び・事実確認をしていないぶんも含む
 video_types: [talk]
 sources:
-  - Mac の ~/video-making-explainer、~/video-making-process、~/tsugigami-promo/making のテキストの写しと gitlog（EC2 の ~/handoffs-from-mac/2026-11-09-talk-materials/）
+  - Mac の解説動画の作業場（非公開）、プロセス動画の作業場（非公開）、~/tsugigami-promo/making のテキストの写しと gitlog（EC2 の ~/handoffs-from-mac/2026-11-09-talk-materials/）
   - exp-explainer-video-2026-11.md、exp-tsugigami-making.md、exp-tsugigami-promo.md
   - talk-video-making-2026-11.md
 ---

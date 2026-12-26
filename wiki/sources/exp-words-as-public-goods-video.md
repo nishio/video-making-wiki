@@ -5,9 +5,9 @@ video_types: [promo]
 sources:
   - ~/words-as-public-goods-video/README.md, POST.md
   - ~/words-as-public-goods-video/src/reel.html, capture.mjs, audio.py
-  - grasp-nishio LOG.md [2026-09-30] 棚卸し + file back | expire した session …
+  - 西尾の横断の作業記録（非公開）の LOG.md [2026-09-30] 棚卸し + file back | expire した session …
   - plurality-llm-wiki wiki/sources/words-as-public-goods-lt.md の Updates（2026-09-30。LOG からの指し示し、本文は未読）
-  - grasp-nishio の Claude Code session 78afe413（2026-09-29〜30、西尾の発言）
+  - 西尾の横断の作業記録（非公開）の Claude Code session 78afe413（2026-09-29〜30、西尾の発言）
   - (git 管理外の作業場。commit なし)
 ---
 

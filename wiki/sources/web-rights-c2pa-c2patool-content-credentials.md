@@ -81,7 +81,7 @@ C2PA（Coalition for Content Provenance and Authenticity）の仕様を実装し
 ## この wiki への含意
 
 - **生成モデルの出力に付いてくる C2PA が先に効く**。Veo 3.1（Vertex）は C2PA 対応、Kling は C2PA に沿うメタデータ（[[web-genvid-gemini-omni-veo]]、[[web-genvid-sora-kling-runway]]）。その clip を西尾の ffmpeg の工程（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）で切り貼り・再エンコードしたとき、最終の mp4 に C2PA が残るかで、YouTube が外せないラベルを付けるかが変わる。残るかは文献に無いので、下の手順で確かめる
-- **自分で付ける意味**: (1) 「AI で作った」を機械可読に自主開示する（grasp-nishio の「モデル名を明示する」を、画面の文字に加えてメタデータでも）、(2) LinkedIn で CR の印として見せる。ただし試験用の証明書では、Verify・Inspect で「不明な出所」になり、YouTube の「安全な」C2PA として扱われない可能性が高い（推測）。信頼リストに載る証明書を個人で得る道は、読んだ文書には書かれていない
+- **自分で付ける意味**: (1) 「AI で作った」を機械可読に自主開示する（西尾の横断の作業記録（非公開）の「モデル名を明示する」を、画面の文字に加えてメタデータでも）、(2) LinkedIn で CR の印として見せる。ただし試験用の証明書では、Verify・Inspect で「不明な出所」になり、YouTube の「安全な」C2PA として扱われない可能性が高い（推測）。信頼リストに載る証明書を個人で得る道は、読んだ文書には書かれていない
 - **コードで描く動画の digitalSourceType**: 西尾の方式（モデルが書いたコードを headless で描画、[[exp-html-capture-pipeline]]）は `algorithmicMedia`（アルゴリズムで作った）か `trainedAlgorithmicMedia`（AI モデルが作った）か、`compositeWithTrainedAlgorithmicMedia` か。IPTC の語彙の定義は読んでいないので決められない。YouTube の C2PA の自動ラベルは「動画全体が AI で作られた」と示す場合と書かれているので、どの値を選ぶかで YouTube のラベルが変わりうる。**どの値を名乗るかは西尾が決めること**
 - talk・embed: スライドに埋め込む mp4 に付けても、PowerPoint・Keynote が C2PA を読む記述は無い（未確認）。embed には効きにくい
 

@@ -3,11 +3,11 @@ type: source
 summary: 般若心経を曲に載せた三つの制作（パッフェルベルの通奏低音に3声のカノン、「残酷な天使のテーゼ」の替え歌、第九の一節の24秒ショート）の経験。曲の刻みと意味の刻みを合わせる割り付け、本人の耳でレビューを回す試聴ページ、関係を見せる画面、全編の検査の型、並行作業の事故
 video_types: [promo]
 sources:
-  - sutra-videos wiki/analyses/般若心経のカノンの制作.md
-  - sutra-videos wiki/analyses/残酷な般若心経のテーゼの割り付け.md
-  - sutra-videos wiki/analyses/残酷な般若心経のテーゼの制作.md
-  - sutra-videos wiki/analyses/既存曲に般若心経を載せる制作ノウハウ.md
-  - ~/sutra-videos/zankoku-hannya/README.md, HANDOFF.md, direction.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/般若心経のカノンの制作.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/残酷な般若心経のテーゼの割り付け.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/残酷な般若心経のテーゼの制作.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/既存曲に般若心経を載せる制作ノウハウ.md
+  - 経文・真言の動画の作業場（非公開）の zankoku-hannya/README.md, HANDOFF.md, direction.md
   - scripts/make_sutra_canon.py, make_sutra_canon_video.py, canon_*.py, make_ode_to_joy_short.py
   - commit 2452bfb, 825529a, 1f93c2c, bc1909a, 0e05bca, b3470b0, 8a41ed3, ea0043c, 297a70c, 51e200d, 00c5ab3
 ---
@@ -120,10 +120,10 @@ sources:
 
 ## Updates
 
-- 2026-11-09: **残酷な般若心経のテーゼは公開済み**だった。YouTube i0mZXxlrxzY「残酷な般若心経のテーゼ」2026-10-01 公開・1 分 55 秒・1280×720（（YouTube の題名・公開日・長さは 2026-11-09 に yt-dlp で取得。公開日は YouTube の upload_date（UTC）））。上の「制作中」「権利の確認前で未公開」は、抽出のもとにした sutra-videos wiki の記録が公開より前のものだったため。権利の確認がどう決着したかは、この wiki では確かめていない
+- 2026-11-09: **残酷な般若心経のテーゼは公開済み**だった。YouTube i0mZXxlrxzY「残酷な般若心経のテーゼ」2026-10-01 公開・1 分 55 秒・1280×720（（YouTube の題名・公開日・長さは 2026-11-09 に yt-dlp で取得。公開日は YouTube の upload_date（UTC）））。上の「制作中」「権利の確認前で未公開」は、抽出のもとにした経文・真言の動画の作業場（非公開）の wiki の記録が公開より前のものだったため。権利の確認がどう決着したかは、この wiki では確かめていない
 - 2026-11-09: 西尾の評価（chat）: 「般若心経の構造解説という意味ではこっちの方が頑張ってる」（アゲアゲ般若心経と比べて、残テを指して）。曲に載せる作品だが、般若心経の構造を見せる解説としても本人は評価している
 - 2026-11-09: カノンは YouTube zLO-0EyS_CM「般若心経のカノン｜Heart Sutra Canon」2026-11-08 公開・3 分 22 秒。西尾「リリースし忘れてたものをリリース」
 
-### 2026-11-10 カノンのもう 1 本の URL（Mac の ~/sutra-videos の記録、oembed で西尾のチャンネルと確認）
+### 2026-11-10 カノンのもう 1 本の URL（Mac の経文・真言の動画の作業場（非公開）の記録、oembed で西尾のチャンネルと確認）
 
 - 「般若心経のカノン(Heart Sutra Canon)」https://youtu.be/KjvsBlcZVtk 。上の表の v1（2026-09-27 公開、2 分 58 秒）と思われるが、長さ・公開日は確かめていない。v2 は上の Updates の zLO-0EyS_CM。どちらも事例紹介 [[nishio-works]] に載せた

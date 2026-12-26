@@ -3,12 +3,12 @@ type: source
 summary: 真言・漢文偈・般若心経の「同期解説」動画で、音声と読み・漢字・意味の表示を同期させた方法。内容と時間の正本を分け、拍のタイムラインで結び、校訂表→静止画→30秒動画→本人承認を全編生成の前に通す。TTS の推定読みを表示ルビへ戻して誤読を全編に広げた失敗も含む
 video_types: [embed, talk]
 sources:
-  - sutra-videos wiki/analyses/同期解説動画の制作パターン.md
-  - sutra-videos wiki/analyses/火界咒解説動画の設計.md
-  - sutra-videos wiki/analyses/般若心経同期解説動画の制作計画.md
-  - sutra-videos wiki/analyses/漢文偈解説動画の設計と校訂.md
-  - sutra-videos wiki/analyses/行者問答学習動画の校訂とマイクロテスト.md
-  - ~/sutra-videos/CLAUDE.md（運用方針）
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/同期解説動画の制作パターン.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/火界咒解説動画の設計.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/般若心経同期解説動画の制作計画.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/漢文偈解説動画の設計と校訂.md
+  - 経文・真言の動画の作業場（非公開）の wiki/analyses/行者問答学習動画の校訂とマイクロテスト.md
+  - 経文・真言の動画の作業場（非公開）の CLAUDE.md（運用方針）
   - scripts/make_kakaiju_video.py, make_mantra_package.py, make_sutra_package.py, make_verse_videos.py, validate_sutra_rhythm.py
   - commit 2a30e85, dd43923
 ---
@@ -83,7 +83,7 @@ sources:
 本人の「全編を作る前に小さくテストすべきだった」を受けて全編を捨て、問一「山伏とは」だけの2画面・約26秒に戻した。そこで決めたこと:
 
 - 一つの語を **本文（surface）／表示ルビ（ruby）／音声への入力（speech）／根拠と確度（status）** の4つの欄に分ける。音声合成器は speech を読むだけで、ruby を決める辞書ではない。音声認識も読みの根拠にしない
-- 全編生成の前に **一問の校訂表 → 静止画1枚 → 20〜30秒の音声動画 → 本人承認** を通す（sutra-videos/CLAUDE.md の運用方針に入った）。承認後も一問→一章→全編と広げる
+- 全編生成の前に **一問の校訂表 → 静止画1枚 → 20〜30秒の音声動画 → 本人承認** を通す（経文・真言の動画の作業場（非公開）の CLAUDE.md の運用方針に入った）。承認後も一問→一章→全編と広げる
 - 声の変更（行者を玄野武宏からずんだもんへ、という本人案）は全編で変えず、**同じ一問で A/B 比較**する
 - 技術の検査と、本文・読み・意味の検査を別々に通す
 - 底本に読みが無い所を自動で埋めない。「伏とは」を `ふくとは` と仮置きしたら、本人校訂で直前の「山に伏し野に伏し」とつながる `ふしとは` になった
@@ -133,4 +133,4 @@ sources:
 
 ### 2026-11-10 「般若心経」の URL（対応は未確認）
 
-- Mac の ~/sutra-videos の記録に「般若心経」https://www.youtube.com/watch?v=Y9366zKpRRI がある（oembed で西尾のチャンネルと確認）。このページの般若心経（解説版）かどうかは確かめていない。事例紹介 [[nishio-works]] には「どの版かは未確認」として載せた
+- Mac の経文・真言の動画の作業場（非公開）の記録に「般若心経」https://www.youtube.com/watch?v=Y9366zKpRRI がある（oembed で西尾のチャンネルと確認）。このページの般若心経（解説版）かどうかは確かめていない。事例紹介 [[nishio-works]] には「どの版かは未確認」として載せた

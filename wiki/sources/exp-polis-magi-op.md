@@ -7,17 +7,17 @@ sources:
   - ゲーミング PC の作業場の polis-magi-op の HANDOFF.md（commit f993146 まで）
   - polis-magi-op の git log（2c82db0 2026-09-30 〜 f993146 2026-10-06、計 10 commit）
   - polis-magi-op src/capture.mjs, src/score.py, src/op.html, sing/*.py
-  - grasp-nishio LOG.md 2026-09-30 の項、grasp-nishio wiki/entities/polis-magi-op-on-galleria.md
+  - 西尾の横断の作業記録（非公開）の LOG.md 2026-09-30 の項、西尾の横断の作業記録（非公開）の wiki/entities/polis-magi-op-on-galleria.md
 ---
 
 # エヴァ OP 様式の Polis / Plurality 動画（polis-magi-op）
 
 ## 何を作ったか
 
-- 『新世紀エヴァンゲリオン』TV 版 OP の様式（明朝の白字幕と映像の高速交互、青い点の冒頭、生命の樹、十二枚の翼、青空で終わる）を参照して、Polis・デジタル民主主義・Plurality を伝える短い動画。起点は西尾の「Polis は MAGI にインスパイアされている。エヴァOPの音声に重ねて Polis・デジタル民主主義・Plurality を伝える動画を作れないか」（grasp-nishio LOG 2026-09-30）
+- 『新世紀エヴァンゲリオン』TV 版 OP の様式（明朝の白字幕と映像の高速交互、青い点の冒頭、生命の樹、十二枚の翼、青空で終わる）を参照して、Polis・デジタル民主主義・Plurality を伝える短い動画。起点は西尾の「Polis は MAGI にインスパイアされている。エヴァOPの音声に重ねて Polis・デジタル民主主義・Plurality を伝える動画を作れないか」（西尾の横断の作業記録（非公開）の LOG 2026-09-30）
 - 55 秒、1920×1080、30fps（`src/op.html` の `W, H, FPS`）。128BPM の構成で、イントロ 0–12.7 秒／リフ 13.1–20.6 秒／サビ 20.6–45 秒／アウトロ 45–55 秒（README「構成」）
 - 状態: 2026-09-30 に西尾の指示で制作停止。最新のレンダリングは v3。v4 の修正はソースにだけ入っていて未レンダリング（README 冒頭）。**公開はしていない**
-- 同日、西尾の判断で Mac から GPU を積んだ Windows のゲーミング PC へ移管。理由は「腰を据えてかからないとできない」（HANDOFF、grasp-nishio LOG 2026-09-30）
+- 同日、西尾の判断で Mac から GPU を積んだ Windows のゲーミング PC へ移管。理由は「腰を据えてかからないとできない」（HANDOFF、西尾の横断の作業記録（非公開）の LOG 2026-09-30）
 
 ## 作り方のパイプライン
 
@@ -49,7 +49,7 @@ ffmpeg -y -i ../out/video_noaudio.mp4 -i ../out/audio.wav -c:v copy -c:a aac -b:
 （README「版の経過」、HANDOFF「現在の状態」）
 
 - **参照は文章でなく実物を見る**: v1〜v3 は「実物の動画は取得しない、参照は文章の構成記述で代替する」としていたが、2026-10-01 に西尾の指示で改めた。以後は西尾の手元にある実物の OP 動画（私的な置き場。repo へコピー・commit しない）から、音声で拍と区切りを解析して画面の切り替えを合わせ、映像からショット長・字幕の出し方・配色・質感を取る方針（README「参照」、commit b5f73bc）
-- 先行例として、Taelin が同じ OP を参照して Bend で作った動画の gist があり、エージェントが拍に合わせていた（README「参照」。tweet-memo に source あり、grasp-nishio LOG 2026-09-30）
+- 先行例として、Taelin が同じ OP を参照して Bend で作った動画の gist があり、エージェントが拍に合わせていた（README「参照」。Tweet のメモの wiki（非公開）に source あり、西尾の横断の作業記録（非公開）の LOG 2026-09-30）
 
 ## 腰を据えるための進め方（HANDOFF に書かれた計画）
 
@@ -61,7 +61,7 @@ ffmpeg -y -i ../out/video_noaudio.mp4 -i ../out/audio.wav -c:v copy -c:a aac -b:
 - 閉形式ばね、サブフレーム合成のモーションブラー、音量 -14 LUFS は未導入（ばねは v4 で一部）
 - 本物と同じ 90 秒（A メロ・B メロ込み）に伸ばすかは未決
 
-経過そのものは記事の「一回目は mid → 参照と自己批評で直る」をなぞった（HANDOFF、grasp-nishio LOG 2026-09-30）。
+経過そのものは記事の「一回目は mid → 参照と自己批評で直る」をなぞった（HANDOFF、西尾の横断の作業記録（非公開）の LOG 2026-09-30）。
 
 ## 英語の歌声の試み（2026-10-03〜06、終了）
 
