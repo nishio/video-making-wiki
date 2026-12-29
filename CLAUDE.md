@@ -11,7 +11,8 @@ video-making-wiki/
 ├── raw/               # 生のソース（不変、gitignored）
 ├── wiki/              # LLMが生成・維持するwiki
 │   ├── index.md       # 全ページのカタログ
-│   ├── log.md         # 時系列の作業記録
+│   ├── log/          # 作業記録（1 件 1 ファイル。`scripts/log_add.py` で足す）
+│   ├── log.md         # 2026-12-30 までの作業記録。読むだけで足さない
 │   ├── concepts/      # 概念ページ
 │   ├── entities/      # 人物・ツール・プロジェクト
 │   ├── sources/       # ソースの要約
@@ -45,17 +46,17 @@ sources:
 2. 既存wikiページと照合
 3. 関連ページを更新 or 新規作成
 4. index.mdを更新
-5. log.mdに `## [YYYY-MM-DD HH:MM] ingest | <description>` を記録
+5. `python3 scripts/log_add.py '## ingest | <description>'` で記録（時刻は書かない。道具が入れる）
 
 ### Query（質問）
 1. wiki/を検索して回答を作成
 2. 有用な回答はanalyses/にfiling back
-3. log.mdに `## [YYYY-MM-DD HH:MM] filing-back | <description>` を記録
+3. `python3 scripts/log_add.py '## filing-back | <description>'` で記録（時刻は書かない。道具が入れる）
 
 ### Lint（健全性チェック）
 1. 機械的: `python3 scripts/lint_wiki.py`（孤立・壊れたリンク・未登録など）
 2. 意味的: 矛盾・stale claim・概念ページ不足・新質問の提案
-3. 完了後 `## [YYYY-MM-DD HH:MM] lint | <summary>` を log.md に記録
+3. 完了後 `python3 scripts/log_add.py '## lint | <summary>'` で記録（時刻は書かない。道具が入れる）
 
 > 時刻を含めるのは、深夜lint(`02:00`)と同日ingestの順序を区別するため。`[YYYY-MM-DD]`（時刻なし）は当日23:59として扱われる（後方互換）。
 

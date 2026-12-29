@@ -32,7 +32,7 @@
 | 西尾の過去作品の事例紹介 | [wiki/entities/nishio-works.md](wiki/entities/nishio-works.md) |
 | 解説動画 3 本の比較 | [wiki/analyses/talk-three-videos-2026-11.md](wiki/analyses/talk-three-videos-2026-11.md) |
 | 全ページの一覧 | [wiki/index.md](wiki/index.md) |
-| 作業の記録 | [wiki/log.md](wiki/log.md) |
+| 作業の記録 | [wiki/log/](wiki/log/)（2026-12-30 までは [wiki/log.md](wiki/log.md)） |
 
 ## 構造と運用
 

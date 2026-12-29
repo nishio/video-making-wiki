@@ -1,5 +1,7 @@
 # Log
 
+**2026-12-30 からの記録は [log/](log/) に 1 件 1 ファイルで足す（`python3 scripts/log_add.py`）。このファイルは読むだけで、足さない。**
+
 ## [2026-11-09 01:10] ingest | 起点と、MacBook・galleria の制作経験 24 ページ
 
 - 西尾の依頼（未踏ジュニアの文脈で安川さんと話し、解説動画の知識は有用そうとなった）で wiki を作った。起点は sources/origin-2026-11-09.md、CLAUDE.md に動画の型（promo/talk/embed）と「置かないもの」を足した
