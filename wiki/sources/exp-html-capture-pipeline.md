@@ -130,3 +130,7 @@ ffmpeg -i ../out/video_noaudio.mp4 -i ../out/audio.wav -c:v copy -c:a aac -b:a 2
 - 2026-11 の解説動画 3 本はこの骨格を写し、BGM の代わりにナレーションの wav の長さから時刻表を作り、引用の映像・画像は canvas に描かず ffmpeg の overlay で重ねた（[[talk-video-making-2026-11]]）
 - capture.mjs は `file://` で開いて `--allow-file-access-from-files` を付けている。上の「画像ファイルを描く場合は `file://` で開かない」とは、canvas に画像を描かなかったので当たっていない。このフラグで tainted canvas が避けられるかは確かめていない
 - 字幕なしのコマを撮る `NOSUB`（環境変数 → `window.NOSUB`）をサムネイル用に足した（プロセス動画とメイキング）
+
+### 2026-12-31 lint: 書き出しの実測との突き合わせ
+
+- 上の「`-ar` が無ければ 192 kHz で出ている可能性がある」は、FFmpeg 8.0.1 の合成素材の実測では、1 パス（dynamic）で PCM が 192 kHz、内蔵 AAC が 96 kHz だった。`-ar 48000` を付ければどちらも 48 kHz（[[web-check-loudness-ffmpeg-loudnorm-ebur128]]）。このページの作品の書き出しそのものは測っていない

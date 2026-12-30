@@ -84,3 +84,4 @@ thanks @yasulab — 西尾がこのページを渡すときに添えた言葉。
 ## Updates
 
 - 2026-12-01: このノートとこの wiki の各ページの突き合わせ（何が使われ、何が抜けていたか）は [[external-use-dojocast-2026-12]]
+- 2026-12-31: Open Questions で引いた「RGB の PNG を yuv420p にするときの既定の行列」は、FFmpeg 8.0.1 の実測で BT.601・タグなしと分かった（[[web-check-color-ffmpeg-signalstats-limiter-ebu-r103]]）。ScreenFlow の書き出しが暗い理由がこれと同じかは、確かめていないまま
