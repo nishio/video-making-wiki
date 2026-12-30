@@ -3,3 +3,7 @@ raw/
 __pycache__/
 *.pyc
 .venv/
+experiments/**/*.png
+experiments/**/*.flac
+experiments/**/*.mkv
+experiments/**/*.mp4

@@ -120,3 +120,5 @@ sources:
 - `fps: 60` で headless の Chromium が実際に何 fps 出すか、ゲーミング PC で測る。screenstudio-alt の言う「VFR で速い動きにつかえ」が v1.64 以降も残るか
 - page.screencast の録画開始と `onFrame` の最初の timestamp の関係（最初のフレーム＝動画の 0 秒か）は docs に書かれていない。clicks.json の時刻合わせはこの前提に依る
 - recordVideo と page.screencast は同時に使うと「the existing configuration takes precedence」で size が無視されうる（class-screencast.md）。どちらか片方に揃える
+- **2026-11-30 実測（コマ落ちの検査と固定フレームレート化）**: 合成した 30 fps・1 秒のコマ番号付き素材で、8 コマ分を抜いた収録を模した。FFmpeg 8.0.1 の `fps=30` は最大 200 ms の PTS 間隔を約 33 ms に揃え、複製 8 枚で 30 枚に戻したが、異なるコマは 22 枚のまま。台本を任意時刻で描ける場合、全コマ固有の動画が必要なら 1 コマずつ所定の時刻で描いてから符号化する。検査は CFR 化の前に PTS の間隔と連番を見る。実ブラウザの録画レートは未計測。測り方は `experiments/screen-recording-frame-loss/run.py`。
+- **2026-11-30 実測（Chromium の録画フレームの時刻原点）**: Chromium Headless Shell 156.0.8078.4 の CDP `Page.startScreencast` で取得した最初の 4 枚は、`metadata.timestamp` が 0 始まりではなく、ページの時刻と同じ Unix 時刻の秒だった。CDP の生フレームを最初のコマから並べる場合は、各時刻から先頭の時刻を引き、同じ時刻系で操作時刻も揃える。録画ライブラリによる変換と完成動画の開始時刻は未測定。測り方は `experiments/chromium-screencast-clock/run.py`。

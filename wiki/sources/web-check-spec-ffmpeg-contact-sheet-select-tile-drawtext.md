@@ -74,3 +74,4 @@ sources:
 - `fps=1` の後に選ばれるコマが各秒のどのコマか（丸め方）は文書のこの節では確かめていない。秒ちょうどのコマが要るなら `select='isnan(prev_selected_t)+gte(t-prev_selected_t\,1)'` に替える
 - 画面録画など VFR の素材で、`fps` フィルタの埋め方が見た目を変えないか（[[exp-gaming-pc-ffmpeg-measurement-and-delivery]] の VFR の教訓）
 - Windows 側の ffmpeg で同じコマンドを使う場合のフォントのパスのエスケープ（経験は WSL に逃げる方針）
+- **2026-11-30 実測（VFR の指定時刻以降の最初のコマ）**: FFmpeg 8.0.1 の 0 秒始まりの合成 VFR（Matroska/FFV1）では、`-vf "select='gte(t,1)'" -frames:v 1` は 1.000 秒の要求に元の 1.200 秒のコマを返した。元の表示時刻で判定するときはこの形を使い、各秒の絵が要る場合も基準時刻を個別に指定する。連続の `fps=1` の出力時刻 0／1／2 秒は元の 0.35／1.45／2.10 秒で、前回選択から 1 秒を測る `select` は 0／1.20／2.60 秒を選んだ。入力側・出力側の `-ss` で再符号化する比較も、この素材の 1.000／2.000／2.100 秒では `gte` と一致した。測り方は `experiments/vfr-frame-selection/run.py`。

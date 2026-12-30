@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<html lang="ja">
+<style>
+  .caption { font: 24px/32px "Hiragino Sans", sans-serif; line-break: strict }
+  #result { white-space: pre }
+</style>
+<div id="fixtures"></div>
+<pre id="result"></pre>
+<script>
+const samples = [
+  "今日はいい天気ですね。明日はどうでしょうか。",
+  "字幕の行が変わる場所を、あらかじめ指定します。",
+  "実験の結果を保存してから次の作業を始めます。"
+];
+const results = { supported: CSS.supports("word-break", "auto-phrase"), samples: [] };
+for (const sample of samples) {
+  for (const width of [144, 192, 240]) {
+    const row = { sample, width };
+    for (const mode of ["normal", "auto-phrase"]) {
+      const div = document.createElement("div");
+      div.className = "caption";
+      div.style.width = width + "px";
+      div.style.wordBreak = mode;
+      div.textContent = sample;
+      document.querySelector("#fixtures").append(div);
+      const range = document.createRange();
+      const lines = new Map();
+      for (let i = 0; i < sample.length; i++) {
+        range.setStart(div.firstChild, i);
+        range.setEnd(div.firstChild, i + 1);
+        const top = range.getBoundingClientRect().top;
+        lines.set(top, (lines.get(top) || "") + sample[i]);
+      }
+      row[mode] = [...lines.values()];
+    }
+    results.samples.push(row);
+  }
+}
+document.querySelector("#result").textContent = JSON.stringify(results);
+</script>
