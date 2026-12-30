@@ -17,6 +17,7 @@ video-making-wiki/
 │   ├── entities/      # 人物・ツール・プロジェクト
 │   ├── sources/       # ソースの要約
 │   └── analyses/      # 問いから生まれた考察
+├── experiments/       # 書き出し設定などを測ったスクリプトと出力（素材の画像・音・動画は入れない）
 └── scripts/
     └── lint_wiki.py   # wikiの健全性チェック
 ```

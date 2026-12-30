@@ -126,6 +126,7 @@ ffmpeg -y -i sub.ass sub.srt && ffmpeg -y -i sub.srt sub.vtt
 - YouTube の Auto-sync が日本語で使えるか、精度はどうか（ヘルプは「speech recognition が対応する言語」としか書かない）
 - 焼き込み字幕と YouTube の字幕ファイルを両方出すと、字幕を有効にした視聴者には二重に出る。焼き込みのある版で別ファイルを出すべきか（学会の必須要件は満たす必要がある）
 - WebVTT の位置指定を使って、焼き込みのテロップと重ならない位置に配信用の字幕を出せるか
+- **2026-11-30 実測（WebVTT の位置と同時表示）**: Chromium Headless Shell 156.0.8078.4 の 320×240 合成動画で、既定の WebVTT 字幕の白画素は y=228〜238 で下部の帯（y=176〜239）に重なった。`line:12%` では y=31〜41 となったため、このプレーヤーで下部の焼き込み表示を避けるには `line` の百分率を指定し、再生画像で確認する。投稿先のプレーヤーは未検証。測り方は `experiments/webvtt-position/run.py`。
 
 ## Updates
 

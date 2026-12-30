@@ -72,3 +72,5 @@ Mermaid（MIT、star 約 9.1 万）の公式ドキュメント（flowchart の�
 - mmdc の出力 SVG を `<img>` で読むと SMIL は動くが `pauseAnimations` を呼べない。インラインにしたとき Mermaid の ID・スタイルが他とぶつからないか
 - `prefers-reduced-motion` を headless Chrome の既定がどう返すか（reduce なら点が消える）。撮るときは `page.emulateMediaFeatures([{name:'prefers-reduced-motion', value:'no-preference'}])` で固定するのが安全（推測）
 - ノードを順に出す機能は Mermaid に無い。要望・計画があるかは調べていない
+- **2026-11-30 実測（ヘッドレス撮影時の動きの設定）**: Chromium Headless Shell 156.0.8078.4 は、この macOS の既定で `prefers-reduced-motion: no-preference` を返した。ローカルの CSS マーカーは CDP `Emulation.setEmulatedMedia` で `reduce` を指定すると消え、`no-preference` では表示されたため、動きを収録するときは `no-preference` に固定する。Mermaid 本体のアニメーションは未計測。測り方は `experiments/reduced-motion/run.py`。
+- **2026-11-30 実測（SVG の読み込み方と時刻固定）**: Chromium Headless Shell 156.0.8078.4 で 2 秒周期の合成 SMIL をインラインに挿入すると、`pauseAnimations()` と `setCurrentTime()` で 2 個の SVG を別時刻（0.5／1.5 秒）に固定できた。画像要素には停止メソッドが無く、インラインの同一 ID 2 個には文書全体の ID 検索が先頭だけを返した。撮影時刻を固定する場合はインライン SVG を使い、複数置く場合は文書内で ID を一意にする。Mermaid の生成物自体は未測定。測り方は `experiments/svg-animation-embedding/run.py`。

@@ -86,3 +86,4 @@ sources:
 - Linux の Chrome と Mac の Chrome で、同じフォントファイルの描画差がどれくらいあるか（実測なし）。動画の圧縮の後で目に見える差かどうか
 - WSL から Windows のフォント（`/mnt/c/Windows/Fonts`）を fontconfig に足す使い方の、ライセンス上の扱い（[[web-means-font-morisawa-fonts-bizplus-mojimo]] の Microsoft の FAQ は Windows のアプリでの使用を想定）
 - 「直」「骨」で日中の字形を見分ける確かめ方は、JP のサブセットのフォントを直接指していれば不要になる。fontconfig 経由（方法 2・3）の時だけ要る
+- **2026-11-30 実測（同じ文字の字形を固定する）**: macOS の Chromium Headless Shell 156.0.8078.4 で「直骨」を撮影すると、`lang=ja` と `lang=zh-CN` は各書体の指定内で同じ画像になり、Hiragino Sans と PingFang SC を明示すると異なる画像になった。日本語字幕を同じ字形で書き出したい場合は日本語書体を CSS で選び、実際に使われた書体と撮影画像を確認する。この比較の環境は macOS。測り方は `experiments/cjk-glyph-selection/run.py`。2026-12-30 に同じ Mac で回し直すと、PingFang SC の画像だけ 11-30 と違ったが、この結論は変わらなかった（変わった理由は調べていない）。

@@ -104,6 +104,8 @@ sources:
 - 文書の「dynamic のときだけ 192 kHz」（現行文書・ソース）と、ffmpeg-normalize の CLI 文書の「EBU 正規化は入力を 192 kHz に変える」（[[web-check-loudness-ffmpeg-normalize]]）は言い方が違う。後者は dynamic に落ちる場合を含めた安全側の書き方か。実物で確かめる
 - `stats_file` がどの版から入ったかは確かめていない。9.0.2 で使えれば手順 2 の python は要らない
 - ナレーション＋BGM の mix で、線形のまま `LRA=11` を満たすか。満たさないなら LRA の目標を上げるのと dynamic を受け入れるのとどちらが良いか（R 128 は 1 分未満で LRA を使うなと書く。[[web-ebu-r128-itu-bs1770]]）
+- **2026-11-30 実測（正規化モードと符号化後のサンプルレート）**: FFmpeg 8.0.1 の 48 kHz 基準音では、`-ar` なしの dynamic は PCM で 192 kHz、内蔵 AAC で 96 kHz、linear は両方 48 kHz。2 パスでもピーク条件で dynamic に戻ったため、48 kHz 納品では `-af loudnorm=… -ar 48000` を使い、出力を `ffprobe` で確認する。測り方は `experiments/loudnorm-sample-rate/run.py`。2026-12-30 に別の素材（48 kHz のピンクノイズ、音量を 3 秒ごとに変える）で測り直しても同じで、`-ar` なしの 1 パス（dynamic）は PCM 192 kHz・AAC 96 kHz、2 パスで linear になったときは両方 48 kHz だった。
+- **2026-11-30 実測（測定 JSON の取り出し）**: FFmpeg 8.0.1 の `loudnorm` で `stats_file=stats.json` は未定義オプション扱いで終了コード 8、`print_format=json` は 2 パス目に必要な 5 項目を標準エラーに出した。この版の自動処理では標準エラーから JSON を取り出す。測り方は `experiments/loudnorm-stats-file/run.py`。
 
 ## Updates
 

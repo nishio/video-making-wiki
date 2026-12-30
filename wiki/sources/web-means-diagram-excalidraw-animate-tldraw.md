@@ -106,3 +106,4 @@ sources:
 - Xiaolai は CJK 用の fallback と PR に書かれているが、漢字の字形が日本語として自然か（中国語の字形にならないか）、ライセンスは何か、は未確認
 - tldraw を localhost で動かして描いた動画を公開することは、LICENSE.md の「Production Environment（エンドユーザー・公衆に機能を提供する使い方）」に当たるか。動画は SDK の機能を提供していないとも読めるが、条文は動画の出力について書いていない。使うなら tldraw に確かめるのは西尾が決めること
 - 手描き風（線のゆらぎ）は、Tufte の data-ink の考え（[[web-layout-tufte-data-ink-chartjunk]]）から見ると「データでないインク」に当たるか、Bateman の「データを描く飾り」（[[web-layout-bateman-2010-useful-junk]]）に近いか。どちらとも言えず、効果は測られていない
+- **2026-11-30 実測（SVG の時刻指定と描画待ち）**: Chromium Headless Shell 156.0.8078.4 でブラウザ内蔵の SMIL を停止し `SVGSVGElement.setCurrentTime()` で 1.5／0.5／1 秒へ順に移すと、点の `cx.animVal` はその場で 50／20／35 となり、1 回または 2 回の `requestAnimationFrame` 後も同じ値だった。この形で SVG の属性を読む場合は追加の描画待ちを省ける。描画ライブラリ独自の更新・スクリーンショットへの反映は未測定。測り方は `experiments/svg-frame-scheduling/run.py`。

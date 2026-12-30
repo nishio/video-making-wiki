@@ -107,3 +107,4 @@ sources:
 - DaltonLens の「Machado は 2 色覚で低評価」は当事者の reddit での反応の集計で、統制した実験ではない
 - 模擬は平均的な観察者のもの。西尾の動画を当事者に見てもらった記録は wiki に無い
 - DaltonLens-Python の `auto` がどの手法を選ぶかは README に明記が無い
+- **2026-11-30 実測（色覚シミュレーションを画像に残す）**: Chromium Headless Shell 156.0.8078.4 の 4 色の canvas で、CDP の `Emulation.setEmulatedVisionDeficiency` を none／deuteranopia／protanopia にすると、`toDataURL()` の内容は全条件で一致し、`Page.captureScreenshot` の PNG は 3 条件で異なった。表示のシミュレーションを残すときはページを撮影する。測り方は `experiments/chromium-color-vision/run.py`。

@@ -1,0 +1,254 @@
+=== chromium-color-vision (2 identical runs) ===
+{
+  "chromium": "HeadlessChrome/156.0.8078.4",
+  "results": {
+    "none": {
+      "canvas": "929a563e26cfd870aea87044d7d7d43a491caee09c8426330184069823b81b2f",
+      "screenshot": "db11e726d92f7db88570e0150b61ccbaf3cac9155d545ec2e6e852de17205e75"
+    },
+    "deuteranopia": {
+      "canvas": "929a563e26cfd870aea87044d7d7d43a491caee09c8426330184069823b81b2f",
+      "screenshot": "a61b9879d8bb6bd5a829be1c3a80f35510591bd1150f0607dac8a45d1a39f2ef"
+    },
+    "protanopia": {
+      "canvas": "929a563e26cfd870aea87044d7d7d43a491caee09c8426330184069823b81b2f",
+      "screenshot": "b44ac1d8dc83d8f6145032c90470243b0b2b97b4dd8d638a874c6166c9155f0b"
+    }
+  }
+}
+=== svg-animation-embedding (2 identical runs) ===
+{
+  "chromium": "HeadlessChrome/156.0.8078.4",
+  "img_pause": "undefined",
+  "inline_pause": "function",
+  "cx": [
+    20,
+    50
+  ],
+  "global_selector_matches_first": true,
+  "global_id_matches": 2
+}
+=== webvtt-position (2 identical runs) ===
+{
+  "chromium": "HeadlessChrome/156.0.8078.4",
+  "height": 240,
+  "cues": {
+    "default": {
+      "line": "auto",
+      "active": 1
+    },
+    "top": {
+      "line": 12,
+      "active": 1
+    }
+  },
+  "caption_rows": {
+    "default": [
+      228,
+      238
+    ],
+    "top": [
+      31,
+      41
+    ]
+  },
+  "title_band_start": 176
+}
+=== subtitle-alpha-handoff (2 identical runs) ===
+{
+  "srt": {
+    "pts_time": "0.250000",
+    "duration_time": "0.500000",
+    "text": "短い字幕です。"
+  },
+  "alpha_pixels_exact": true,
+  "overlay_center": [
+    [
+      0,
+      0,
+      253
+    ],
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      253
+    ]
+  ],
+  "overlay_outside": [
+    [
+      0,
+      0,
+      253
+    ],
+    [
+      0,
+      0,
+      253
+    ],
+    [
+      0,
+      0,
+      253
+    ],
+    [
+      0,
+      0,
+      253
+    ]
+  ]
+}
+=== silence-and-visual-cut (2 identical runs) ===
+{
+  "silence_seconds": {
+    "0.2": [
+      [
+        0.8,
+        1.2
+      ],
+      [
+        2.8,
+        3.2
+      ]
+    ],
+    "0.5": []
+  },
+  "visual_changes_seconds": [
+    3.0
+  ]
+}
+=== chromium-screencast-clock (2 identical runs) ===
+{
+  "chromium": "HeadlessChrome/156.0.8078.4",
+  "first_four_are_epoch_seconds": true,
+  "original_first_is_zero": false,
+  "subtract_first_yields_zero": true
+}
+=== svg-frame-scheduling (2 identical runs) ===
+{
+  "chromium": "HeadlessChrome/156.0.8078.4",
+  "cases": [
+    [
+      1.5,
+      50,
+      50,
+      50
+    ],
+    [
+      0.5,
+      20,
+      20,
+      20
+    ],
+    [
+      1,
+      35,
+      35,
+      35
+    ]
+  ]
+}
+=== cjk-glyph-selection (2 identical runs) ===
+{
+  "chromium": "HeadlessChrome/156.0.8078.4",
+  "cases": {
+    "sans-serif": {
+      "ja": {
+        "platform_fonts": [
+          "Hiragino Sans"
+        ],
+        "screenshot": "1fe2bee0a047a612e978b18d86d8eebc16ea725c942fc716d40490c337d9f553"
+      },
+      "zh-CN": {
+        "platform_fonts": [
+          "Hiragino Sans"
+        ],
+        "screenshot": "1fe2bee0a047a612e978b18d86d8eebc16ea725c942fc716d40490c337d9f553"
+      }
+    },
+    "\"Hiragino Sans\", sans-serif": {
+      "ja": {
+        "platform_fonts": [
+          "Hiragino Sans"
+        ],
+        "screenshot": "f93aea2ef6fe45d8040a433a80a754ce7ccf081013671d7b3c9d803de2091155"
+      },
+      "zh-CN": {
+        "platform_fonts": [
+          "Hiragino Sans"
+        ],
+        "screenshot": "f93aea2ef6fe45d8040a433a80a754ce7ccf081013671d7b3c9d803de2091155"
+      }
+    },
+    "\"PingFang SC\", sans-serif": {
+      "ja": {
+        "platform_fonts": [
+          "蘋方-簡"
+        ],
+        "screenshot": "c3946ef72adf1b702476f3983c195a48b5632fcf660cc056a4268a1309b7d46d"
+      },
+      "zh-CN": {
+        "platform_fonts": [
+          "蘋方-簡"
+        ],
+        "screenshot": "c3946ef72adf1b702476f3983c195a48b5632fcf660cc056a4268a1309b7d46d"
+      }
+    }
+  }
+}
+=== photosensitivity-filter (2 identical runs) ===
+{
+  "output_frames_changed": {
+    "full_frame": {
+      "threshold_0.5_bypass_0": 57,
+      "threshold_0.5_bypass_1": 0,
+      "threshold_1_bypass_0": 57,
+      "threshold_1_bypass_1": 0,
+      "threshold_2_bypass_0": 57,
+      "threshold_2_bypass_1": 0
+    },
+    "left_eighth": {
+      "threshold_0.5_bypass_0": 54,
+      "threshold_0.5_bypass_1": 0,
+      "threshold_1_bypass_0": 47,
+      "threshold_1_bypass_1": 0,
+      "threshold_2_bypass_0": 27,
+      "threshold_2_bypass_1": 0
+    }
+  },
+  "blend_option_exit": 8
+}
+=== one-way-luma-changes (2 identical runs) ===
+{
+  "one_second": {
+    "monotone": {
+      "single_changes": 4,
+      "reversal_pairs": 0,
+      "positions": [
+        5,
+        10,
+        15,
+        20
+      ]
+    },
+    "alternating": {
+      "single_changes": 4,
+      "reversal_pairs": 2,
+      "positions": [
+        5,
+        10,
+        15,
+        20
+      ]
+    }
+  }
+}

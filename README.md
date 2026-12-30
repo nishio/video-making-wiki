@@ -41,6 +41,7 @@ wiki/concepts/   概念・型のページ
 wiki/sources/    ソースの要約（exp-* は西尾の制作経験、web-* はネット上の知見）
 wiki/analyses/   問いから生まれた考察・手順
 wiki/entities/   作品などの一覧
+experiments/     書き出し設定などを測ったスクリプト
 scripts/lint_wiki.py  リンク切れ・孤立・未登録などの検査
 ```
 

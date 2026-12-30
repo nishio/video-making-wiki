@@ -96,6 +96,7 @@ python3 wrap_ja.py script.txt 13 > cards.txt
 - 1 枚の字幕にどこまで入れるか（文の途中で 2 枚に分けるときの切り方）は BudouX の外の問題。字幕の速さ（1 秒 4〜6 字。[[web-check-ja-toyokura-yamada-2017-subtitle-4-chars]]）と合わせて決める
 - 経文・真言・漢文の読み下しに BudouX を当てたときの崩れ方（試していない）
 - headless Chrome で `word-break: auto-phrase` が効くか（フォントや Chrome の版で変わるか）
+- **2026-11-30 実測（ヘッドレス Chromium の日本語字幕）**: Chromium Headless Shell 156.0.8078.4、`lang=ja`、Hiragino Sans 24 px の合成字幕では `word-break: auto-phrase` は幅 144／192／240 px の計 9 条件すべてで `normal` と異なる改行になった。自動で文節を優先するときは `auto-phrase` を指定し、固定行数の字幕では実際の幅で行数を確認する。192 px の例では 3 行から 4 行に増えた。測り方は `experiments/japanese-subtitle-wrap/run.py`。2026-12-30 に別の文と幅（20 px、160／220 px）で測り直すと、Chromium Headless Shell 156.0.8078.4・159.0.8154.6 と、ヘッドレスの Google Chrome 159.0.8154.113 のどれでも、文節の切れ目で改行した（3 つの結果は同じ）。効くのは `lang="ja"` のときだけで、`lang="en"` と `lang` なしでは `auto-phrase` を書いても `normal` と同じ改行だった。
 
 ## Updates
 

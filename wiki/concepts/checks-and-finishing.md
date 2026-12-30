@@ -117,3 +117,10 @@ sources:
 - このページの一覧の字幕・音量の手順が、外の 1 本で使われた記録になる（数字は同ページの値で、この wiki では確かめていない）。字幕は [[web-check-subs-ffmpeg-libass-youtube-caption-files]]、音量は [[web-check-loudness-ffmpeg-loudnorm-ebur128]] の Updates
 - 同ページの検査で、この一覧に無いもの: 字幕のコマを書き出して目で見る、ずれていた札のコマを並べて音と見比べる、ffmpeg での再現と ScreenFlow の書き出しを SSIM（0.975〜0.987）と長さ・音量で比べる、別の AI に字幕の全文を敵対的に読ませる（指摘は出どころを開いてから直す）
 - 同ページ: overlay は yuv のままだと奇数の座標を偶数に切り捨てる。`format=rgb` にしてから重ねた。色の変換が一回増えるので、色の検査（このページの「色」）と合わせて確かめる（推測）
+
+### 2026-12-30 書き出しの設定を手元で測った結果から
+
+- Open Questions の「RGB の PNG を yuv420p にするときの既定の行列」は、FFmpeg 8.0.1 では BT.601 で、タグは付かなかった。HD でも同じ。BT.709 で納品するなら `scale=out_color_matrix=bt709:out_range=tv` と出力のタグを両方指定する（[[web-check-color-ffmpeg-signalstats-limiter-ebu-r103]]）
+- 上の「`-ar` が無ければ 192 kHz で出ている可能性がある」は、dynamic で PCM に書き出すと 192 kHz、AAC では 96 kHz だった。`-ar 48000` を付ければ 48 kHz になる（[[web-check-loudness-ffmpeg-loudnorm-ebur128]]）
+- CSS の `word-break: auto-phrase` は、ヘッドレスの Chrome でも `lang="ja"` を付ければ効いた。行数が増えることがある（[[web-check-subs-budoux]]）
+- ほかに 23 件を測り、それぞれのページの Open Questions に「2026-11-30 実測」として足した。スクリプトは `experiments/`
