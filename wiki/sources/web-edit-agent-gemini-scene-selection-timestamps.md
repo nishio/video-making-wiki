@@ -32,12 +32,13 @@ sources:
 - 公式の例のプロンプト: 「Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments.」（「目立つ場面に時刻を付けよ」はそのまま場面選びの形）
 - 1 FPS の注意: 「it may miss details in videos with rapid motion or quick scene changes」。fps は `processing: {type: "static", fps: ...}` で変えられる（例は 0.5）
 - 区間だけ見せる: `start_offset`・`end_offset`（「"1200s" or "10.5s"」）。長い素材の一部だけを見せて選ばせるのに使える
-- **agentic の使い分け**（2026-09-01 から。Gemini 4 Argon・3.8 Flash・3.6 Flash・3.5 Flash Lite）:
+- **2026-12-31 に確認した変化**: 処理の方式は auto・static・agentic の 3 つになり、公式が最初に勧めるのは auto（長さで static と agentic を振り分ける）。既定は Gemini Helium が auto、それより前のモデルは static。対応は Gemini Carbon・Neon・Helium・Hydrogen、3.8 Flash、3.6 Flash、3.5 Flash Lite で、Gemini 4 Argon は廃止され `gemini-4-carbon` に回る。agentic の向く場面に「short videos with rapid motion or fine-grained visual counting」が加わり、static の説明から「frame-level precision」の句が消えた。下の引用は 11-09 の時点のもの
+- **agentic の使い分け**（2026-09-01 から。11-09 の時点の対応は Gemini 4 Argon・3.8 Flash・3.6 Flash・3.5 Flash Lite）:
   - 「Static (default): Best for short clips (under 5 minutes) ... or **frame-level precision across the entire clip**」
   - 「Agentic: Best for long-form videos (over 5–10 minutes), needle-in-a-haystack retrieval, or **queries targeting specific moments or topics**. The model inspects transcripts first and loads only relevant visual segments on demand, reducing video input token usage by up to 88%」
   - 有効にするのは video の part に `"processing": "agentic"`。長いと時間がかかるので `background` での非同期を例にしている
   - 応答の `steps` に `processing_call`（「the model requested a video segment or audio transcript, identified by `id`」）と `processing_result` が入る。例では区間の時刻は出ておらず `id` と `signature` だけ（どの区間を読んだかを編集に使えるかは不明）
-- 批評の側で見たとおり、agentic は「文字起こしを先に見る」ので、**話している内容で場面を探す**（講演から「○○を説明している所」）には向き、**話さない映像の場面**（実機が動く瞬間、画面が切り替わる瞬間）を探すには static で fps を上げる方が筋（公式の使い分けの記述からの推論）
+- 批評の側で見たとおり、agentic は「文字起こしを先に見る」ので、**話している内容で場面を探す**（講演から「○○を説明している所」）には向き、**話さない映像の場面**（実機が動く瞬間、画面が切り替わる瞬間）を探すには static で fps を上げる方が筋（11-09 の時点の公式の使い分けの記述からの推論。2026-12-31 の公式は、動きの速い短い動画を agentic の側に入れているので、両方を試して比べる）
 
 ### Qwen3-VL の時刻の入れ方（技術報告 §2.3）
 
@@ -71,7 +72,7 @@ sources:
 
 ## 費用・アカウント・利用条件
 
-- Gemini: [[web-means-critic-gemini-video-understanding]] のとおり（要: API キー。無料枠の入力は人が読むことがある。未公開の素材・第三者の写る素材は有料枠のみ）。10 分の講演を static の既定で入れると約 6 万トークン（docs の「~100 tokens/秒」から）、3.8 Flash で入力は約 $0.045
+- Gemini: [[web-means-critic-gemini-video-understanding]] のとおり（要: API キー。無料枠の入力は人が読むことがある。未公開の素材・第三者の写る素材は有料枠のみ）。10 分の講演を static の既定で入れると約 6 万トークン（docs の「~100 tokens/秒」から）、3.8 Flash で入力は 2026-12-31 まで約 $0.045、**2027-01-01 から約 $0.09**（入力の単価が 100 万トークン $0.75 から $1.50 に上がる。2026-12-31 に価格ページで確認）
 - Qwen3-VL: Apache-2.0、ローカル（GPU を積んだ Windows のゲーミング PC の GPU）。素材は外に出ない
 
 ## この wiki への含意

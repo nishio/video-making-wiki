@@ -37,11 +37,11 @@ sources:
   - `--window <title>`（タイトルに含む最初のウィンドウ）、`--display <n>`、`--mic`、`--system-audio`、`--camera`、`--duration <seconds>`、`--project <out.openscreen>`、`--json`（NDJSON）
   - `--cursor <editable-overlay|system>`: 「editable-overlay (default) hides the system pointer and records it as data, so the editor can restyle it. system draws the pointer into the video」
   - Windows: 「Capture goes through the Windows Graphics Capture helper, from Windows 10 build 19041 ... Windows never delivers SIGTERM: use Ctrl+C, stdin `stop`, or `--duration`」。強制終了すると project ファイルは書かれない
-- `export`: 「Renders a project to MP4 or GIF with the native compositor the editor uses」。`--quality <medium|good|source>`、`--fps <24|30|60>`、`--auto-zoom`（「Before rendering, add zooms on the recorded clicks, with the same engine as the editor's automatic zooms. Existing zooms are kept, and new ones keep clear of them」）、`--audio <file> --audio-mode <mix|replace>`（TTS のナレーションを差し替えられる）
+- `export`: 「Renders a project to MP4 or GIF with the native compositor the editor uses」。`--quality <medium|good|source>`、`--fps <24|30|60>`（MP4 は指定しないと 60、符号化は H.264 に固定。2026-12-31 に確認）、`--auto-zoom`（「Before rendering, add zooms on the recorded clicks, with the same engine as the editor's automatic zooms. Existing zooms are kept, and new ones keep clear of them」）、`--audio <file> --audio-mode <mix|replace>`（TTS のナレーションを差し替えられる）
 - **自動化の例（docs の「an automated product demo」）**: `record --window "MyProduct" --mic --duration 20 --project demo.openscreen` → node でプロジェクトの JSON の `editor.zoomRegions` に `{ id, startMs, endMs, depth: 3, focus: { cx: 0.5, cy: 0.4 }, focusMode: "manual", source: "manual" }` を足し、`annotationRegions` に文字を足す → `captions` → `export --auto-zoom`。「depth runs from 1 to 6 (1.25× to 5×; 3 is 1.8×), and cx and cy place the zoom center as fractions of the frame」
-- 他の道具で撮った動画も `{"version":2,"media":{"screenVideoPath":...},"editor":{}}` の最小のプロジェクトで書き出せる。「Without cursor telemetry, `--auto-zoom` has nothing to work from」
+- 他の道具で撮った動画も `{"version":2,"media":{"screenVideoPath":...},"editor":{}}` の最小のプロジェクトで書き出せる。素材は、手書きのプロジェクトと同じフォルダか、アプリの録画フォルダに置く（それ以外の場所は自動では許可されない。2026-12-31 に確認）。「Without cursor telemetry, `--auto-zoom` has nothing to work from」
 - 向かない場合（docs の明記）: 画面の無いサーバーで録る、安定した版の API が要る、「CLI MP4 exports are H.264, and the MP4 bitrate is not adjustable」、字幕ファイルが要る（「Captions are burned into the video only」）
-- `pack` は project と参照する素材を 1 フォルダにまとめる（CI の成果物向け）。MCP サーバー（`openscreen mcp`）と、PR にデモ動画を付ける skill（openscreen-demo）もある
+- `pack` は project と参照する素材を 1 フォルダにまとめる（CI の成果物向け）。ただし `captions` を通した project はエディタの形式で保存され、`pack` はまだ読めない。JSON への書き足しも `captions` の前に済ませる（2026-12-31 に確認）。MCP サーバー（`openscreen mcp`）と、PR にデモ動画を付ける skill（openscreen-demo）もある
 
 ## この wiki への含意
 
@@ -54,7 +54,7 @@ sources:
 
 - **表現できるようになること**: 撮った画面録画（OpenScreen で撮っても、Playwright・OBS で撮っても）に、指定した時刻と位置への滑らかなズーム、背景と枠、カーソルの描き直しを、CLI だけで付けて書き出す。効く型: promo、embed
 - **機械**: ゲーミング PC の Windows（インストーラ版。Store 版は CLI に使えない）。Electron なので画面のあるセッションが要る（docs）
-- **入れるもの・費用**: OpenScreen v2.2.2（GitHub Releases の `Openscreen.Setup.2.2.2-x64.exe`）。費用 0、アカウント不要（README に記述なし）。MIT
+- **入れるもの・費用**: OpenScreen v2.5.0（2026-12-11。GitHub Releases の `Openscreen.Setup.2.5.0-x64.exe`。2026-12-31 に確認。11-09 の時点では v2.2.2。v3.0.0 は rc の段階）。費用 0、アカウント不要（README に記述なし）。MIT
 - **成熟度**: 引き継ぎ後 v2.x で活発（最終 push 2026-11-08）。project 形式と CLI は変わりうる、と作者が明記
 - **最小の手順（PowerShell）**:
   ```powershell

@@ -21,9 +21,9 @@ sources:
 
 ## 何の文献か
 
-- Graphviz: 公式サイトの License・Download・Output Formats・style 属性のページ、GitLab のリリース一覧。最新 16.1.1（2026-11-08）、その前 16.1.0（2026-09-04）。EPL-2.0
+- Graphviz: 公式サイトの License・Download・Output Formats・style 属性のページ、GitLab のリリース一覧。最新 16.1.3（2026-12-06）（2026-12-31 に確認。11-09 の時点では 16.1.1、2026-11-08）。EPL-2.0
 - d3-graphviz: Magnus Jacobsson の OSS の README。BSD-3-Clause、star 約 1,800、npm の最新 5.6.0（2024-08-18）、repo の最終 push 2025-02。Graphviz の WebAssembly 版（@hpcc-js/wasm。graphviz 部分の npm パッケージは Apache-2.0、1.30.0 が 2026-10-21）でレイアウトする
-- PlantUML: GitHub の README と公式サイトの command-line のページ。最新 v1.2026.9（2026-10-17）、star 約 1.3 万
+- PlantUML: GitHub の README と公式サイトの command-line のページ。最新 v1.2026.10（2026-11-11）（2026-12-31 に確認。11-09 の時点では v1.2026.9、2026-10-17）、star 約 1.3 万
 - いずれも作り手の一次資料
 
 ## 書いてあること
@@ -62,7 +62,7 @@ sources:
 
 - **増える表現**: ネットワーク・依存関係・木の図が、配置を保ったまま段ごとに現れる embed。d3-graphviz なら図が別の図へ形を変えて移る embed
 - **機械**: ゲーミング PC の WSL（Graphviz は apt）。Windows のインストーラでも可。Mac でも可
-- **入れるもの**: Graphviz（apt の版。最新は 16.1.1）。d3-graphviz を使うなら npm の `d3-graphviz@5.6.0`・`d3@7`。費用 0、アカウント不要。EPL-2.0（Graphviz）・BSD-3（d3-graphviz）
+- **入れるもの**: Graphviz（apt の版。最新は 16.1.3、2026-12-31 に確認）。d3-graphviz を使うなら npm の `d3-graphviz@5.6.0`・`d3@7`。費用 0、アカウント不要。EPL-2.0（Graphviz）・BSD-3（d3-graphviz）
 - **成熟度**: Graphviz は 2026-11 にもリリース、活発。d3-graphviz は 2024-08 で止まり気味
 - **最小の手順 A（Graphviz の invis で段階表示、WSL）**
   1. `sudo apt install graphviz fonts-noto-cjk`（ゲーミング PC で）、`dot -V`

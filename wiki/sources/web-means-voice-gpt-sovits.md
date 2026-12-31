@@ -48,7 +48,7 @@ sources:
 ### 導入（README）
 
 - テスト済み: Python 3.10〜3.12、PyTorch 2.5.1〜2.8、CUDA 11.8〜12.8、Apple silicon、CPU
-- Windows: 統合パッケージ（`GPT-SoVITS-v3lora-20250228.7z`）を解凍して `go-webui.bat`。**統合パッケージは 2025-02 の版**のままで、V5 は含まない
+- Windows: 統合パッケージ（`GPT-SoVITS-v3lora-20250228.7z`）を解凍して `go-webui.bat`。README のリンクは 2025-02 の版のままだが、配布元の Hugging Face（`lj1995/GPT-SoVITS-windows-package`）には **V5 の統合パッケージ**がある（`GPT-SoVITS-v5-20261005.7z` と RTX 50 系向けの `GPT-SoVITS-v5-20261005nvidia50x0.7z`、各約 11 GB、2026-10-31 に追加。2026-12-31 に確認）。conda で入れるなら Windows 用の `install.ps1`（`-Device CU128` など）もある
 - Linux（WSL を含むと推測）: `conda create -n GPTSoVits python=3.10` → `bash install.sh --device <CU126|CU128|ROCM|CPU> --source <HF|HF-Mirror|ModelScope> [--download-uvr5]`
 - macOS: 「Mac で GPU を使用して訓練されたモデルは、他のデバイスで訓練されたモデルと比較して著しく品質が低下するため、当面は CPU を使用して訓練することを強く推奨」
 - Docker イメージ `xxxxrt666/gpt-sovits` もある（「Docker イメージのリリースは比較的遅い」）
@@ -80,12 +80,12 @@ sources:
 ## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 西尾本人の声（または許諾を得た声）の日本語ナレーションをローカルで。型は talk・embed（流しっぱなしの embed のナレーションを本人の声にする）、promo の語り
-- **機械**: ゲーミング PC の WSL（`install.sh` が Linux 向け）。入れるもの: GPT-SoVITS main（V5 は `cuda_graph_accel_v5` ブランチ、README 指示）、conda の Python 3.10、`--device CU128`（RTX 5080 は CUDA 12.8 系が要ると推測）、事前学習の重み（V5 で約 1.6 GB＋共通部分）、日本語 ASR 用の Faster Whisper Large V3。費用 0、アカウント不要（HF から取得）。利用条件: MIT。GPU 要・VRAM の見込み: 推論は数 GB 程度（推測。公式の数値なし）、学習は不明
-- **成熟度**: star 約 64,500、最終 push 2026-10-31、V5 は 2026-10-05。更新は続いているが、タグ付きリリースは 2025-06 で止まっていて、Windows 統合パッケージも 2025-02 の版
+- **機械**: ゲーミング PC の WSL（`install.sh` が Linux 向け）。入れるもの: GPT-SoVITS main（V5 を含む。README は `cuda_graph_accel_v5` ブランチを指すが、main のほうが新しい）、conda の Python 3.10、`--device CU128`（RTX 5080 は CUDA 12.8 系が要ると推測）、事前学習の重み（V5 で約 1.6 GB＋共通部分）、日本語 ASR 用の Faster Whisper Large V3。費用 0、アカウント不要（HF から取得）。利用条件: MIT。GPU 要・VRAM の見込み: 推論は数 GB 程度（推測。公式の数値なし）、学習は不明
+- **成熟度**: star 約 64,500、最終 push 2026-10-31、V5 は 2026-10-05。更新は続いている（2026-12-31 に確認した最終 push は 2026-11-11）。タグ付きリリースは 2025-06 で止まっているが、Windows 統合パッケージは V5 の版が Hugging Face にある（上の「導入」）
 - **最小の手順**（WSL。README のコマンドを元に、ブランチ指定とディレクトリは推測）:
   ```bash
   mkdir -p ~/video-tools-trial && cd ~/video-tools-trial
-  git clone -b cuda_graph_accel_v5 https://github.com/RVC-Boss/GPT-SoVITS.git && cd GPT-SoVITS
+  git clone https://github.com/RVC-Boss/GPT-SoVITS.git && cd GPT-SoVITS   # V5 は main に入っている
   conda create -n GPTSoVits python=3.10 -y && conda activate GPTSoVits
   bash install.sh --device CU128 --source HF
   # V5 の重みを GPT_SoVITS/pretrained_models/gsv-v5-pretrained/ に置く（README の指示）
@@ -102,6 +102,6 @@ sources:
 ## Open Questions
 
 - RTX 5080 16GB での推論・学習の VRAM（公式に数値なし）
-- V5 が main に統合されたか（README は別ブランチを指すが、main の `api_v2.py` は `v5turbo`・`v5dev` に言及している）
+- （解決、2026-12-31）V5 は main に入っている。main には 2026-10-31 の「Sync 20261031 v5 code update」があり、`TTS.py` が `v5dev`・`v5turbo` を受け付ける。README が指す `cuda_graph_accel_v5` ブランチの最終 commit は 2026-10-08 で、main のほうが新しい
 - 日本語の品質の第三者評価（README の図は中国語のテストセット）
 - `userdict.csv` の列の書き方（アクセント型をどう書くか）は MeCab / pyopenjtalk の辞書形式を読んでいない

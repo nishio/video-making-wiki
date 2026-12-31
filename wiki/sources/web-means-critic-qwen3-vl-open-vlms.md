@@ -44,10 +44,10 @@ Hugging Face のモデルカード（README）とファイル一覧、llama.cpp 
 
 ### その他
 
-- **InternVL3.5**（OpenGVLab、Flash 版のカード更新 2025-09-28、Apache-2.0）: 1B〜241B と「Flash」版。カードの動画の例は decord で**一様に 32 区間**のコマを取って渡す（`num_segments=32`）
+- **InternVL3.5**（OpenGVLab、Flash 版のカード更新 2025-09-28、Apache-2.0）: 1B〜241B と「Flash」版。カードの動画の例は decord で**一様に 8 区間**のコマを取って渡す（呼び出しは `num_segments=8`。関数の既定値は 32）
 - **VideoLLaMA3-7B**（DAMO-NLP-SG、Apache-2.0、Qwen2.5-7B ベース）: 動画専用の系統。カードに VRAM の記述なし
 - **Qwen2-Audio-7B-Instruct**（Apache-2.0）: 音声のみ。「音声の分析: 音声とテキストの指示を与えて分析」。動画は入らない。音声の判定の実測は [[web-means-critic-omni-judge-audiojudge]]
-- **llama.cpp**: 最新 b12110（2026-11-04）。Windows 用のビルド済みバイナリが releases にある（asset の名前は今回確かめていない）
+- **llama.cpp**: 最新のビルドは b13852（2026-12-31 に確認。11-09 の時点では b12110（2026-11-04））。Windows の CUDA 用は `llama-b13852-bin-win-cuda-13.5-x64.zip`（12.4 版もある）と、CUDA の DLL の `cudart-llama-bin-win-cuda-13.5-x64.zip`
 
 ### 第三者の数字（SPOTLIGHT、arXiv 2511.18102、§6・Table 2）
 

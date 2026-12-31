@@ -93,7 +93,7 @@ sources:
 
 ### 2026-11-09 第 3 回サーベイから
 
-- **流しっぱなしの外の実例が見つかった**: 学会の Fast Forward（10〜30 秒、止まらない）。話し手が上に乗る版は録音したナレーションを禁止し（VIS 2015）、単独で流れる版はナレーションを必須にしている（VIS 2024）（[[web-embed-siggraph-ieeevis-chi-fast-forward]]）
+- **流しっぱなしの外の実例が見つかった**: 学会の Fast Forward（10〜30 秒、止まらない）。話し手が上に乗る版は録音したナレーションを禁止し（VIS 2015）、単独で流れる版はナレーションを入れるよう求め、字幕を必須にしている（VIS 2024）（[[web-embed-siggraph-ieeevis-chi-fast-forward]]）
 - **動画の声と話し手の分担**への最初の答え: 流す前に、何が映るかを一言で言う（Ladner、[[web-embed-ladner-sigaccess-chi-video-in-talks]]）。字幕や手話通訳を頼る人は一度に一つしか見られないので、動画の間に話すと、どちらかを捨てさせることになる
 - 講演の中に埋める動画に、サウンドトラックや宣伝臭いものは使うな（Anderson、要約のみ。[[web-embed-ted-anderson-yc-demo-day]]）。ただし Apple の基調講演は CM を流していた（[[web-embed-evangelist-2006-apple-keynote]]）
 - 展示の映像で実際に見られるのは、上映時間の半分未満（上映 2 分で 53 秒）。ナレーション無しのループが一番人を止めた。どこから見ても分かる作りが要る（[[web-embed-serrell-smithsonian-museum-video]]）

@@ -95,7 +95,7 @@ sources:
   - 台本の全字が入っているかを照合する。
 - **増える表現手段**:
   - 描く機械を選ばなくなる。Mac の Hiragino 頼みをやめる（[[exp-html-capture-pipeline]]）。
-  - 極太の明朝（Noto Serif CJK JP Black、Zen Old Mincho Black）が使える。[[exp-polis-magi-op]] のマティス-EB は個人契約の範囲でしか使えないので、その置き換えになる（[[web-means-font-morisawa-fonts-bizplus-mojimo]]）。
+  - 極太の明朝（Noto Serif CJK JP Black、Zen Old Mincho Black）が使える。[[exp-polis-magi-op]] のマティス-EB は、mojimo-EVA の許諾では個人のチャンネルに限られ、プロモーションビデオには使えないので、その置き換えになる（[[web-means-font-morisawa-fonts-bizplus-mojimo]]）。
 - **型**: any。3・4・6 の前提。
 - **機械・必要なもの**: ゲーミング PC の WSL と Mac。fonttools（uv で一時に）。費用 0、アカウント不要。
 - **手順（WSL）**。全文は [[web-means-font-sil-ofl-noto-zen-mincho]] と [[web-means-font-fontconfig-noto-cjk-linux]]。
@@ -139,7 +139,7 @@ sources:
   - 3 つの発表ソフトに共通して通る形は、H.264＋AAC の .mp4・1080p。ループを公式に書いているのは Keynote だけ（[[checks-and-finishing]] の仕様表）。
 - **機械・必要なもの**:
   - 描画: Mac の既存の canvas の方式（入れるもの無し）。
-  - 段階表示の図を道具で作るならゲーミング PC の WSL に `@mermaid-js/mermaid-cli`＋`puppeteer`（Mermaid の step、v12.3.0）か D2 v0.9.0（steps）。SVG なので撮影は `page.screenshot` で、`toDataURL` は使えない（[[web-means-diagram-mermaid]]、[[web-means-diagram-d2]]）。
+  - 段階表示の図を道具で作るならゲーミング PC の WSL に `@mermaid-js/mermaid-cli`＋`puppeteer`（Mermaid の step、v12.3.0）か D2 v0.12.1（steps。`animate-duration` で段の間を補間し、`.mp4` にも直接書き出せる。2026-12-31 に確認、動かしてはいない）。SVG から撮るなら撮影は `page.screenshot` で、`toDataURL` は使えない（[[web-means-diagram-mermaid]]、[[web-means-diagram-d2]]）。
   - データを動かすなら、既存の `renderFrame(f)` に `d3@7.9.2` の interpolate・ease を足すだけ（[[web-means-diagram-d3-transition-veltman]]）。
   - 費用 0、アカウント不要。
 - **手順**（Mac。既存の repo の src を写して使う）:
@@ -178,7 +178,7 @@ sources:
 - **機械・必要なもの**:
   - ゲーミング PC の WSL に `playwright@1.65.0` と Chromium（`npx playwright install --with-deps chromium`。sudo が要る）。
   - 日本語の画面なら日本語フォント（2）。
-  - 寄りを OpenScreen で作るならゲーミング PC の Windows に v2.2.2（MIT。Store 版は CLI に使えない）。
+  - 寄りを OpenScreen で作るならゲーミング PC の Windows に v2.5.0（2026-12-11。MIT。Store 版は CLI に使えない）。
   - 費用 0、アカウント不要。
 - **手順（WSL）**。`record.mjs` の全文は [[web-means-capture-playwright-screencast]]。
   ```bash
@@ -293,7 +293,7 @@ sources:
 - **増える表現手段**: 通しで見て聞く批評役。第 2 回の「モデルは聞けない・通しで見られない」への手当てになる（[[after-opus55]]）。
 - **型**: talk（主）、embed（音なし版で要旨を言い直させる）。
 - **機械・必要なもの**:
-  - (a) はゲーミング PC の WSL に `google-genai`。**要: API キー・費用**。1 分の動画で 1 回 1〜3 セント程度（担当の見積もり）。無料枠に入れた動画は人が読むことがあるので、未公開の作品は有料枠でだけ入れる（[[web-means-critic-gemini-video-understanding]]）。
+  - (a) はゲーミング PC の WSL に `google-genai`。**要: API キー・費用**。1 分の動画で 1 回 2〜5 セント程度（2027-01-01 からの価格での見積もり。それまでは 1〜3 セント）。無料枠に入れた動画は人が読むことがあるので、未公開の作品は有料枠でだけ入れる（[[web-means-critic-gemini-video-understanding]]）。
   - (b) はゲーミング PC の Windows に llama.cpp（CUDA 版）、Qwen3-VL-8B の Q8_0（8.71GB）と mmproj（1.16GB）。Apache-2.0、費用 0。GPU 要、VRAM 約 10GB（[[web-means-critic-qwen3-vl-open-vlms]]）。
 - **手順**:
   - (a) モデル `gemini-3.8-flash`、fps 2 で、「狙いを一文で」「分かりにくい箇所を MM:SS 付きで」と聞く。
@@ -403,7 +403,7 @@ sources:
 
 **様式**:
 - アニメ OP のような様式を借りるとき、どこまで写すか。作風はアイデアで保護されないが、特定の作品の創作的表現が直接感じ取れれば侵害になりうる（文化庁 2024、[[web-rights-bunkacho-ai-copyright-style]]）。
-- 書体のマティス-EB は、mojimo の個人契約の範囲だけで使える（[[web-means-font-morisawa-fonts-bizplus-mojimo]]）。
+- 書体のマティス-EB は、mojimo-EVA の個人契約の範囲だけで使え、プロモーションビデオ・コマーシャルは許諾の外（[[web-means-font-morisawa-fonts-bizplus-mojimo]]）。
 
 **名義**:
 - 個人と会社のどちらの名義で出すか。次のどれも、名義で使えるかが変わる。

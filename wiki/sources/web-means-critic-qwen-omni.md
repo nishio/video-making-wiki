@@ -37,7 +37,7 @@ sources:
 - `qwen3.8-omni-flash` はステレオと 4 チャンネルの FOA（空間音声）を `use_multichannel` で受け、空間の情報を保つと書く
 - 思考は既定で有効。思考のトークンは出力として課金
 - 「音声・動画の説明の品質は Qwen3.5-Omni のほうが強く、Qwen3-Omni-Flash は相対的に弱い」と書く
-- 無料枠: Qwen3.5-Omni と Qwen3-Omni はシンガポールだけで、qwen3.5-omni-plus に 100 万トークン（90 日）
+- 無料枠: Qwen3.8-Omni・Qwen3.5-Omni・Qwen3-Omni はどれもシンガポールだけ。`qwen3.8-omni-flash` にも 100 万トークン（90 日）が付く（2026-12-31 に確認。11-09 の時点の記録は、Qwen3.5-Omni と Qwen3-Omni がシンガポールだけで、qwen3.5-omni-plus に 100 万トークン（90 日））
 - OpenAI 互換（`base_url` を地域ごとの workspace の endpoint にし、`DASHSCOPE_API_KEY`）。動画は `{"type": "video_url", "video_url": {"url": ...}}`
 
 ### 公開モデル（Hugging Face）

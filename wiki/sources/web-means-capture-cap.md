@@ -32,7 +32,7 @@ sources:
 - Instant Mode は録りながらアップロードして停止と同時に共有リンク。Studio Mode は「Record locally, edit with Cap's full timeline and canvas tools」。「Nothing is uploaded just because you record or edit in Studio Mode」
 - **自動ズーム**: 「For Studio recordings that contain Cap's recorded cursor and click data, select Click to generate zoom segments to create zooms around recorded clicks」。「Automatic generation is not available when the project does not contain the required cursor metadata. Imported MP4s, for example, do not gain click data during import」
 - 手動ズームは 1x〜4.5x、焦点を指定。クリップごとに 0.25x〜8x の速度、クロスフェード。カメラがあるときは Scene トラック（Camera Only・Hide Camera・Split Screen・Floating）。マスク（Sensitive はぼかし・モザイク、Highlight は外を暗く）は「do not automatically follow a moving window」。テキストのトラック
-- 対応: Apple Silicon と Intel の Mac、64-bit Windows、64-bit Linux（.deb）（docs「Installation」）
+- 対応: Apple Silicon と Intel の Mac、64-bit Windows、64-bit Linux（.deb・.rpm・AppImage・Arch のパッケージ。2026-12-31 に確認。11-09 の時点の記録は .deb だけ）（docs「Installation」）
 
 ### CLI（apps/cli/README.md）
 
@@ -48,7 +48,7 @@ sources:
   cap export <path.cap> --output out.mp4 --json
   ```
 - skill（SKILL.md）は「A stopped recording is complete only when `recordingMetaExists` is `true`」と書き、アップロード・課金・削除などの変更の前に利用者の確認を取れ、と決めている
-- `cap project config get|set` で .cap プロジェクトを編集できる、とあるが、ズームの区間を CLI から足す方法は README には書かれていない
+- `cap project edit` で .cap プロジェクトを編集でき、**ズームの区間も CLI から足せる**。変更の JSON の `append.zoomSegments` に `{"start":1,"end":3,"amount":1.5,"mode":{"manual":{"x":0.65,"y":0.4}}}` のように書き、`--changes-json` と `--if-revision` で渡す（2026-12-31 に確認。11-09 の時点の README には `cap project config get|set` だけがあり、ズームの区間を足す方法は書かれていなかった）
 
 ### cap-demo skill（macOS のみ）
 
@@ -77,7 +77,7 @@ sources:
 
 - **表現できるようになること**: Windows の画面を CLI から録り、GUI でクリック位置のズーム・カメラの配置・マスク・文字を付けて書き出す。効く型: promo、talk（話し手のカメラ）、embed
 - **機械**: ゲーミング PC の Windows（CLI は PowerShell）。WSL からは Windows の実行ファイルを呼ぶ形になる（推測。`cap.exe` を WSL から直接呼べるかは未確認）
-- **入れるもの・費用・アカウント**: Cap Desktop（v0.6.2、cap.so/download の Windows .exe）＋ CLI（同じバイナリ）。**要: アカウント（サインインの手順が公式の流れに入っている）。商用目的なら要: 費用（年 $29 か $58）**。AGPLv3 は自分でビルドする場合の条件
+- **入れるもの・費用・アカウント**: Cap Desktop（最新は v0.7.1、2026-12-13。2026-12-31 に確認。11-09 の時点では v0.6.2。cap.so/download の Windows .exe）＋ CLI（同じバイナリ）。**要: アカウント（サインインの手順が公式の流れに入っている）。商用目的なら要: 費用（年 $29 か $58）**。AGPLv3 は自分でビルドする場合の条件
 - **成熟度**: 0.x 版（v0.5.7 2026-07 → v0.6.2 2026-10、ほぼ毎月）。デスクトップアプリは Rust と GPUI に書き直された（README の Repository Map）
 - **最小の手順（PowerShell）**:
   ```powershell
@@ -98,6 +98,6 @@ sources:
 ## Open Questions
 
 - Windows でクリック・カーソルのデータが録れるか（docs の自動ズームの記述は OS を限定していない。cap-demo は macOS のみ）
-- CLI から .cap にズーム区間を書く方法（`cap project config set` のキー）。`cap guide --json` を GPU を積んだ Windows のゲーミング PC で読むと分かるはず
+- CLI から足したズーム区間（`cap project edit` の `zoomSegments`。書き方は 2026-12-31 に README で確認）が、GPU を積んだ Windows のゲーミング PC で書き出しにそのまま出るか
 - サインインなしで Studio Mode のローカル録画・書き出しができるか
 - 個人の発信（西尾の作品の紹介）が「revenue-generating activities」に当たるか。Cap に問い合わせるか、OpenScreen を使うかは西尾が決める

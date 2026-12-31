@@ -24,7 +24,7 @@ sources:
 
 ## 何の文献か
 
-- OBS Studio の公式ナレッジベース（KB）とリリースノート。OBS は配信・録画の OSS（GPL-2.0、star 約 79,000）。最新は **33.0.1（2026-10-29）**。33.0 は browser source の CEF を 127 → 150 に上げ、プラグインの読み込みを作り直した（既存の第三者プラグインは 34.0 まで旧い場所からも読む）
+- OBS Studio の公式ナレッジベース（KB）とリリースノート。OBS は配信・録画の OSS（GPL-2.0、star 約 79,000）。最新は **33.1.0（2026-12-29）**（2026-12-31 に確認。11-09 の時点では 33.0.1（2026-10-29））。33.0.2 で、Hybrid MP4 が時間で分割されない不具合が直った。33.0 は browser source の CEF を 127 → 150 に上げ、プラグインの読み込みを作り直した（既存の第三者プラグインは 34.0 まで旧い場所からも読む）
 - obs-websocket のプロトコル文書（自動生成、5.x）。OBS 28 以降に内蔵
 - obs-websocket-js（MIT、v5.0.8）の README。Node から呼ぶ側の公式ではない（コミュニティ）ライブラリ
 - WSL のネットワークの Microsoft の docs（WSL から Windows 側のサーバーに繋ぐ方法）
@@ -75,7 +75,7 @@ sources:
 
 - **表現できるようになること**: Windows の画面・アプリ・実機のカメラを、台本のスクリプトから録画の開始・停止・章打ちをして撮る。効く型: promo（作品の実画面）、talk（画面＋話し手のカメラ）、embed（操作の流れ）
 - **機械**: ゲーミング PC の Windows（OBS）。台本のスクリプトは Windows 側の node か、WSL から（ホスト IP か mirrored モード）
-- **入れるもの**: OBS Studio 33.0.1（obsproject.com のインストーラ。winget の ID は未確認）、Node のライブラリ `obs-websocket-js@5.0.8`（Windows 側の作業フォルダに npm で）。費用 0、アカウント不要。GPL-2.0（使って撮るだけなら条件は撮った動画に及ばない、と読むのが普通だが、条文の該当箇所は読んでいない）。NVENC を使う（RTX 5080。GPU の負荷は小さいはず、VRAM の見込みは公式の記述なし）
+- **入れるもの**: OBS Studio 33.1.0（2026-12-31 に確認。11-09 の時点では 33.0.1。obsproject.com のインストーラ。winget の ID は未確認）、Node のライブラリ `obs-websocket-js@5.0.8`（Windows 側の作業フォルダに npm で）。費用 0、アカウント不要。GPL-2.0（使って撮るだけなら条件は撮った動画に及ばない、と読むのが普通だが、条文の該当箇所は読んでいない）。NVENC を使う（RTX 5080。GPU の負荷は小さいはず、VRAM の見込みは公式の記述なし）
 - **成熟度**: 33.0 が 2026-10、毎月の点リリース。WebSocket の 5.x は 2022 から同じ形
 - **最小の手順**:
   1. OBS を起動し、Settings → Output を Advanced、Recording の Format を **Hybrid MP4**、Encoder を NVIDIA NVENC H.264、Settings → Video を 1920×1080・60（または 30）fps。Profile 名 `demo`、Scene Collection 名 `demo`、シーン `screen`（Display Capture か Window Capture）を作る（GUI。一度だけ）

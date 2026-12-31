@@ -58,11 +58,11 @@ Mac 側の候補からの直し:
 4. **利用条件は名義と売上で変わる**。どの名義で出すかが、多くの道具の可否を決める。
    - Fish は年商 50 万ドルまで商用可。
    - Live2D は売上 1,000 万円が境。
-   - ElevenLabs の Free〜Pro は個人の利用に限る。
+   - ElevenLabs の Free〜Pro は個人の利用に限る。曲（Music）は、従業員 50 人以上の組織だと Enterprise だけ。
    - Cap は、雇い主の製品のデモも「商用」に入る。
-   - mojimo は本人のチャンネルだけ。
+   - mojimo-EVA は本人のチャンネルだけで、プロモーションビデオには使えない。
 5. **読みの直し方はエンジンで違う**。台本にアクセントまで書けるのは Google の yomigana だけ。AivisSpeech はモーラの pitch と長さを無視する（[[web-means-voice-voicevox-aivisspeech-user-dictionary]]）。
-6. **通しで見て聞ける批評役は、Gemini と Qwen-Omni の API だけ**。ただし、点数の批評は人と合わない（点の完全一致 26〜29%）。同期・停止・動きは拾えない。効くのは「1 回に 1 種類の誤りを時刻付きで」聞くこと（[[web-means-critic-videoscore]]、[[web-means-critic-video-bench-spotlight]]、[[web-means-critic-omni-judge-audiojudge]]）。
+6. **通しで見て聞ける批評役は、Gemini と Qwen-Omni の API だけ**（2026-12-31 に確認すると、OpenAI の GPT-6.3 Astra も加わっている）。ただし、点数の批評は人と合わない（点の完全一致 26〜29%）。同期・停止・動きは拾えない。効くのは「1 回に 1 種類の誤りを時刻付きで」聞くこと（[[web-means-critic-videoscore]]、[[web-means-critic-video-bench-spotlight]]、[[web-means-critic-omni-judge-audiojudge]]）。
 
 ### 検査と仕上げ（[[checks-and-finishing]]）
 
@@ -74,7 +74,7 @@ Mac 側の候補からの直し:
 
 ### 型ごとの穴
 
-1. **embed（流しっぱなし）の外の実例は、学会の Fast Forward**。話し手が上に乗る版は録音したナレーションを禁止し、単独で流れる版はナレーションを必須にしている。声の分担は「流す前に、何が映るかを一言」（[[web-embed-siggraph-ieeevis-chi-fast-forward]]、[[web-embed-ladner-sigaccess-chi-video-in-talks]]）。
+1. **embed（流しっぱなし）の外の実例は、学会の Fast Forward**。話し手が上に乗る版は録音したナレーションを禁止し、単独で流れる版はナレーションを入れるよう求め、字幕を必須にしている。声の分担は「流す前に、何が映るかを一言」（[[web-embed-siggraph-ieeevis-chi-fast-forward]]、[[web-embed-ladner-sigaccess-chi-video-in-talks]]）。
 2. 展示の映像は、上映時間の半分未満しか見られない。どこから見ても分かる作りが要る（[[web-embed-serrell-smithsonian-museum-video]]）。
 3. **画面の無い作品の promo（video abstract）**: 閲覧には少し効くが、引用への効果は割れている。理解を上げたのは主に台本の平易さ（[[web-nonscreen-zong-bonnevie-bredbenner-video-abstract-studies]]）。一番近い型は Cell の Figure360（[[web-nonscreen-cell-iop-nejm-video-abstract-guides]]）。
 
@@ -95,7 +95,7 @@ Mac 側の候補からの直し:
 | 「楽曲は実用的なローカルモデルが無い」（[[exp-gaming-pc-tts-and-singing]]、2026-09-04） | ACE-Step 1.5（2026-02、MIT） | 経験の側が古い。exp 側に Updates |
 | 「Suno は有料でも自らを author と称する」（同） | 2026-09-03 版の規約に当たる条文が無い | 古い版を読んだ可能性。両方残す |
 | 「包括契約は作曲の権利だけ」（[[exp-forest-misc-video-notes]]、[[exp-polis-magi-op]]） | 公式は「作詞・作曲」 | 書き方の違い。原盤は別、は一致 |
-| マティス-EB を使った（[[exp-polis-magi-op]]） | mojimo は個人契約・本人のチャンネルだけ | 会社の発信物に使えない。OFL の 900 の明朝で置き換えられる |
+| マティス-EB を使った（[[exp-polis-magi-op]]） | mojimo-EVA は個人契約・本人のチャンネルだけで、プロモーションビデオ・コマーシャルは許諾の外 | 会社の発信物にも、promo にも使えない。OFL の 900 の明朝で置き換えられる |
 | 英語版の `gpt-4o-mini-tts`（[[exp-democracy-river-video]]） | 2027-01-06 に終了 | 作り直すときは API から変わる |
 | THINKLET はナレーション入りで流しっぱなし（[[exp-thinklet-reading-demo-video]]） | VIS 2015: 話し手が上に乗るなら録音ナレーションは禁止 | 話し手が黙っていたなら矛盾しない（未確認） |
 | talk は完全静止を既定（[[exp-qualia-video]]） | Figure360「2 秒以上画面が変わらない間を作らない」 | 単独の動画と、話し手が隣にいる動画の違い。両方残す |
@@ -142,3 +142,4 @@ Mac 側の候補からの直し:
 - 2026-12-31: 第 3 回の 83 ページは 10 の担当が書いたもので、まとめ役が確かめたのは、リンク・「着手の仕方」の節の有無・主要な手順だけ。数値は原典と突き合わせていない。直後に解説動画の台本の 15 の主張を原典で確かめると、14 件は言い方を直す判定になり、wiki の 11 ページに直しが要った（[[explainer-script-factcheck-2026-11]]）。公開物に使う数値は、このページでなく原典を開いて確かめる
 - 2026-12-31（原典との照合）: 第 3 回のうち、規則と上限値を扱う 26 ページ（権利 8、検査と仕様 18）を原典と照合し、違いのあった所を直した。Meta の AI ラベルと X の収益化のヘルプは本文を開けなかった。11-09 の後に原典の方が変わったもの（Meta のラベル、X の容量、道具の版など）が多い。残りの 57 ページは照合していない。公開の直前には、もう一度原典を開く
 - 2026-12-31（道具の価格・版・規約）: `web-means-voice-*` 9 ページと `web-means-sound-*` 5 ページの引用・金額・版を、いまの原典の本文に機械で当てた。声の 4 ページを直した（[[web-means-voice-elevenlabs-google-openai-voice-clone-consent]]、[[web-means-voice-voicevox-aivisspeech-user-dictionary]]、[[web-means-voice-google-azure-openai-elevenlabs-tts]]、[[web-means-voice-coeiroink-terms]]）。音のページと残りの声のページは、引用がほぼそのまま残っていた。Pixabay・Udio・Stable Audio の規約は本文を開けなかった。言い換えて書いた文は、この方法では確かめられない。収録・図・編集の道具のページにも同じ照合を掛け、価格の変わった 2 つ（DaVinci Resolve Studio は $295、FocuSee の買い切りは $299.99）を直した。こちらは、見つからなかった引用の全部は追っていない
+- 2026-12-31（残りのページの照合）: まだ照合していなかった第 3・4 回の 70 ページを原典と突き合わせ、違いのあった所を直した。ほとんどは、11-09 の後に原典の方が変わったもの。判断に効くのは、MuseTalk の重みの商用利用に HDTF の確認が要ること、SupoClip が非商用のライセンスになったこと、mojimo-EVA が promo に使えないこと、ElevenLabs Music の人数の上限、OpenAI の GPT-6.3 Astra に動画と音声が入ること、D2 が mp4 を直接書き出せること。Pixabay・Udio・Stable Audio の規約、Adobe のヘルプ、Vizard の金額、Spicer 2014 と Türkay の論文は本文を開けず、確かめていない。論文は主な数字だけを見た。道具は動かしていない

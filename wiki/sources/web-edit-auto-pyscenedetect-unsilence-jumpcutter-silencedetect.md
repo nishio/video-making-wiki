@@ -29,6 +29,7 @@ sources:
 - 「Video Cut Detection and Analysis Tool」。**映像の切り替わり（カット・フェード）を見つける**道具で、音は見ない（README）
 - CLI: `scenedetect -i video.mp4 split-video`（「Split input video on each fast cut using ffmpeg」）、`save-images`（各場面のコマを保存）、`list-scenes`（CSV）。検出器は `detect-content`（速いカット）、`detect-adaptive`（カメラの速い動きに強い二段。**指定しなければこれが既定**）、`detect-threshold`（フェードイン・アウト）（scenedetect.com/cli）
 - 例の出力: `goldeneye-Scenes.csv` と `goldeneye-Scene-001-01.jpg` のような各場面の始め・中・終わりのコマ（cli）
+- 最新は v0.7.4（2026-12-05。2026-12-31 に確認）。`save-images` が場面の最後のコマに次の場面の最初のコマを取る不具合が直ったので、入れるなら 0.7.4 以降。以下は 11-09 の時点の最新
 - v0.7.3（2026-11-08）: `save-images -i 2s --max-images 10` で場面の長さに応じた枚数、`save-edl` の NTSC での時刻のずれ、OTIO の尺、可変フレームレートの最後の場面、などの修正（リリースノート）。EDL・OTIO の書き出しがある
 - 入れ方: `pip install --upgrade scenedetect`、GUI のない機械なら `scenedetect-headless`（opencv-python-headless に依存）。Python 3.10 以上。分割には ffmpeg か mkvmerge。Windows のインストーラ・ポータブル ZIP、全部入りの Docker イメージ `ghcr.io/breakthrough/pyscenedetect` もある（download、README）
 - BSD 3-Clause
@@ -64,7 +65,7 @@ sources:
 
 - **表現できるようになること**: 録画のどこで画面が替わり、どこが黙っているかの一覧（CSV・記録）を、見る前に作る。場面ごとの分割ファイル。効く型: talk（講演・LT の録画の下見）、promo（素材選び）
 - **機械**: ゲーミング PC の WSL。GPU 不要
-- **入れるもの・費用**: PySceneDetect 0.7.3（`scenedetect-headless`）。ffmpeg は既にある。費用 0、アカウント不要。BSD-3 / LGPL・GPL（ffmpeg の構成による）
+- **入れるもの・費用**: PySceneDetect 0.7.4（`scenedetect-headless`。2026-12-31 に確認。11-09 の時点では 0.7.3）。ffmpeg は既にある。費用 0、アカウント不要。BSD-3 / LGPL・GPL（ffmpeg の構成による）
 - **成熟度**: PySceneDetect は活発（前日にリリース）。unsilence・jumpcutter は止まっているので入れない
 - **最小の手順（WSL）**:
   ```bash

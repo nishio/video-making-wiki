@@ -23,7 +23,7 @@ sources:
 ## 何の文献か
 
 - D3（ISC、star 約 11.4 万、v7.9.2 が 2026-11-03）の公式ドキュメント（d3js.org の元の Markdown、d3/d3 repo の docs/）。d3-transition・d3-timer の章を読んだ
-- Noah Veltman（所属は README に書かれていない）の GitHub repo `veltman/gifs` の README「Animation Tests」。データのアニメを GIF・動画にする手法を比べた実務の覚え書き。実験の数値は「Web Worker＋canvas で 1 秒のアニメに 5〜10 秒」くらい。日付は repo から取れず、例が d3 3.5.10（npm 公開 2015-11-30）を読み込むので 2015-12 以降の文書
+- Noah Veltman（所属は README に書かれていない）の GitHub repo `veltman/gifs` の README「Animation Tests」。データのアニメを GIF・動画にする手法を比べた実務の覚え書き。実験の数値は「Web Worker＋canvas で 1 秒のアニメに 5〜10 秒」くらい。repo は 2015-12-14 に作られ、最終 push は 2016-09-13（GitHub の API）なので、2015〜2016 年の文書
 - timesnap の README（[[web-timesnap-timecut-hyperframes-webcodecs]] で既に読んだもの）は「Noah Veltman の講演（d3-unconf）に着想を得た」と書く
 
 ## 書いてあること

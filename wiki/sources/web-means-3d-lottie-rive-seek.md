@@ -36,19 +36,19 @@ AE のエクスプレッション、Lottie の対応機能、Rive の概要、�
 | パッケージ | 最新版（日付） | license | 動き |
 |---|---|---|---|
 | `lottie-web`（airbnb） | 5.13.0（2025-05-21） | MIT | GitHub の最終 push 2025-09-01。star 32,380、open issue 862 |
-| `@lottiefiles/dotlottie-web`（LottieFiles） | 0.82.1（2026-11-02） | MIT | 0.x のまま頻繁に更新 |
-| `@rive-app/canvas`・`@rive-app/webgl2`（Rive） | 2.49.4（2026-11-05） | MIT | 頻繁に更新 |
+| `@lottiefiles/dotlottie-web`（LottieFiles） | 0.86.0（2026-12-28。11-09 の時点では 0.82.1〈2026-11-02〉） | MIT | 0.x のまま頻繁に更新 |
+| `@rive-app/canvas`・`@rive-app/webgl2`（Rive） | `canvas` は 2.61.0（2026-12-17。2026-12-31 に確認。11-09 の時点では両方 2.49.4〈2026-11-05〉） | MIT | 頻繁に更新 |
 | `@remotion/lottie`・`@remotion/rive` | 4.0.541（2026-11-05） | Remotion License（「SEE LICENSE IN LICENSE.md」） | — |
 
 ### Lottie を止める
 
 - **lottie-web**: `loadAnimation({autoplay: false, renderer: 'svg' | 'canvas', ...})` で読み、`goToAndStop(frame, true)`（第 2 引数 `true` でフレーム番号として解釈）。Remotion の `Lottie.tsx` は読み込み完了時に「**Lottie の初期化のバグを避けるため 2 回 seek する**」（`goToAndStop(frame - 1)` の直後に `goToAndStop(frame)`）とコメント付きで書いている。既定の描画は `svg`。
 - **dotlottie-web**（`.lottie` ＝ ZIP にまとめた Lottie と素材、および `.json`）: `setFrame(frame)` は「指定のフレームへ seek して描く。自前のスクラブや正確なフレーム位置に有用」。`setUseFrameInterpolation(false)` で「補間せず、フレームごとの正確な絵」。`totalFrames` を持つ。Node.js 18 以上でも動く isomorphic なライブラリと書く。
-- **dotlottie-web の落とし穴**: 「プレイヤーの WASM エンジン（圧縮で約 500KB）は最初のプレイヤーを作るときに **CDN から取得する**」。CDN の URL は版に固定されている。オフラインや決定論が要るなら `setWasmUrl()` で自前の場所を指す（README）。
+- **dotlottie-web の落とし穴**: 「プレイヤーの WASM エンジン（圧縮で約 500KB）は最初のプレイヤーを作るときに **CDN から取得する**」。CDN の URL は版に固定されている。オフラインや決定論が要るなら `setWasmUrl()` で自前の場所を指す（README）。今の README は、場所を明示すると CDN への逃げ道が切れて誤ったパスは `loadError` になる、SIMD 対応のブラウザは既定で別ファイル `dotlottie-player.simd.wasm` を使う、と書く（2026-12-31 に確認）。撮影では、どちらの wasm を使うかも固定する（推測）。
 
 ### Rive を止める
 
-- rive-wasm の高水準 API の `scrub(animationNames, value)` は「名前付きのアニメの時刻を設定する。value は再生位置を跳ばす先の浮動小数」。対象は **線形のアニメ（timeline）**。
+- rive-wasm の高水準 API の `scrub(animationNames, value)` は「名前付きのアニメの時刻を設定する。value は再生位置を跳ばす先の浮動小数」。対象は **線形のアニメ（timeline）**で、value は秒。**`scrub()` 自体が @deprecated になり、将来のメジャー版で削除される**（2026-12-31 に確認。代わりに状態機械を使えと書く）。使うなら版を固定する。
 - **状態機械（state machine）は `advance(time)`（「与えた時間だけ進める」）しかなく、任意の時刻へ跳ぶ API は見当たらない**。状態機械を決定論的に撮るなら、`reset()` してから固定の刻みで最初から進める必要がある（推測。rive.ts のメソッド一覧から）。
 - さらに、`animations` 引数（名前付きアニメの再生）と複数の状態機械の同時再生には **@deprecated**:「状態機械を再生するには `stateMachine` を使え。名前付きアニメでの再生開始は**将来のメジャー版で削除**される」。scrub しやすい側（線形アニメ）が縮小方向にある。
 - Remotion の `<RemotionRiveCanvas>` は `animation`（名前か番号）を受け取り、Remotion の時刻に同期させる。状態機械を指定する prop は docs に無い。
@@ -63,7 +63,7 @@ AE のエクスプレッション、Lottie の対応機能、Rive の概要、�
 
 - **西尾の canvas 方式に入れるなら dotlottie-web か Rive の canvas 版**: どちらも canvas に描くので、[[exp-html-capture-pipeline]] の `canvas.toDataURL` の撮り方がそのまま使える（推測。dotlottie-web は自前の canvas、lottie-web は `renderer: 'canvas'` を選べば canvas）。lottie-web の既定の `svg` は DOM なので、撮るには `page.screenshot` が要る（[[web-means-3d-gsap-svg-seek]]）。
 - **素材の入手経路が増える**: Lottie は LottieFiles の素材集、Rive は Rive Editor・CLI。どちらも AE を持たない西尾にとって「手で詰めた動きの部品」を持ち込む入口（[[web-after-effects-lottie-rive]] の「手作業系とコード系の分け方」）。素材集の利用条件は読んでいない（means-sound-font・rights の担当の範囲）。
-- **embed（流しっぱなし）との相性**: Rive の強みの状態機械（クリックやホバーで分岐）は、流しっぱなしの動画には使い道が薄く、しかも止めて撮りにくい。動画に使うなら線形アニメだけで作る。
+- **embed（流しっぱなし）との相性**: Rive の強みの状態機械（クリックやホバーで分岐）は、流しっぱなしの動画には使い道が薄く、しかも止めて撮りにくい。動画に使うなら線形アニメだけで作る。ただし `scrub()` は削除が予告されている（2026-12-31 に確認）ので、ランタイムの版を固定する。
 - 費用: Rive の無料プランで書き出した .riv はスプラッシュ画面が出る、と料金表が書く。動画の頭にスプラッシュが入るかは試していない。
 
 ## 着手の仕方（未検証。ゲーミング PC で確かめる）

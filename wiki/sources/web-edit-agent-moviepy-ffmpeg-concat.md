@@ -48,7 +48,7 @@ sources:
 - `inpoint`: 「This directive works best with intra frame codecs, because for non-intra frame ones you will usually get extra packets before the actual In point and the decoded content will most likely contain frames before In point too」
 - `outpoint`: 排他的（その時刻以降のパケットは出さない）。非イントラのコーデックでは「additional packets ... after Out point」が出ることがある
 - つまり、H.264 の画面収録を `-c copy` のまま concat demuxer の inpoint/outpoint で切ると、**キーフレームの位置に引きずられて指定より前後のコマが入る**と公式が書いている。正確に切るには再エンコードが要る（docs の記述からの帰結）
-- 版: 9.0.2「Lei」（2026-09-18、9 系の最新）、8.1.3（2026-09-21）、7.1.5（2026-06-20）
+- 版: 最新の安定版は 9.1「Gauss」（2026-11-20）。ほかに 9.0.3（2026-11-28）、8.1.4（2026-11-30）、7.1.6（2026-12-01）（2026-12-31 に確認。11-09 の時点では 9.0.2「Lei」、8.1.3、7.1.5）
 
 ### エージェント向けの道具の「切り貼りの決まり」（食い違っている）
 

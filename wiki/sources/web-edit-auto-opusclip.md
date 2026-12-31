@@ -47,11 +47,11 @@ sources:
 
 ### 編集で任せられること（公式の機能の記述）
 
-- **Speech Cleanup**（speech-cleanup）:「detects 90%+ of fillers and pauses — you see exactly what gets removed before anything is deleted. You're in control, not the AI.」。フィラー（um・uh・you know・どもり）、間（既定 0.5 秒、スライダーで変更）、**言い直し（Remove Bad Takes:「retakes, restarts, self-corrections, and phrase repetitions」）**を検出し、文字起こしの上で示して、人が選んでから消す。「Nothing gets cut without your approval」。90% の根拠は書かれていない
+- **Speech Cleanup**（speech-cleanup）:「detects pauses, filler words, and bad takes such as false starts and repeated lines」（2026-12-31 に確認。11-09 の時点にあった「detects 90%+ of fillers and pauses」の数字は、いまの記事には無い）。フィラー（um・uh・you know・どもり）、間（既定 0.5 秒、スライダーで変更）、**言い直し（Remove Bad Takes:「retakes, restarts, self-corrections, and phrase repetitions」）**を検出し、文字起こしの上で示して、人が選んでから消す。「Nothing gets cut without your approval」。90% の根拠は書かれていない
 - リフレーム（9:16・1:1・16:9、被写体の追跡）、アニメーション字幕、AI B-roll、Viral Hook、モーショングラフィックス、吹き替え、音声の強調（価格表の機能一覧）
 - **自分の SRT を上げられる**（upload-own-srt）:「your SRT file will be used for us to generate captions instead of the transcript we normally create」。標準の SRT の書式の検査（番号の連番、`HH:MM:SS,MS`）がある
 - **Premiere への書き出し（Pro）**（import-to-adobe-premiere）: 元の動画、`.xml`（字幕・リフレーム・B-roll 入り）、`.srt` の 3 つ。OpusClip の字幕は「exported as overlays and cannot be edited in Premiere Pro」なので、Premiere で字幕を直すなら `.srt` を読む。前後を延ばせる余白は、各区間で前後 30 秒（中の区間は 10 秒）。複数の切り抜きの一括書き出しはできない
-- API・MCP もある（Business は API、Pro は「Limited API Access」、価格表）
+- API・MCP もある（Pro に「MCP server and API access」、Business は「API & custom integrations」。2026-12-31 に価格表で確認。11-09 の時点では Pro は「Limited API Access」）
 
 ### 日本語の対応
 

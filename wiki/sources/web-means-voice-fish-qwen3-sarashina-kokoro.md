@@ -55,7 +55,7 @@ sources:
 
 ### Qwen3-TTS（README）
 
-- 2026-01-22 公開。0.6B / 1.7B。種類: `CustomVoice`（9 つの既定の声＋指示文で話し方を変える）、`VoiceDesign`（1.7B、自然文で声を設計）、`Base`（「3-second rapid voice clone」、微調整の元）
+- 2026-01-22 公開。0.6B / 1.7B。種類: `CustomVoice`（9 つの既定の声。**指示文で話し方を変えられるのは 1.7B だけ**で、README のモデル表では 0.6B の「Instruction Control」欄が空）、`VoiceDesign`（1.7B、自然文で声を設計）、`Base`（「3-second rapid voice clone」、微調整の元）
 - 「We recommend using each speaker's native language for the best quality」。日本語なら `Ono_Anna`
 - 導入: `pip install -U qwen-tts`（Python 3.12 の新しい環境を推奨）、FlashAttention 2 は任意。複製は `ref_audio` と `ref_text` を渡す。`x_vector_only_mode=True` なら書き起こし不要だが質が落ちうる
 
@@ -72,7 +72,7 @@ sources:
 
 ### CosyVoice
 
-- リポジトリは QwenAudio/CosyVoice に移った（Apache-2.0、最終 push 2026-05-25。GitHub API）。README は読んでいない
+- リポジトリは QwenAudio/CosyVoice に移った（Apache-2.0、最終 push は 2026-12-11。2026-12-31 に確認。11-09 の時点では 2026-05-25）。README の現行は Fun-CosyVoice 3.0（0.5B）で、日本語を含む 9 言語に対応と書く
 
 ## この wiki への含意
 
@@ -86,8 +86,8 @@ sources:
 ## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 自然文の指示で話し方を変える日本語ナレーション（Qwen3-TTS CustomVoice）、3 秒参照の声の複製（Qwen3-TTS Base）。型は talk・embed、promo の語り
-- **機械**: ゲーミング PC の WSL。入れるもの: `qwen-tts`（PyPI）と `Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice` の重み。費用 0、アカウント不要、Apache-2.0。GPU 要・VRAM の見込み: 0.6B なら数 GB（推測。公式の数値なし）
-- **成熟度**: 2026-01-22 公開、HF の更新は 2026-01-23 が最後。リポジトリの更新状況は GitHub API の制限で確かめられなかった
+- **機械**: ゲーミング PC の WSL。入れるもの: `qwen-tts`（PyPI）と `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice` の重み（0.6B は指示文での制御に対応しない。既定の声で読ませるだけなら 0.6B でもよい）。費用 0、アカウント不要、Apache-2.0。GPU 要・VRAM の見込み: 0.6B なら数 GB（推測。公式の数値なし）
+- **成熟度**: 2026-01-22 公開、HF の更新は 2026-01-23 が最後。GitHub の最終 push は 2026-03-17 で、9 か月以上更新が無い（2026-12-31 に確認）
 - **最小の手順**（WSL。README のコマンドを元に、仮想環境は uv で推測。関数名・引数は README の例から）:
   ```bash
   mkdir -p ~/video-tools-trial/qwen3tts && cd ~/video-tools-trial/qwen3tts
@@ -98,7 +98,7 @@ sources:
   # README の generate_custom_voice の例（中国語）を日本語に置き換えた。attn_implementation は省略（FlashAttention 2 を入れない場合。推測）
   import torch, soundfile as sf
   from qwen_tts import Qwen3TTSModel
-  m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", device_map="cuda:0", dtype=torch.bfloat16)
+  m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", device_map="cuda:0", dtype=torch.bfloat16)
   print(m.get_supported_speakers(), m.get_supported_languages())
   wavs, sr = m.generate_custom_voice(text="空の吹き出しに、あとから文字を入れます。", language="Japanese", speaker="Ono_Anna")
   sf.write("ja_test.wav", wavs[0], sr)

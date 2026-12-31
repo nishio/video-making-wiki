@@ -22,14 +22,14 @@ sources:
 
 ## 何の文献か
 
-Mermaid（MIT、star 約 9.1 万）の公式ドキュメント（flowchart の構文ページ、develop ブランチの md）、GitHub のリリースノート、step アニメの実装コミット（692d22a、2026-10-18）、mermaid-cli（MIT、star 約 5,200）の README・package.json・既知の問題のページ。いずれも作り手の一次資料。npm の最新は mermaid 12.3.0（2026-11-03）、mermaid-cli 12.2.0（2026-11-02）。
+Mermaid（MIT、star 約 9.1 万）の公式ドキュメント（flowchart の構文ページ、develop ブランチの md）、GitHub のリリースノート、step アニメの実装コミット（692d22a、2026-10-18）、mermaid-cli（MIT、star 約 5,200）の README・package.json・既知の問題のページ。いずれも作り手の一次資料。npm の最新は mermaid 13.0.0（2026-12-16）、mermaid-cli 12.2.0（2026-11-02）（2026-12-31 に確認。11-09 の時点では mermaid 12.3.0、2026-11-03）。v13 は全面的な書き直しで、mermaid-cli はまだ v12 系（依存 `^12.2.0`）を使う。step アニメは v13 にもある（diagram-flowchart の CHANGELOG 13.0.0）。
 
 ## 書いてあること
 
 ### mermaid-cli（mmdc）
 
 - 「mermaid の定義ファイルを入力に SVG/PNG/PDF を出す CLI」。`npm install -g @mermaid-js/mermaid-cli`、`mmdc -i input.mmd -o output.svg`、背景透過は `-b transparent`、PNG の大きさは `--size`（README）
-- `--cssFile` で CSS を差し込める（Mermaid の `themeCSS` に渡る）。README に「カスタム CSS で SVG をアニメにする」例がある
+- `--cssFile` で CSS を差し込める（Mermaid の `themeCSS` に渡る）。README に「カスタム CSS で SVG をアニメにする」例がある。ただし Mermaid v13（2026-12-16）は `themeCSS` を廃止したので、この方法は v12 系を使う mermaid-cli 12.2.0 までの話（2026-12-31 に確認）
 - Docker イメージ（`minlag/mermaid-cli`）と Node API（`run()`、semver の対象外）もある
 - package.json: 依存 `mermaid ^12.2.0`、peer に `puppeteer ^25.0.0`、`engines.node >=22.13.0`。つまり内部で headless Chrome を使って描く
 - Linux で root のまま動かすと Chrome が sandbox で起動しない。`{"args": ["--no-sandbox"]}` を書いた設定ファイルを `mmdc -p puppeteer-config.json` で渡す（docs/linux-sandbox-issue.md。ただし「まず root で動かさないこと」と書く）
@@ -53,8 +53,8 @@ Mermaid（MIT、star 約 9.1 万）の公式ドキュメント（flowchart の�
 
 - **増える表現**: システムや手順の流れ図で、点が順に辺を走り、走っている辺が太くなる 30〜60 秒の mp4（embed 向き）。テキスト 10 行ほどで図が変わるので、Claude Code に図ごと書かせやすい
 - **機械**: ゲーミング PC の WSL（Node は ~/.local/bin）。Windows 側でも可。Mac でも可
-- **入れるもの**: `@mermaid-js/mermaid-cli`（12.2.0。依存の範囲 `^12.2.0` から、新しく入れれば mermaid 12.3.0 が入るはず＝推測。`npm ls mermaid` で確かめる）、puppeteer が持ってくる Chrome。費用 0、アカウント不要、MIT
-- **成熟度**: リリースが頻繁（mermaid 12.3.0 が 2026-11-03、mermaid-cli 12.2.0 が 2026-11-02）。step 機能は出て 1 週間で、仕様が変わりうる
+- **入れるもの**: `@mermaid-js/mermaid-cli`（12.2.0。依存の範囲 `^12.2.0` から、新しく入れれば v12 系の最新の mermaid 12.4.1（2026-12-01）が入り、13.0.0 は入らないはず＝推測。`npm ls mermaid` で確かめる。2026-12-31 に確認、11-09 の時点では 12.3.0）、puppeteer が持ってくる Chrome。費用 0、アカウント不要、MIT
+- **成熟度**: リリースが頻繁（mermaid 12.3.0 が 2026-11-03、mermaid-cli 12.2.0 が 2026-11-02）。2026-12-16 に全面書き直しの 13.0.0 が出た（2026-12-31 に確認）。step 機能は 12.3.0 で入ったばかりで、v13 では実装が別になっているので、版を固定して使う
 - **最小の手順**（WSL）
   1. `mkdir -p ~/video-tools-trial/mermaid && cd $_ && npm init -y && npm i @mermaid-js/mermaid-cli puppeteer`
   2. `flow.mmd` に構文ページの例を書く（`Client e1@--> API` … `e1@{ step: 1 }` …、先頭の `config:` に `flowchart: { stepDuration: 1, stepNumbers: true }`）。ラベルは日本語で

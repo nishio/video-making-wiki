@@ -74,6 +74,6 @@ sources:
 
 ### 2026-11-09 動画編集を AI にさせる方法のサーベイから（[[ai-editing]]）
 
-- 撮った素材の編集を AI にさせる道具は [[ai-editing]] に別の表で並べた。日本語の素材に使えるか（公式の記述）: Premiere ○、Resolve Studio ○（拡張言語パック）、Vrew ○、Descript ×（ラテン文字の言語だけ）、Final Cut Pro ×（米国英語だけ）、OpusClip は BETA
+- 撮った素材の編集を AI にさせる道具は [[ai-editing]] に別の表で並べた。日本語の素材に使えるか（公式の記述）: Premiere ○、Resolve Studio ○（拡張言語パック）、Vrew ○、Descript ×（ラテン文字の言語だけ）、Final Cut Pro は未確認（13.0 で 23 言語が加わった。それまでは米国英語だけ）、OpusClip は BETA
 - CapCut の規約（2026-04-15 版）は送った素材を non-confidential とし、日本は sponsored content の節が外れていない（[[web-edit-text-capcut-desktop-editpilot-terms]]）
 - Remotion は OTIO に書き出す skill を公式に出している（描いた部分は透明の動画に焼いて上に置く、[[web-edit-agent-opentimelineio-edl-fcpxml]]）

@@ -1,6 +1,6 @@
 ---
 type: source
-summary: Mac の Final Cut Pro（12.x、2026）と、日本語・韓国語の利用者が多い文字起こし編集ソフト Vrew（VoyagerX、4.8.2）の公式ページ。Final Cut Pro は文字起こしで編集する機能を持たず、AI は自動キャプション・Transcript Search・Visual Search・Auto Mask・Edit Detection・自動リフレームなどで、文字の機能（Generate Captions、Transcript Search、Visual Search）は「U.S. English only」。Vrew は字幕の自動生成、読みながらのカット編集、無音の短縮、原稿の読み込みによる字幕化を日本語のサイトで掲げ、「創作物を AI 学習に使わない」と明記する。Vrew の料金と利用規約は JS で描画され本文を読めなかった
+summary: Mac の Final Cut Pro（12.x、2026）と、日本語・韓国語の利用者が多い文字起こし編集ソフト Vrew（VoyagerX、4.8.2）の公式ページ。Final Cut Pro は文字起こしで編集する機能を持たず、AI は自動キャプション・Transcript Search・Visual Search・Auto Mask・Edit Detection・自動リフレームなどで、文字の機能（Generate Captions、Transcript Search、Visual Search）は 11-09 の時点で「U.S. English only」だったが、**13.0（2026-11-18）で字幕の生成と文字起こしの検索に 23 言語が加わった**（2026-12-31 に確認。日本語が入るかは、読めた公式ページでは確かめられていない）。Vrew は字幕の自動生成、読みながらのカット編集、無音の短縮、原稿の読み込みによる字幕化を日本語のサイトで掲げ、「創作物を AI 学習に使わない」と明記する。Vrew の料金と利用規約は JS で描画され本文を読めなかった
 video_types: [talk, promo]
 url: https://www.apple.com/final-cut-pro/
 author: Apple（製品ページ・リリースノート・Apple Creator Studio）、VoyagerX, Inc.（Vrew のサイト・データ保護のページ）
@@ -34,6 +34,7 @@ sources:
 | 12.0（2026-01-28） | **Transcript Search**（話した語・句を完全一致か自然文で探す）、**Visual Search**（物・動作を自然文で探す）、Beat Detection | Apple シリコン。製品ページの注記で「Available only in U.S. English」 |
 | 12.3（2026-06-30） | **Generate Captions**（字幕の生成と見た目の調整）、Auto Mask、Match Color、**Edit Detection**（書き出し済みの動画のショットの切れ目を見つけて分割） | Generate Captions は「available in U.S. English only」 |
 | 12.4（2026-09-29） | Final Cut Camera の Cinematic mode の焦点の編集 | macOS 27 |
+| 13.0（2026-11-18。最新は 13.0.1、2026-12-14。2026-12-31 に確認） | **Generate Captions と文字起こしの検索が新たに 23 言語に対応**、字幕の既定が SRT に、FCPXML 1.15。Creator Studio 版だけに MotionVFX・Content Hub・画像の生成 | 言語の一覧はリリースノートに無く、日本語が入るかは未確認。製品ページの注記は Transcript Search を「Available only in U.S. English」のまま載せていて、食い違う |
 
 - 製品ページはほかに、Object Tracker、Enhance Light and Color（機械学習）、Smooth Slo-Mo、「Automatically reframe a clip」（縦横比に合わせた自動リフレーム）を挙げる。iPad 版には Montage Maker（「automatically selects the best visual highlights from your footage and cuts them to the beat of any song」）がある
 - **文字起こしを編集すると映像が切れる機能、フィラー・無音の自動削除、会話で編集させるエージェントは、製品ページにもリリースノートにも無い**
@@ -47,7 +48,7 @@ sources:
 ## 書いてあること — Vrew
 
 - 掲げる機能（公式サイト日本語版）: 「音声認識機能による**字幕の自動生成**」、「繰り返して再生しなくても早くて簡単なカット編集」（「言い間違えた部分はどこだっけ？」を「目で読みながら編集」）、「テキストエディタのような画面」、**「無音部分を短縮」**（「動画の合間の無音を探して、クリック一回で削除できます」）、**「原稿を読み込み」**（「テキストデータを入れると、自動認識して動画の字幕にできます」）、PDF から字幕とナレーション付きの動画、100 か国語以上の翻訳字幕、テキストから動画の自動生成、AI 音声（「5ヶ国語、約200+種」）、長い配信を短い動画に・Shorts の切り抜き
-- 対応 OS: 「VrewはMac、Windows、Ubuntuでお使いになれます」。最新版 4.8.2
+- 対応 OS: 「VrewはMac、Windows、Ubuntuでお使いになれます」。最新版 5.1.2（2026-12-31 に確認。11-09 の時点では 4.8.2）
 - 素材: 画像・ビデオ・BGM・効果音・フォントについて「商用目的の動画にも著作権を心配せずに安心してご利用になれます」と書く（素材ごとの条件は読んでいない）
 - **データ保護のページ**: 「お客様のクリエイティブコンテンツをAI学習に利用することは決してありません」、「Vrewにアップロードされた動画・音声・画像などのコンテンツは ... 厳密に機密扱いし、お客様から明示的な許可をいただかない限り、ファイルにアクセスすることはありません」、ISO/IEC 27001:2022 と 27701:2019 の認証（SGS）。トップページにも「ユーザーの創作物がAIモデルの学習に使用されることは決してありません」
 - 「アップロードされた」とあるので、音声分析はクラウドに送る方式と読める（推測。処理の場所を明記した記述は読めた範囲に無い）
@@ -55,7 +56,7 @@ sources:
 
 ## この wiki への含意
 
-- **Final Cut Pro は「AI に編集させる」道具としては弱い**（2026-11 時点の公式の機能一覧による）。文字で切る編集が無く、文字の AI 機能は米国英語だけ。西尾の Mac で日本語の素材を AI に切らせる目的なら、Premiere（[[web-edit-text-adobe-premiere-text-based-editing-ai-assistant]]）か DaVinci Resolve Studio（[[web-edit-text-davinci-resolve-intelliscript-studio]]）の方が公式の記述に合う
+- **Final Cut Pro は「AI に編集させる」道具としては弱い**（2026-11 時点の公式の機能一覧による）。文字で切る編集が無く、文字の AI 機能は米国英語だけだった（2026-12-31 に確認: 13.0 で字幕の生成と文字起こしの検索に 23 言語が加わった。日本語が入るかは未確認。文字で切る編集は 13.0 のリリースノートにも無い）。西尾の Mac で日本語の素材を AI に切らせる目的なら、Premiere（[[web-edit-text-adobe-premiere-text-based-editing-ai-assistant]]）か DaVinci Resolve Studio（[[web-edit-text-davinci-resolve-intelliscript-studio]]）の方が公式の記述に合う
 - Edit Detection（書き出し済みの動画をショットごとに分ける）は、既存の動画を素材に戻す用途に効く。ffmpeg の scene 検出（[[web-check-spec-ffmpeg-contact-sheet-select-tile-drawtext]]）を GUI でやる位置
 - **Vrew は日本語の素材でそのまま試せる文字起こし編集の候補**。日本語サイトが一次資料で、「原稿を読み込み」は台本を正にした字幕づくり（[[exp-sutra-sync-subtitles]]、[[web-check-subs-qwen3-forcedaligner-mfa-reazonspeech]]）と同じ向きの機能。ただし規約・料金を読めていないので、商用・業務の素材に使えるかは未確認
 - Vrew の「無音部分を短縮」は、[[exp-thinklet-reading-demo-video]] の判断（待ちを削らず説明に変える）とは逆向きの操作。デモの待ちを自動で詰めると、[[web-promo2-gemini-nikola-staged-demos]] の「時間と因果を偽らない」に触れうる。どこを詰めるかは人が決める

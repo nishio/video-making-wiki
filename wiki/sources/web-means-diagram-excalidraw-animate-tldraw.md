@@ -28,7 +28,7 @@ sources:
 
 - excalidraw-animate: Daishi Kato（個人）の OSS。README とソース（`src/animate.ts`・`src/export.ts`・`src/Toolbar.tsx`）を読んだ。MIT、GitHub の star 約 2,100（2026-11-09 の API 値）、2020-05 作成、最終 push 2026-10-22。npm の最新は 0.7.2（2026-04-24）で、依存は `@excalidraw/excalidraw` 0.18.1
 - Excalidraw: 公式 repo の CHANGELOG と PR #8530。MIT。最新リリース v0.18.1（2026-04-21）、star 約 13.5 万
-- tldraw: tldraw, Inc. の SDK。LICENSE.md と tldraw.dev の docs（License・License key・Animation・Ticks・Image export）を読んだ。最新 v5.6.0（2026-10-28）、star 約 5.1 万。ライセンスは OSS ではない（下）
+- tldraw: tldraw, Inc. の SDK。LICENSE.md と tldraw.dev の docs（License・License key・Animation・Ticks・Image export）を読んだ。最新 v5.7.0（2026-12-02）（2026-12-31 に確認。11-09 の時点では v5.6.0、2026-10-28）、star 約 5.1 万。ライセンスは OSS ではない（下）
 - いずれも作り手の一次資料。動画の書き出しを試した記録・速度の数字は無い
 
 ## 書いてあること
@@ -52,7 +52,7 @@ sources:
 
 - v0.18.0（2025-03-11）の Highlights に「Font for Chinese, Japanese and Korean (#8530)」「Font subsetting for SVG export」。PR #8530 は手書き風の Excalifont の fallback として `Xiaolai-Regular` を入れ、CJK 以外の字形を除き、ハングルの字間を詰めたなどと書く
 - CHANGELOG の Unreleased（2026-10-18、#12347）に**破壊的変更**: `exportToCanvas`・`exportToBlob`・`exportToSvg` は `exportScene({ type, data, config })` 一つに置き換わる。0.18.1 では旧 API のまま
-- Excalidraw MCP（excalidraw/excalidraw-mcp、v0.3.2 2026-02-09）は「手描きの Excalidraw の図を、視点のカメラ操作付きでストリームする」MCP Apps のサーバ。チャットの中で描く道具で、動画の書き出しは README に無い。GitHub の API ではライセンスが判定できなかった（未確認）
+- Excalidraw MCP（excalidraw/excalidraw-mcp、v0.3.2 2026-02-09）は「手描きの Excalidraw の図を、視点のカメラ操作付きでストリームする」MCP Apps のサーバ。チャットの中で描く道具で、動画の書き出しは README に無い。ライセンスは README の License 節に MIT とある（GitHub の API では判定されない。repo に LICENSE ファイルは見当たらない）
 
 ### tldraw
 

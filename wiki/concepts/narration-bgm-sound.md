@@ -81,6 +81,6 @@ sources:
   - 使った素材は URL と取得日を台帳に残す（[[web-means-sound-ace-step-yue2-diffrhythm]]、[[web-means-sound-soundeffect-lab-maoudamashii-opentracks]]、[[web-means-sound-suno-udio-elevenlabs-music-terms]]）
 - 読みの直し方はエンジンで違う。VOICEVOX は辞書と AquesTalk 風記法、AivisSpeech は辞書だけ（モーラの pitch と長さは無視される）、Google は SSML の yomigana でアクセントまで書ける（[[web-means-voice-voicevox-aivisspeech-user-dictionary]]、[[web-means-voice-google-azure-openai-elevenlabs-tts]]）
 - OpenAI の `gpt-4o-mini-tts` は 2027-01-06 に終了する（[[exp-democracy-river-video]] の英語版が使ったもの）
-- 単独で流れる研究の動画は「ナレーションあり・音楽なし」が規範（IOP は CC の音楽も禁止）。講演に埋める動画にはサウンドトラックを付けない（[[web-nonscreen-cell-iop-nejm-video-abstract-guides]]、[[web-embed-ted-anderson-yc-demo-day]]）
+- 単独で流れる研究の動画は、IOP が「ナレーションあり・音楽なし」を必須にしている（CC の音楽も禁止）。VIS 2024 も近いが、Cell の Figure360 は文字だけの語りも認めていて、出版社に共通の規範ではない。講演に埋める動画にはサウンドトラックを付けない（[[web-nonscreen-cell-iop-nejm-video-abstract-guides]]、[[web-embed-ted-anderson-yc-demo-day]]）
 - 比べて選ぶ前に、ラウドネスを揃える。評価役（モデル）は 6dB 大きい音を良いと判定し、理由の文にはそれを書かない（[[web-means-critic-omni-judge-audiojudge]]）
 - 話す速さの研究の数値は [[web-check-ja-speech-rate-mora]]

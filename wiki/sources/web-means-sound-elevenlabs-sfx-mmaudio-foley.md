@@ -28,7 +28,7 @@ sources:
 
 | 手段 | 入力 | 尺 | ライセンス（生成物の商用） | VRAM（公式） | 最新 |
 |---|---|---|---|---|---|
-| ElevenLabs Sound Effects（API・Web） | 文 | 0.1〜30 秒、ループ可 | 有料プランは商用可、Free は非商用（ToS 2026-10-09） | — | `eleven_text_to_sound_v3`（v2 は 2027-03-01 に廃止予定） |
+| ElevenLabs Sound Effects（API・Web） | 文 | 0.1〜30 秒、ループ可 | 有料プランは商用可、Free は非商用（ToS 2026-10-09） | — | `eleven_text_to_sound_v3`（v2 は 2027-03-01 に廃止予定。**API の既定はまだ v2** なので `model_id` を明示する） |
 | Stable Audio Open 1.0 / Small | 文 | 47 秒／11 秒 | Community License（年商 100 万ドル未満は登録で商用可） | 未記載 | — |
 | TangoFlux | 文 | 1〜30 秒 | 「non-commercial, research-only」、Stability AI Community License 等にも従う | 未記載 | ICLR 2026 採択（2026-01-28） |
 | AudioLDM 2 | 文 | 指定 | 重み CC BY-NC-SA 4.0（HF モデルカード） | 未記載（mps で約 20GB の RAM） | — |
@@ -42,14 +42,14 @@ sources:
 - 出力: 「MP3 for all effects; WAV at 48 kHz for non-looping effects」
 - SFX v3 は「follows prompts that contain several instructions more closely ... less likely to clip on high-frequency sounds such as chimes and whistles」と書く。「Results vary by prompt, so compare both models on your own prompts」
 - ドラムループ・ベースライン・旋律の素材も作れるが、曲は Music API を使えと書く
-- 料金（pricing ページ）: Free 月 1 万 credits、Starter $5/月で 3 万 credits と「Commercial License」。30 秒の効果音は 1,200 credits（尺を指定した場合）なので、Starter で月約 25 本（担当の計算）
+- 料金（pricing ページ）: Free 月 1 万 credits、Starter は月払い $6（年払いなら月 $5）で 3 万 credits と「Commercial License」。30 秒の効果音は 1,200 credits（尺を指定した場合）なので、Starter で月約 25 本（担当の計算）
 
 ### 公開モデル
 
 - Stable Audio Open のモデルカードは「better at generating sound effects and field recordings than music」と書く。学習データは CC0・CC BY・CC Sampling+ の Freesound と FMA（詳細は [[web-means-sound-ace-step-yue2-diffrhythm]]）
 - TangoFlux の README: 「created for non-commercial, research-only purposes under the UK data copyright exemption」
 - MMAudio: 映像を入れて同期した音を付ける。「inference only takes around 6GB of GPU memory (in 16-bit mode)」「The default output (and training) duration is 8 seconds. ... a large deviation from the training duration may result in a lower quality」。`python demo.py --duration=8 --video=<path> --prompt "..."`。学習データに AudioSet・VGGSound など（権利の整理されていない YouTube 由来を含む）。重みは CC BY-NC 4.0
-- HunyuanVideo-Foley: 映像から効果音。ライセンス冒頭「THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA」。日本は Territory に含まれる。出力を他のモデルの学習に使うことは「Model Derivatives」に当たる条項がある
+- HunyuanVideo-Foley: 映像から効果音。ライセンス冒頭「THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA」。日本は Territory に含まれる。ただし 5(c) は **Output（生成した音）を Territory の外で使う・配布する・表示することも禁じる**ので、EU・英国・韓国からも見られる YouTube や Web での公開は条文に触れうる（公開の動画がこれに当たるかの解釈は未確認）。出力を他の AI モデルの改良に使うことは 5(b) で禁止
 
 ## この wiki への含意
 
@@ -63,7 +63,7 @@ sources:
 - **何が表現できるようになるか**: 画面の出来事に合わせた実在の物音（1〜10 秒）と、継ぎ目の無い環境音のループ。効く型: talk・embed（控えめな SE）、promo（impact・whoosh の質感）
 - **機械と入れるもの**:
   - 案 A（手元、商用は条件付き）: ゲーミング PC の WSL に Stable Audio Open 1.0（diffusers の `StableAudioPipeline`）。GPU 要・VRAM の見込み 8GB 前後（推測。1B パラメータを fp16 で、公式の記述は無い）。要: Hugging Face アカウントとモデルのゲートへの同意（西尾が決める）。商用なら Stability AI への登録
-  - 案 B（API）: ElevenLabs Sound Effects。要: アカウント・API キー・費用（Starter $5/月以上で商用）
+  - 案 B（API）: ElevenLabs Sound Effects。要: アカウント・API キー・費用（Starter 以上で商用。月払い $6、年払いなら月 $5）
 - **成熟度**: Stable Audio Open 1.0 は 2024 公開で更新は少ないが diffusers に取り込み済み。ElevenLabs は v3 が現行
 - **最小の手順（案 A、WSL、モデルカードの diffusers の例より）**:
   ```bash

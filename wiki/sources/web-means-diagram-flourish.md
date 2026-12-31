@@ -26,8 +26,8 @@ Flourish（データ可視化の SaaS。料金ページの FAQ は「Flourish �
 |---|---|---|---|
 | Free | 登録して無料 | **無し** | 公開・埋め込みは「attribution 付き」 |
 | Presenter | Canva Business／Enterprise に含まれる | Image（PNG・JPEG・SVG） | Canva と PowerPoint の中では表示しない |
-| Publisher | 見積もり（talk to us） | Image、HTML | 外さない |
-| Enterprise | 見積もり | Image、HTML、**Video** | 外さない |
+| Publisher | 見積もり（talk to us） | Image、HTML | Web サイトへの埋め込みでも外せる |
+| Enterprise | 見積もり | Image、HTML、**Video** | 外せる（Publisher の内容を全部含む） |
 
 - 比較表の行の説明は「Download as PNG, JPEG, SVG, or HTML to host or share anywhere」で、Video は Enterprise の列にだけある
 - Free の内容: 「プロジェクト無制限（stories を含む）」「テンプレート全部」「公開前のプロジェクトとデータは非公開」「公開と埋め込みは attribution 付き」
@@ -45,7 +45,7 @@ Flourish（データ可視化の SaaS。料金ページの FAQ は「Flourish �
 - 7c「公開・ダウンロード・埋め込みのときの Flourish のクレジット」: 公開すると公開 URL ができ、「Flourish と他の利用者がどんな理由でも改変・利用できる」公開ページに埋め込まれる。プランが公開の制御を含むならその設定が効く
 - 埋め込みには、埋め込みコードが入れる Flourish のクレジットとリンクを含め、「取り除いたり隠したり、小さく・目立たなく装飾し直したりしてはならない」（Flourish Business Customers の同じ組織内の埋め込みを除く）
 - 「プランが別に定めない限り、または Flourish Business Customer でない限り、**Flourish で作った内容を含む画像・動画・GIF を作ったら、Flourish のクレジットが厳格に必要**。必ず見える文字（"Created with flourish.studio" か同等）を含め、Web や SNS で共有するときは https://flourish.studio へのリンクも含める」
-- 利用者の内容について、Flourish に「サービスの提供のため」と「他者と共有したプロジェクト・テンプレートに含まれる範囲で」表示・保存などの非独占・取消不能の許諾を与える
+- 利用者の内容について、Flourish に「サービスの提供のため」と「他者と共有したプロジェクト・テンプレートに含まれる範囲で」、**Flourish の宣伝（marketing and promotional purposes）のためにも**、表示・保存などの非独占・取消不能の許諾を与える
 - Free User は「アクティブなアカウントがある間」サービスを使える。ダウンロードしたプロジェクトは、アカウントが無くなっても「改変しない形で」公開してよい
 
 ## この wiki への含意

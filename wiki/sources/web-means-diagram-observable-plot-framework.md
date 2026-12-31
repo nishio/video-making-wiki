@@ -56,7 +56,7 @@ Observable, Inc. の OSS。Plot（ISC、star 約 5,400、v0.6.19 が 2026-11-05�
 - **増える表現**: 年ごとに点が動く散布図、累積していく折れ線、並びが変わる棒グラフなどの 30〜60 秒の embed。Plot の既定の見た目のまま使える
 - **機械**: ゲーミング PC の WSL か Windows（既存の capture.mjs が動く側）。Mac でも可
 - **入れるもの**: `@observablehq/plot@0.6.19`・`d3@7`（ISC）、既存の puppeteer-core・ffmpeg。日本語は Noto Sans JP の web フォントをページで読む。費用 0、アカウント不要
-- **成熟度**: Plot は 0.x だが毎月のようにリリース。アニメの機能は「計画中」のまま
+- **成熟度**: Plot は 0.x で、リリースは間が空く（0.6.17 が 2025-02-14、次の 0.6.18・0.6.19 が 2026-11。2026-12-31 の時点でも最新は 0.6.19）。アニメの機能は「計画中」のまま
 - **最小の手順**（WSL）
   1. `mkdir -p ~/video-tools-trial/plot && cd $_ && npm i @observablehq/plot@0.6.19 d3@7 puppeteer-core`
   2. `index.html` で `node_modules/d3/dist/d3.min.js` と `node_modules/@observablehq/plot/dist/plot.umd.min.js` を `<script>` で読む（UMD の配布物の名前は推測。`ls node_modules/@observablehq/plot/dist` で確かめる）

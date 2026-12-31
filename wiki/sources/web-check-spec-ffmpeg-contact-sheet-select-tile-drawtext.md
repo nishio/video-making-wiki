@@ -4,10 +4,10 @@ summary: ffmpeg だけで動画のコンタクトシート（コマの一覧画�
 video_types: [any]
 url: https://ffmpeg.org/ffmpeg-filters.html
 author: FFmpeg project
-published: unknown（git master から生成。2026-11-09 取得。最新安定版は 9.0.2、2026-09-18）
+published: unknown（git master から生成。2026-11-09 取得。最新安定版は 9.1、2026-11-20。2026-12-31 に確認。11-09 の時点では 9.0.2、2026-09-18）
 retrieved: 2026-11-09
 sources:
-  - https://ffmpeg.org/ffmpeg-filters.html （20.17 select・aselect、11.259 tile、11.76 drawtext、11.258 thumbnail、11.227 scdet の節を読んだ）
+  - https://ffmpeg.org/ffmpeg-filters.html （20.17 select・aselect、11.259 tile、11.76 drawtext、11.258 thumbnail、11.227 scdet の節を読んだ。節番号は版で動き、2026-12-31 の文書では tile 11.261、drawtext 11.77、thumbnail 11.260、scdet 11.229。探すときはフィルタ名で）
 ---
 
 # ffmpeg でコンタクトシートを作る（select・tile・drawtext・thumbnail・scdet）

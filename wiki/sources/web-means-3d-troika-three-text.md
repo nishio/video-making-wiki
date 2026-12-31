@@ -18,7 +18,7 @@ sources:
 
 ## 何の文献か
 
-- `troika-three-text` の README（作者の説明）。npm の最新 **0.53.1（2026-11-02）**、MIT。
+- `troika-three-text` の README（作者の説明）。npm の最新 **0.54.0（2026-11-25）**、MIT（2026-12-31 に確認。11-09 の時点では 0.53.1〈2026-11-02〉）。
 - three.js の `TextGeometry`・`FontLoader`・`TTFLoader` のソース（dev ブランチ、JSDoc）。three は r187（[[web-means-3d-threejs-headless-webgl]]）。
 - どちらも日本語を名指しした記述は無い。日本語に当てはめた所は推測として書く。
 

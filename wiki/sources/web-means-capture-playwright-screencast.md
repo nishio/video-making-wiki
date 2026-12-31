@@ -20,7 +20,7 @@ sources:
 
 ## 何の文献か
 
-- **Playwright の公式ドキュメントの原稿とリリースノート**（microsoft/playwright の main、2026-11-09 取得）。道具の作者による説明で、画質などの測定は無い。最新リリースは v1.65.0（2026-11-05）。Python 版は v1.64.1（2026-10-22）。main の docs には未リリースの v1.66 の項目も混ざっているので、版を確かめて使う
+- **Playwright の公式ドキュメントの原稿とリリースノート**（microsoft/playwright の main、2026-11-09 取得）。道具の作者による説明で、画質などの測定は無い。最新リリースは v1.66.1（2026-12-18）、Python 版も 1.66.1（2026-12-31 に確認。11-09 の時点では v1.65.0（2026-11-05）と Python 版 v1.64.1（2026-10-22）で、v1.66 は未リリースだった）。main の docs には未リリースの項目が混ざることがあるので、版を確かめて使う
 - **GitHub Issue #1374**: 録画やスクリーンショットにマウスの位置を出してほしい、という 2020-03-13 からの要望。利用者のコメントと、2026-07-16 の開発者（yury-s）の回答を読んだ
 - **shot-scraper の docs/video.md**: Playwright を包む CLI（Simon Willison）。`video` コマンドは 1.10（2026-06-30）で入った。既存ページ [[web-promo2-vhs-shot-scraper-demos-as-code]] はスクリーンショットの撮り直しまでで、動画は扱っていない
 - **screenstudio-alt の ARCHITECTURE.md**: 個人の OSS。recordVideo を使わない理由を書いている（比較のため 1 段落だけ使う）
@@ -45,7 +45,7 @@ sources:
 ### フレームレートと符号化（v1.64）
 
 - `fps` を recordVideo・`TestOptions.video`・`Screencast.start` に追加。**既定は 25**。「Higher frame rates make animations and scrolling smoother at the cost of more CPU spent on encoding ... The video can only contain as many distinct frames as the browser produces; Firefox and WebKit currently capture up to 25 frames per second」（class-screencast.md）
-- 「Videos are encoded with VP9 instead of VP8, which takes less CPU and produces smaller files」。出力は WebM（release-notes v1.64）
+- 「Videos are encoded with VP9 instead of VP8, which takes less CPU and produces smaller files」。出力は WebM（release-notes v1.64）。v1.66 からは、`page.screencast.start` の `path` を `.mp4` で終えると AV1 の MP4 で録れる（Chromium だけ。`quality` は効かない。2026-12-31 に確認）
 
 ### 実時間の録画であること（screenstudio-alt の記述）
 

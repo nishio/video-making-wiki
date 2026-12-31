@@ -17,7 +17,7 @@ sources:
 
 ## 何の文献か
 
-- **ffmpeg の公式文書**（ffmpeg-filters、ffmpeg）。2026-11-09 に ffmpeg.org から取った版（最新のリリースは 9.0.2）。仕様の説明で、画質の評価は無い
+- **ffmpeg の公式文書**（ffmpeg-filters、ffmpeg）。2026-11-09 に ffmpeg.org から取った版（最新のリリースは 9.1。2026-12-31 に確認。11-09 の時点では 9.0.2）。仕様の説明で、画質の評価は無い
 - **FFmpeg Trac #4298**: 利用者（slhck）の不具合報告と開発者のコメント（2015〜）。状態は open、「Reproduced by developer: yes」
 - **screenstudio-alt**: 個人の OSS（MIT、star 11）。Screen Studio の効果を CLI で再現する Claude Code の skill。README は Screen Studio との比較表を載せるが、比較の測定は自分の道具の側だけ。「macOS-only, end to end」と自分で書いている
 

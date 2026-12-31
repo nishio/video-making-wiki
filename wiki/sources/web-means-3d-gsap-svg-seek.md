@@ -34,7 +34,7 @@ sources:
 - **API**: GSAP の公式 docs（v3）の Timeline・globalTimeline・exportRoot・ticker の頁。
 - **撮る側の決まり**: Remotion の `@remotion/gsap`（v4.0.517、npm の公開 2026-08-25）の docs と、HyperFrames の「Animate with GSAP」ガイド。どちらも道具の作り手の docs で、効果の測定ではない。
 - **SVG・CSS の標準 API**: MDN（mdn/content の原稿）。
-- 版は 2026-11-09 時点の npm による: `gsap` latest **3.15.1（2026-11-04）**、beta タグに **4.0.0-beta.3（2026-11-05）**。3.13.0 が 2025-04-30（無償化の日）。GitHub の greensock/GSAP は star 30,325・最終 push 2026-11-04（GitHub API）。GitHub の Releases は使われていない。v4 beta の中身は読んでいない。
+- 版は 2026-11-09 時点の npm による: `gsap` latest **3.15.1（2026-11-04）**、beta タグに **4.0.0-beta.6（2026-12-11）**（2026-12-31 に確認。11-09 の時点では 4.0.0-beta.3。latest は 3.15.1 のまま）。beta.6 の LICENSE.md も同じ Standard "No Charge" License を指す。3.13.0 が 2025-04-30（無償化の日）。GitHub の greensock/GSAP は star 30,325・最終 push 2026-11-04（GitHub API）。GitHub の Releases は使われていない。v4 beta の中身は読んでいない。
 
 ## 書いてあること
 

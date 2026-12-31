@@ -66,7 +66,7 @@ sources:
 
 ### 2026-11-09 第 3 回サーベイから
 
-- 「モデルは聞けない・通しで見られない」は、Claude については 2026-11 の docs でもそのまま正しい（動画の入力が無く、API に音声の入力も無い）。Gemini と Qwen-Omni の API なら、映像と音を通しで見せられる（[[web-means-critic-gemini-video-understanding]]、[[web-means-critic-openai-claude-vision-docs]]）
+- 「モデルは聞けない・通しで見られない」は、Claude については 2026-11 の docs でもそのまま正しい（動画の入力が無く、API に音声の入力も無い）。Gemini と Qwen-Omni の API なら、映像と音を通しで見せられる。OpenAI も GPT-6.3 Astra で動画と音声が入るようになった（2026-12-31 に確認）（[[web-means-critic-gemini-video-understanding]]、[[web-means-critic-openai-claude-vision-docs]]）
 - ただし、点数を付けさせる批評は人と合わない（点の完全一致 26〜29%）。同期・停止・動きの評価は、研究上まだ届いていない。hculap の「全項目 8 点以上まで回す」ループには裏付けが無い（[[web-means-critic-videoscore]]、[[web-means-critic-video-bench-spotlight]]）
 - Open Questions の「コマだけから要旨を言い直させる批評が Gyazo のような問題を拾えるか」には、Paper2Video の「モデルの小テストと人の評価が逆になった」を足す（[[web-means-critic-edupanel-paper2video]]）。試す手順は [[ready-to-start-2026-11-10]] の 8
 

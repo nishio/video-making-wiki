@@ -89,7 +89,7 @@ sources:
 
 ## 費用・アカウント・利用条件
 
-- video-use: MIT。**要: ElevenLabs の API キー**（Scribe v2 は $0.22/時間、2026-11-09 の価格ページ）。ElevenLabs の基本の利用規約は Free の利用を非商用に限る（[[web-means-sound-suno-udio-elevenlabs-music-terms]]）。会社の素材を ElevenLabs に送るかは西尾が決める。STT の入力が学習に使われるかの条文は今回読んでいない
+- video-use: MIT。**要: ElevenLabs の API キー**（録音の書き起こしは Scribe v3・v2 とも $0.20/時間。2026-12-31 に確認。11-09 の時点の記録は Scribe v2 $0.22/時間。いまの公式の推奨は新しい Scribe v3 で、v2 は「previous」の扱い）。ElevenLabs の基本の利用規約は Free の利用を非商用に限る（[[web-means-sound-suno-udio-elevenlabs-music-terms]]）。会社の素材を ElevenLabs に送るかは西尾が決める。STT の入力が学習に使われるかの条文は今回読んでいない
 - video-editing-skill: MIT。文字起こしは既存の字幕・Groq/OpenAI の API（「Groq is about $0.04 per audio hour」）・ローカルの faster-whisper（「Free, private」）から選べる
 - Kapwing: skill は無料配布（ZIP）。Claude Code の API 費用は 1 本 $9.92（同社の見積もり）。Kapwing MCP は Kapwing のアカウントとプランのクレジット。素材を Kapwing に上げる。規約は未読
 - Claude Code の利用料（サブスクリプションか API）は別

@@ -30,7 +30,7 @@ sources:
 | 種類 | 何をする | 目安の長さ |
 |---|---|---|
 | Video abstract | 論文の要点・概念上の面白さ・裏付けを動画で | 5 分以下 |
-| **Figure360** | 図 1 枚をナレーションとアニメーションで分解する。論文の図の横に載る | **2 分以下** |
+| **Figure360** | 図 1 枚をアニメーションと、声か文字の語りで分解する。論文の図の横に載る | **2 分以下** |
 | Methods video | 言葉や静止画で書きにくい手技の一か所。スマートフォンで撮り、iMovie 程度で編集できる前提 | 1 分以下 |
 
 - video abstract: 「While it may be tempting to primarily film slides presenting the figures in your paper with narration explaining the data, the video is likely to be more engaging if you can mix up the presentation」。「It is generally effective to use schematics to communicate your findings clearly, minimizing the amount of raw data and figure panels」。小さい文字を入れるな。全部が Cell Press の YouTube チャンネルに載る
@@ -62,12 +62,12 @@ sources:
 ### NEJM の Quick Take（編集部が作る、Berger ら 2017 の抄録）
 
 - 2013 年から、選んだ原著論文の短い動画の要約を作り、NEJM.org と SNS で無料公開。「a collaborative in-house team, including editorial fellows for script writing, medical illustrators for graphics and production, and physician editors for review of accuracy, quality, and scope」。2016 年 12 月までに 96 本
-- 著者調査（95 人に送り 48 人回答）: 「very satisfied」75%、「very dissatisfied」17%。19% はもっと早く・多く関わりたかった。98% が「正確に要約し、引き込む形で示した」にやや〜強く同意。著者の使い道は、家族・友人への説明 50%、研究の宣伝 48%、同僚への説明 40%、**自分の研究の発表 31%**、教育 29%、患者への説明 27%
+- 著者調査（95 人に送り 48 人回答）: **制作での自分の役割**について「very satisfied」75%、「very dissatisfied」17%（動画の出来への満足度ではない）。19% はもっと早く・多く関わりたかった。98% が「正確に要約し、引き込む形で示した」にやや〜強く同意。著者の使い道は、家族・友人への説明 50%、研究の宣伝 48%、同僚への説明 40%、**自分の研究の発表 31%**、教育 29%、患者への説明 27%
 - 読者調査（411 人が回答、設問ごとに回答数が違う）: 84% が見たことがある。76% が「論文を読まずに新しい研究を知るため」、49% が「論文を読むか決めるため」に見た。見た後に論文を「ときどき」読む 54%、「半分くらい」23%
 - 抄録の著者は全員 NEJM の職員（作った側の調査）
 - 「約 2 分」は検索結果の二次の記述で、抄録には長さが書かれていない
 
-### Cell の CrossTalk ブログ（広報担当の実務の助言）
+### Cell の CrossTalk ブログ（広報担当 Caputo と、雑誌の編集者 Evans の実務の助言）
 
 - Caputo（2015）: Cell の video abstract は 2009-05-29 に始まり、Cell が 140 本、Cell Press 全体で 400 本超、チャンネルの総再生 90 万超（2015 年）。Cell は各号で少なくとも 1 本の論文の著者に video abstract を求める。最初に「誰に向けるか（分野の同業者／科学者全般／一般）」を決めよ。費用ゼロで作って 2,000 再生を「成功」と書き、数千ドルかけて 500 再生では落胆する、と期待の置き方を書く。一番見られた Cell の動画（5.9 万）は研究者二人が話すだけで、題のキーワードが効いた、と書く。折り紙で説明した動画は、それ自体がニュースになった
 - Evans（2018）: 話す顔を長く映さない、強い導入（論文名や著者名から始めない）、専門用語を除く、比喩と例、論文と違うキーワードのある題、話し手は「研究に興奮しているように聞こえる」人を。**Cell の動画は冒頭の画がプレイリストのサムネイルになる**ので、無地の背景の題や話している途中の顔で始めない
@@ -78,8 +78,8 @@ sources:
   1. **図にある要素だけを出し、新しい要素は強調（矢印・色の枠）だけ**——Mayer の coherence（[[web-mayer-multimedia-principles]]）と同じ向き
   2. **2 秒以上止まる間を作らない、ただし文字とアニメを追う時間は取る**——経験の「talk は完全静止を既定に」（[[exp-qualia-video]]）とは向きが違う。Figure360 は単独で流れる動画の決まりで、話し手がいない。流しっぱなしの embed は、話し手がいても止めない点で Figure360 に近い
   3. **読む時間の見込み（英語で 1 秒 4〜5 語）**。日本語の字幕の規則（1 秒 4 字、[[web-type-netflix-timed-text-style-guide]]）と単位が違う。英語の 4〜5 語/秒は、1 語 5 字の換算で 20〜25 字/秒・240〜300 語/分で、Netflix の大人向け英語字幕の上限（20 字/秒、同ページ）と同じか速い。図とアニメを追いながら読む見込みとしては速い側。日本語の embed で文字を出すなら字幕側の規則（1 秒 4 字）を使う（推論）
-- **声の扱いは出版社で揃っている**: IOP はナレーション必須・逐語の台本必須・音楽禁止。Cell は著作権のある音楽を禁止。VIS 2024 の Video Preview（ナレーション必須、BGM は勧めない、[[web-embed-siggraph-ieeevis-chi-fast-forward]]）と同じ向き。単独で流れる研究の動画では「語る声があり、音楽は無い」が規範
-- **NEJM の Quick Take の 31% が著者自身の発表に使われた**: 単独で見る用に作った研究の要約動画が、著者の発表の中で流される（embed）。作る側（編集部）と流す側（著者）が違い、ナレーション入りの動画を発表の中で流すことになる。THINKLET のデモ（[[exp-thinklet-reading-demo-video]]）と同じ形の、外の実例
+- **声の扱いは出版社で揃っていない**（Cell の Figure360 は文字だけの語りも認め、CrossTalk の Evans は映像に合わせた音楽を強い導入の一つに挙げる）。厳しい側の決まりは次のとおり: IOP はナレーション必須・逐語の台本必須・音楽禁止。Cell は著作権のある音楽を禁止。VIS 2024 の Video Preview（ナレーションは should、BGM は勧めない、[[web-embed-siggraph-ieeevis-chi-fast-forward]]）と同じ向き。「語る声があり、音楽は無い」は IOP の必須の決まりで、VIS 2024 も近い（ナレーションは should、BGM は discourage）が、出版社に共通の規範とまでは言えない
+- **NEJM の調査に答えた著者 48 人のうち 15 人（31%）が、Quick Take を自分の研究の発表に使った**（動画の 31% ではない）: 単独で見る用に作った研究の要約動画が、著者の発表の中で流される（embed）。作る側（編集部）と流す側（著者）が違い、ナレーション入りの動画を発表の中で流すことになる。THINKLET のデモ（[[exp-thinklet-reading-demo-video]]）と同じ形の、外の実例
 - **編集部が作る型**（NEJM）と**著者が作る型**（Cell・IOP・Spicer の 20 誌、[[web-nonscreen-spicer-2014-video-abstracts]]）がある。NEJM は台本・絵・正確さの確認を別の人に分けている。西尾の制作で AI が台本と絵を作り西尾が正確さを確かめる分担（[[exp-lt-20260909]] の「生成時に埋めた箇所」の一覧）と、役の分け方が似ている
 - **冒頭の画がサムネイル**（Cell の YouTube）は、promo の経験の「最初のコマがサムネイル」（[[exp-democracy-river-video]]）と同じ
 - **期待の置き方**（Caputo）: 費用ゼロで 2,000 再生を成功とする。動画の効果の根拠が弱い（[[web-nonscreen-zong-bonnevie-bredbenner-video-abstract-studies]]）ことと合わせ、凝る前に出す（[[work-promotion-video]] の暫定の答え 5）と同じ向き

@@ -19,7 +19,7 @@ sources:
 
 ## 何の文献か
 
-- SIL International の「OFL-FAQ」（version 1.1-update7、© 2007–2023）とライセンス本文。OFL の作り手自身による解釈の文書で、法的拘束力は本文にある
+- SIL International の「OFL-FAQ」（version 1.1-update7、© 2007–2023。2026-12-31 に確認した版は 1.1-update8、2026 年 11 月で、下に引く 1.1・1.1.2・1.26 の答えは変わっていない）とライセンス本文。OFL の作り手自身による解釈の文書で、法的拘束力は本文にある
 - Google Fonts のリポジトリ（github.com/google/fonts）の各ファミリーの `METADATA.pb`（ライセンス種別・ウェイト・追加日）と `OFL.txt`
 - Noto CJK（notofonts/noto-cjk）と源ノ明朝（adobe-fonts/source-han-serif）の README・リリース・LICENSE
 
@@ -52,7 +52,7 @@ sources:
 
 ### Noto CJK と源ノの配布形式（noto-cjk の README・リリース、source-han-serif の README）
 
-- Noto Serif CJK 2.003 のリリースには `07_NotoSerifCJKjp.zip`（日本語の地域サブセット）、`04_NotoSerifCJKOTC.zip`（全言語の OTC）、可変フォントなどがある
+- Noto Serif CJK 2.003 のリリースには `07_NotoSerifCJKjp.zip`（言語別 OTF。日本語が既定で、全言語の字を含む）、`12_NotoSerifJP.zip`（日本の地域サブセット）、`04_NotoSerifCJKOTC.zip`（全言語の OTC）、可変フォントなどがある
 - **ファミリー名が配布形式で違う**: 日本語のサブセット OTF は「Noto Serif JP」（`NotoSerifJP-Black.otf` など 7 ウェイト）、全言語の OTF/OTC は「Noto Serif CJK JP」。Google Fonts でも「JP → Japanese」のように名前が違うと README が書く
 - 源ノ明朝は 7 ウェイト（Super OTC は「all five languages and all seven weights in a single ... font resource that includes 35 fonts」）。Linux は「fontconfig and FreeType Version 2.5.0.1 or greater」で OTC に対応
 

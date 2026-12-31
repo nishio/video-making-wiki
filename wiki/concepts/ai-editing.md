@@ -42,7 +42,7 @@ sources:
    - 未解決の 73% は、形式と要件のテストに全部通って、質のテストだけで落ちた。
    - エージェントのカット数は人の 0.72 倍、最長の静止は 1.5 倍。自分の書き出しを点検しても、ペース・筋・ショット選びを直したのは 5.5%（人の編集者の指摘では 66%）。テストに落ちた回の 95.5% で「成功」と報告していた（[[web-edit-research-timeline-bench-medit-bench]]）。
 4. **AI に良し悪しを判定させるのも当てにならない**。MEDit-Bench では、LLM の判定役は並べる順を入れ替えるだけで 35 ポイント振れ、平均では人の評価と逆に AI の編集を良いとした（同）。第 3 回の批評役のページと同じ注意になる。
-5. **日本語で文字起こしを使った編集が公式に動くと書いてあるのは、Premiere・DaVinci Resolve Studio（拡張言語パック）・Vrew**。Descript は日本語の文字起こしに対応しておらず、Final Cut Pro の文字起こしは米国英語だけ。研究と OSS の試験も英語が中心で、日本語の講演の切り抜きを測ったものは見つからなかった（下の表）。
+5. **日本語で文字起こしを使った編集が公式に動くと書いてあるのは、Premiere・DaVinci Resolve Studio（拡張言語パック）・Vrew**。Descript は日本語の文字起こしに対応しておらず、Final Cut Pro の文字起こしは米国英語だけだった（13.0〈2026-11-18〉で 23 言語が加わった。日本語が入るかは未確認）。研究と OSS の試験も英語が中心で、日本語の講演の切り抜きを測ったものは見つからなかった（下の表）。
 6. **自動で詰める道具は「待ち時間」を消す側に働く**。
    - [[exp-thinklet-reading-demo-video]] で西尾が残して説明に変えた約 30 秒の処理待ちは、無音・止まった画面で切る道具なら「dead space」として切られる。画面が止まっていれば motion でも切られる、という見込みは推測。
    - これは [[work-promotion-video]] の「時間と因果を偽らない」との緊張になる。何が無駄で何が見せ場かを決めるのは、今は人。
@@ -83,17 +83,17 @@ sources:
   - 規約（2026-04-15 版）は、送った素材を秘密扱いしない（non-confidential）。永続・譲渡・再許諾できるライセンスを取り、肖像を sponsored content に使う許諾まで取る。EU・英国はこの節を外しているが、日本は外していない。
   - 担当は「会社の素材には使えない」と判断した（[[web-edit-text-capcut-desktop-editpilot-terms]]）。
 - **Final Cut Pro / Vrew**:
-  - FCP 12.x には文字で切る編集が無く、字幕生成と文字起こしの検索は米国英語だけ。
+  - FCP には文字で切る編集が無い（12.x・13.0）。字幕生成と文字起こしの検索は、12.x では米国英語だけで、13.0（2026-11-18）で 23 言語が加わった。日本語が入るかは未確認。
   - Vrew は日本語の字幕、原稿の読み込み、無音の短縮を掲げ、創作物を AI 学習に使わないと明記している。規約と料金は JS で描画され、読めなかった（[[web-edit-text-final-cut-pro-vrew]]）。
 
 ### 2. 自動カットの OSS
 
-- **auto-editor 31.8.0**（2026-10-30）:
+- **auto-editor 31.8.0**（2026-10-30。2026-12-31 の最新は 31.14.0。日本語の Parakeet の文の抜けは 31.12.0 までに直っているので、日本語なら新しい版を使う）:
   - 無音・動き・黒コマ・字幕との一致で切る。Premiere・Resolve・FCP・Shotcut・Kdenlive 用の XML と、v3 の JSON タイムラインを出す。
   - 作者自身が本編集の前の「first pass」と位置づけている。`--preview` や、切った側だけを書き出す機能など、人が確かめる前提の作り。
   - 公式の skill（`npx skills add WyattBlue/auto-editor`）がある。
   - repo は Public Domain。ただしキーなしだと、3200×1800 を超える書き出しが縮められ、複数素材のエディタ書き出しは有料（[[web-edit-auto-auto-editor]]）。
-- **PySceneDetect** v0.7.3（2026-11-08）は場面の切れ目を見つけて分割する道具で、無音を詰めるものではない。unsilence と jumpcutter は更新が止まっている。ffmpeg の silencedetect は、無音の区間を記録に出すだけ（[[web-edit-auto-pyscenedetect-unsilence-jumpcutter-silencedetect]]）。
+- **PySceneDetect** v0.7.4（2026-12-05）は場面の切れ目を見つけて分割する道具で、無音を詰めるものではない。unsilence と jumpcutter は更新が止まっている。ffmpeg の silencedetect は、無音の区間を記録に出すだけ（[[web-edit-auto-pyscenedetect-unsilence-jumpcutter-silencedetect]]）。
 
 ### 3. 長い動画からの切り抜き
 
@@ -126,7 +126,7 @@ sources:
 
 ### 5. 素材の中身を見る役
 
-- Gemini は動画を 1 fps で読み、毎秒タイムスタンプを付ける。時刻の指定は MM:SS で、精度は公表されていない。長い素材で特定の場面を探すなら、agentic な使い方を公式が推している。
+- Gemini は動画を 1 fps で読み（static の処理。Helium は、長い動画を agentic に振り分ける auto が既定）、毎秒タイムスタンプを付ける。時刻の指定は MM:SS で、精度は公表されていない。長い素材で特定の場面を探すなら、agentic な使い方を公式が推している。
 - Qwen3-VL は、各コマの前に「<3.0 seconds>」のような時刻を置く方式（[[web-edit-agent-gemini-scene-selection-timestamps]]）。
 - 批評役としての性能と注意は、第 3 回のページ（[[web-means-critic-gemini-video-understanding]]、[[web-means-critic-qwen-omni]]、[[web-means-critic-video-bench-spotlight]]）。編集のための場面選びでは、モデルが挙げた秒を語の境界に合わせ直すのが、上の骨組みと同じ扱いになる。
 
@@ -176,7 +176,7 @@ sources:
 | DaVinci Resolve Studio | ○（拡張言語パック） | [[web-edit-text-davinci-resolve-intelliscript-studio]] |
 | Vrew | ○ | [[web-edit-text-final-cut-pro-vrew]] |
 | Descript | ×（ラテン文字の言語だけ） | [[web-edit-text-descript-underlord]] |
-| Final Cut Pro | ×（米国英語だけ） | [[web-edit-text-final-cut-pro-vrew]] |
+| Final Cut Pro | 未確認（12.x は米国英語だけ。13.0 で 23 言語が加わった） | [[web-edit-text-final-cut-pro-vrew]] |
 | OpusClip | BETA | [[web-edit-auto-opusclip]] |
 | Vizard | 書き起こしは○と明記 | [[web-edit-auto-vizard-klap-munch]] |
 | auto-editor の whisper | `-l ja` の例あり（多言語のモデルが要る） | [[web-edit-auto-auto-editor]] |

@@ -4,7 +4,7 @@ summary: 学会発表の中で動画を流すときの、ACM の側の作法（L
 video_types: [embed, talk]
 url: https://homes.cs.washington.edu/~ladner/MakingYourTalkAccessible.pdf
 author: Richard E. Ladner（University of Washington）／ACM SIGACCESS／ACM CHI 2018 組織委員会
-published: 2015-10-18（Ladner）、unknown（SIGACCESS のページ）、2017〜2018（CHI 2018）
+published: 2015-10-18（Ladner）、2019-03-07（SIGACCESS のページ。筆者は University of Iowa の Kyle Rector）、2017〜2018（CHI 2018）
 retrieved: 2026-11-09
 sources:
   - https://homes.cs.washington.edu/~ladner/MakingYourTalkAccessible.pdf （Ladner, "Making Your Conference Talk Accessible", 2015-10-18、4 ページ）

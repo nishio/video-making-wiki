@@ -1,6 +1,6 @@
 ---
 type: source
-summary: Blender を Python（bpy）とコマンドライン（blender -b -P）で動かして描画するための一次資料。2026-11-09 時点の安定版は 5.2.3 LTS（5.2 は 2026-07-14）。引数は書いた順に実行され、-f/-a は最後に置く。Cycles の GPU は -- --cycles-device OPTIX（NVIDIA は driver 575 以上）。Linux の headless の EEVEE は EGL への逃げ道があるが Windows には無い。5.0 で EEVEE の識別子が BLENDER_EEVEE に戻り、画像形式の設定に media_type が要るなど、LLM が覚えている古い API と食い違う。pip の bpy 5.2.3 は Python 3.13 専用。GPL だが作ったものは作者のもの
+summary: Blender を Python（bpy）とコマンドライン（blender -b -P）で動かして描画するための一次資料。安定版は 5.3（2026-11-10）、LTS は 5.2（2026-07-14、2028-07 まで）（2026-12-31 に確認。11-09 の時点では 5.2.3 LTS が安定版）。引数は書いた順に実行され、-f/-a は最後に置く。Cycles の GPU は -- --cycles-device OPTIX（NVIDIA は driver 575 以上）。Linux の headless の EEVEE は EGL への逃げ道があるが Windows には無い。5.0 で EEVEE の識別子が BLENDER_EEVEE に戻り、画像形式の設定に media_type が要るなど、LLM が覚えている古い API と食い違う。pip の bpy 5.2.3 は Python 3.13 専用。GPL だが作ったものは作者のもの
 video_types: [promo, talk, embed]
 url: https://docs.blender.org/manual/en/latest/advanced/command_line/render.html
 author: Blender Foundation（Blender Manual・Python API docs・Developer docs の release notes・blender.org）、ahujasid（blender-mcp）、athemeroy（awesome-claude-5-5-videos の data/cases.csv）
@@ -36,15 +36,15 @@ sources:
 - Blender の公式: Manual（コマンドラインの描画・引数、Cycles の GPU、文字オブジェクト）、Python API の docs、開発者サイトの release notes（4.3〜5.2）、blender.org のダウンロード・動作環境・ライセンスの頁、PyPI の `bpy`。いずれも作り手の文書。
 - 2022-08 の commit の告知（bf-blender-cvs のメーリングリスト）。
 - iRender（クラウドのレンダーファーム業者）のブログ記事（2026-10）。**自社のサービスを売る記事**で、主張の根拠は示されていない。参考として要点だけ書く。
-- 第三者の MCP サーバー `blender-mcp`（MIT、star 33,668、最終 push 2026-11-04）の README。Blender 財団とは無関係と自ら書く。
+- 第三者の MCP サーバー `blender-mcp`（11-09 の時点で MIT、star 33,668、最終 push 2026-11-04。2.4.0〈2026-11-29〉から GPL-3.0-or-later）の README。Blender 財団とは無関係と自ら書く。
 - awesome-claude-5-5-videos の `data/cases.csv`（Opus 5.5 期の作品 168 件の作者の開示を集めたもの。[[web-opus2-awesome-claude-5-5-videos]]）から、Blender を名指しした 15 件を読んだ。数値はすべて**作者の自己申告**。
 
 ## 書いてあること
 
 ### 版（2026-11-09）
 
-- 安定版は **Blender 5.2.3 LTS**（5.2 LTS は 2026-07-14）。5.3 は RC、5.4 は alpha。4.5 LTS（2025-07-15）は 2027-07 まで支える。5.0 は 2025-11-18、5.1 は 2026-03-17。Windows・Linux（glibc 2.28 以上）・macOS（**5.0 以後は Apple Silicon のみ**）。
-- 動作環境: RAM 8GB（推奨 32GB）、GPU は **2GB VRAM で OpenGL 4.3 か Vulkan 1.3**（推奨 8GB）。NVIDIA は GeForce 900 以後。
+- 現行の安定版は **Blender 5.3**（2026-11-10。PyPI の `bpy` では 5.3.1 が 2026-12-08）。LTS は **5.2**（2026-07-14、2028-07 まで支える。`bpy` では 5.2.6 が 2026-12-15）。5.4 は alpha。（2026-12-31 に確認。11-09 の時点では安定版が 5.2.3 LTS、5.3 は RC だった。）4.5 LTS（2025-07-15）は 2027-07 まで支える。5.0 は 2025-11-18、5.1 は 2026-03-17。Windows・Linux（glibc 2.28 以上）・macOS（**5.0 以後は Apple Silicon のみ**）。
+- 動作環境: RAM 8GB（推奨 32GB）、GPU は **2GB VRAM で OpenGL 4.3 か Vulkan 1.3**（推奨 8GB。11-09 の時点の動作環境の頁）。5.3 の release notes は、Vulkan の最低を **1.1** に下げ、Windows（ARM を除く）と Linux で **Vulkan を既定の裏側にした**と書く（2026-12-31 に確認）。NVIDIA は GeForce 900 以後。
 
 ### ライセンス（blender.org/about/license）
 
@@ -63,7 +63,7 @@ sources:
 
 ### Cycles の GPU（Manual「GPU Rendering」）
 
-- **OptiX**: Windows と Linux、compute capability 5.0 以上、**ドライバ 575 以上**。RTX の光線追跡ハードを使う。CUDA も同じ条件。OpenImageDenoise の GPU 加速は compute capability 7.0 以上（全 RTX）。
+- **OptiX**: Windows と Linux、compute capability 5.0 以上、**ドライバ 575 以上**。RTX の光線追跡ハードを使う。CUDA は Windows と Linux、compute capability 5.0 以上（ドライバの版は Manual に書かれていない）。OpenImageDenoise の GPU 加速は compute capability 7.0 以上（全 RTX）。
 - 制限: Path Guiding は GPU 非対応。OSL は OptiX のみ（制限付き）。
 
 ### EEVEE を画面なしで描く
@@ -82,7 +82,7 @@ sources:
 
 ### Blender を Python のモジュールとして（bpy）
 
-- PyPI の `bpy` 5.2.3（2026-10-22）: 「Python のモジュールとしての Blender」。**`requires_python ==3.13.*`**、wheel は Windows x64・Linux x86_64（manylinux_2_28）・macOS arm64。「各 Blender の版は一つの Python の版だけに対応し、パッケージはその版とだけ互換」。LTS の窓の外の版は PyPI から消え、download.blender.org に置かれる。
+- PyPI の `bpy`。最新は 5.3.1（2026-12-08）、LTS は 5.2.6（2026-12-15）で、どちらも Python 3.13 専用（2026-12-31 に確認。11-09 の時点では 5.2.3〈2026-10-22〉）: 「Python のモジュールとしての Blender」。**`requires_python ==3.13.*`**、wheel は Windows x64・Linux x86_64（manylinux_2_28）・macOS arm64。「各 Blender の版は一つの Python の版だけに対応し、パッケージはその版とだけ互換」。LTS の窓の外の版は PyPI から消え、download.blender.org に置かれる。
 - API docs: 「多くの点で background mode（`-b`）でスクリプトを動かすのと同じ」。`bpy.app.binary_path` は既定で空。`gpu`・`mathutils` などは `bpy` の後に import する。コマンドライン引数は使えない。
 
 ### 日本語の文字（Manual の文字オブジェクト）
@@ -93,7 +93,7 @@ sources:
 
 ### エージェントから Blender を動かす経路
 
-- `blender-mcp`（MIT）: 「Blender を任意の LLM で操作するコミュニティのプラグイン」。Blender のアドオンがソケットのサーバーを立て、MCP のクライアント（Claude Code など）とつなぐ。`claude mcp add blender uvx mcp-for-blender`。**警告: 「`execute_blender_code` は Blender の中で任意の Python を走らせる。強力だが危険になりうる。必ず先に保存せよ」**。Poly Haven の素材のダウンロード機能がある（チェックで切れる）。テレメトリは「内容の収集は opt-in」だが、**既定でも匿名の利用記録**（ランダムな ID、ツール名、成否、所要、版、OS、時刻）を送る。`DISABLE_TELEMETRY=true` で全部止まる。
+- `blender-mcp`（今の名は MCP for Blender。**2.4.0 以後は GPL-3.0-or-later、2.3.4 以前は MIT**。2.4.0 の公開は 2026-11-29。2026-12-31 に確認。11-09 の時点では MIT）: 「Blender を任意の LLM で操作するコミュニティのプラグイン」。Blender のアドオンがソケットのサーバーを立て、MCP のクライアント（Claude Code など）とつなぐ。`claude mcp add blender uvx mcp-for-blender`。**警告: 「`execute_blender_code` は Blender の中で任意の Python を走らせる。強力だが危険になりうる。必ず先に保存せよ」**。Poly Haven の素材のダウンロード機能がある（チェックで切れる）。テレメトリは「内容の収集は opt-in」だが、**既定でも匿名の利用記録**（ランダムな ID、ツール名、成否、所要、版、OS、時刻）を送る。`DISABLE_TELEMETRY=true` で全部止まる。README は、テレメトリのデータを改善・研究・**AI モデルの学習**に使うことがある、と書く（2026-12-31 に確認）。
 - 作品の作者の申告（cases.csv、168 件中 Blender を名指ししたのは 15 件）: 日本語の作者が「Opus が Python で Blender に 9 場面を作り、**Cycles で 720 コマを約 15 分で描画**、その後 Python で文字を重ねた」（BGM はローカルのモデル、画像と事実のメモは人が用意）。別の作者は「Higgsfield の Blender bridge / MCP 経由で Blender 5.2 / EEVEE を動かし、272 個の物体を作り爆発のアニメの衝突を確かめた」。「headless の Blender で GLB を 21 個作って Three.js の場面にした」例、「Blender の草モデルで機位と動きを決め、それを参照に動画生成モデルで最終の絵を作る」例もある。いずれも作者の自己申告で、工程や時間は検証されていない（repo の編者の注記）。
 
 ## この wiki への含意
@@ -109,7 +109,7 @@ sources:
 
 - **何が表現できるようになるか / 効く型**: 写実的な 3D の場面（光線追跡の光・影・質感）、物理、立体の日本語タイトル。promo に一番効く。talk・embed では立体の図
 - **機械**: **ゲーミング PC の Windows**（GPU 要。Cycles の OptiX は driver 575 以上。VRAM は簡単な場面で数 GB の見込み〈推測〉。ローカルの LLM・ComfyUI と同時に使わない〈[[exp-local-scene-studio]]〉）。入れるもの: Blender 5.2.3 LTS の Windows x64 の **portable の zip**（管理者権限の要るインストーラーを避ける。推測）、日本語フォントのファイル。費用 0、アカウント不要。GPL、出力は作者のもの
-- **成熟度**: 5.2 LTS（2026-07-14）、5.2.3。3 か月ごとに版が出る
+- **成熟度**: 5.3（2026-11-10）と 5.2 LTS（2026-07-14）。約 4 か月ごとに版が出て、LTS は年 1 回・2 年間支える
 - **最小の手順（Windows の PowerShell。Python の中身は推測を含む）**:
   ```powershell
   cd $HOME\video-tools-trial\blender

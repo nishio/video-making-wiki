@@ -46,7 +46,7 @@ sources:
 | Edit for Clarity | 「cleans up pacing, tighten delivery, and remove unnecessary or off-topic content」。強さは Low／Medium／Heavy。消した語は Ignore として残り、戻せる。「Reword for flow」を入れると AI 音声で言い換えを生成（青で表示） | 記載なし |
 | Remove retakes | 「Cut all but your best takes」（料金表の説明） | 記載なし |
 | Create clips | 長尺から 1〜20 本、10 秒〜5 分の切り抜きを作る。縦・正方形のレイアウトと、選ぶ観点（topic, goal, criteria）を指定できる。「the most engaging moments it identifies」を選ぶと書く。1 分未満の素材では作れないことがある | 記載なし |
-| Center active speaker（Beta） | 広角で複数人が 1 本の映像に映る素材で、話している人を中心に自動でリフレーム。マルチトラックでは不可 | — |
+| Center active speaker（Beta） | 広角で複数人が 1 本の映像に映る素材で、話している人を中心に自動でリフレーム。マルチトラックの一部でも、音声入りの映像なら使える（2026-12-31 に確認。11-09 の時点では不可と記録） | — |
 | Automatic Multicam・Quick Design・Generate image/video・Eye Contact・Studio Sound など | 料金表に列挙（Quick Design は「scenes, layouts and B-roll」を自動で整える） | — |
 
 - これらの多くは「AI Credits」を使う（各ページの Usage note）

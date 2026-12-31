@@ -57,7 +57,7 @@ sources:
 - ライセンス（README の License 表と MODEL_LICENSE）: 「Personal users, content creators, and musicians | Free to use YuE2 and monetize generated outputs, with no fees or royalties」。条件は「acting in an individual capacity」。「The individual creator permission does not authorize commercial use of the model weights by companies」。クレジットは任意（#YuE2 を勧める）
 - ハード（docs/hardware.md）: 標準は「Linux · Python 3.12 · NVIDIA GPU with BF16 support and 24 GB VRAM」。`--low-vram --budget 8` の低メモリ動作は opt-in で、報告は「Windows, RTX 5060 Laptop 8 GB」で 2 曲が完走、など。「Stable length limits on 6/8/12 GB devices remain to be measured」
 - 出力は 48 kHz ステレオの flac。出力フォルダに楽譜・トークン・設定・モデル名が残る（README Quick start）
-- WildSongBench（作り手が作った 192 プロンプトの自動評価、2026-09-12）で最高と書いている
+- WildSongBench（作り手が作った 192 プロンプトの自動評価、2026-09-12）で最高と書いているのは、8 曲から選ぶ best-of-8 の設定（SongBench 平均 6.9632）。標準の設定は 6.7316 で、Suno v5（6.8721）や Mureka 9（6.9377）より低い
 
 ### DiffRhythm / DiffRhythm 2
 
@@ -92,7 +92,7 @@ sources:
 - **何が表現できるようになるか**: 尺と BPM を指定したオリジナルの BGM・歌付きの曲を、手元の GPU で、外部サービスの規約に縛られず作る。効く型: promo（主）、talk・embed（インスト）
 - **機械**: ゲーミング PC の WSL（RTX 5080 16GB）。GPU 要・VRAM の見込み 4.7GB（2B DiT の重み）＋LM 1.7B（根拠: 公式の GPU_COMPATIBILITY.md の Tier 5〜6a）。費用 0、アカウント不要（モデルは Hugging Face から自動取得。ACE-Step 1.5 はゲート無しのモデルカード）
 - **利用条件の要点**: MIT。モデルカードが商用可と明記。生成物の独自性の確認と AI 関与の開示を README が勧める
-- **成熟度**: 1,410 commit、star 14.5k、最新リリース v0.1.8（2026-05-18）、XL は 2026-04-02。docs に日本語の INSTALL・Tutorial がある
+- **成熟度**: 1,410 commit、star 14.5k、最新リリース v0.1.8（2026-05-18）、XL は 2026-04-02。docs に日本語の INSTALL・Tutorial がある。2026-12 に別の後発モデル **ACE Music V1 Flash** が公開され、ACE-Step 1.5 の README の先頭で案内されている（2026-12-31 に確認）。Windows のインストーラーがあり 8GB の GPU から動くと書くが、重みは MIT ではなく独自の Community License で、商用は可、関連会社を含む年商が 50 万ドルを超えると別契約
 - **最小の手順（WSL、README の Quick Start より）**:
   ```bash
   mkdir -p ~/video-tools-trial && cd ~/video-tools-trial
@@ -112,7 +112,7 @@ sources:
 ## Open Questions
 
 - ACE-Step 1.5 の「Licensed Data」の中身と量は公開されていない。生成物が既存曲に似る確率は分からない。Content ID に誤って当たるかは試していない
-- YuE2 の「individual capacity」と、会社員の西尾が業務で作る動画の関係。個人の YouTube に上げる私的な作品なら当たる、業務の発信物は当たらない、と読めるが、条文は「Companies wishing to use the model weights commercially」とだけ書く
+- YuE2 の「individual capacity」と、会社員の西尾が業務で作る動画の関係。個人の YouTube に上げる私的な作品なら当たる、業務の発信物は当たらない、と読めるが、会社については「Companies wishing to use the model weights commercially」は問い合わせよとだけ書く。個人の側は、出力を顧客に納める・ライセンスすることと商用プラットフォームでの公開まで明示で許している
 - ACE-Step の BPM 指定で、出力の拍が 120BPM の格子（[[exp-html-capture-pipeline]] の流儀）にどれだけ正確に乗るか（拍の検出で測る。未検証）
 - 日本語の歌詞の発音の質は、どのモデルも作り手の記述が無いか自己評価のみ
 - Stable Audio Open の「Commercial Purpose」は「primarily intended for commercial advantage」。収益化した YouTube の動画に使うことが登録の要る商用に当たるかは条文から一意に読めない

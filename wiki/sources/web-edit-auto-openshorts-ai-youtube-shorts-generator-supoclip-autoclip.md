@@ -1,6 +1,6 @@
 ---
 type: source
-summary: 書き起こし＋LLM で長尺からハイライトを選んで縦型にする OSS の 5 つ（2026-11-09 時点の README とコード）。OpenShorts（MIT、Docker、Gemini かローカル LLM）は LLM が出した区間を語の時刻に吸着させ、「LLM はミリ秒の計算が苦手、語の時刻が正」とコードに書く。プロンプトの主基準は「2 秒テスト」。AI-Youtube-Shorts-Generator（MIT）は LLM の出した秒数を尺で切り詰めるだけ。SupoClip は AGPL で AssemblyAI のキーが要る。AutoClip（MIT、v1.5.8）は中国語圏向けのデスクトップ版で日本語の README がある。ClipsAI は 2024-01 で止まっている
+summary: 書き起こし＋LLM で長尺からハイライトを選んで縦型にする OSS の 5 つ（2026-11-09 時点の README とコード）。OpenShorts（MIT、Docker、Gemini かローカル LLM）は LLM が出した区間を語の時刻に吸着させ、「LLM はミリ秒の計算が苦手、語の時刻が正」とコードに書く。プロンプトの主基準は「2 秒テスト」。AI-Youtube-Shorts-Generator（MIT）は LLM の出した秒数を尺で切り詰めるだけ。SupoClip は独自の非商用ライセンスで、書き起こしは AssemblyAI・Soniox・Whisper から選べる（2026-12-31 に確認。11-09 の時点では AGPL-3.0 で、AssemblyAI のキーが必須だった）。AutoClip（MIT、v1.5.8）は中国語圏向けのデスクトップ版で日本語の README がある。ClipsAI は 2024-01 で止まっている
 video_types: [promo, talk]
 url: https://github.com/mutonby/openshorts
 author: mutonby（OpenShorts）／SamurAIGPT・Anil-matcha（AI-Youtube-Shorts-Generator）／FujiwaraChoki（SupoClip）／zhouxiaoka（AutoClip）／ClipsAI
@@ -25,7 +25,7 @@ sources:
 |---|---|---|---|---|---|---|
 | mutonby/openshorts | 約 7,600 | MIT | 最終 commit 2026-11-08（リリースなし） | faster-whisper（語の時刻）、任意で Parakeet | Gemini 3.1 Flash-Lite（既定）か、OpenAI 互換のローカル LLM | Docker Compose ＋ Web 画面、REST API、MCP |
 | SamurAIGPT/AI-Youtube-Shorts-Generator | 約 5,800 | MIT | コードの最終変更 2026-06-20（その後は README の動画リンクの差し替え） | MuAPI の whisper-1 か、ローカルの faster-whisper | MuAPI の gpt-5-mini か、OpenAI（gpt-4o-mini）・Gemini（2.5 Flash） | Python の CLI とライブラリ |
-| FujiwaraChoki/supoclip | 約 2,700 | **AGPL-3.0** | 最終 push 2026-11-08 | **AssemblyAI（要キー）** | Gemini・GPT・Claude・Ollama | Docker Compose、MCP、iOS アプリ（ホスト版） |
+| FujiwaraChoki/supoclip | 約 2,700 | **SupoClip Noncommercial Source License 1.1**（2026-12-31 に確認。11-09 の時点では AGPL-3.0） | 最終 push 2026-11-08（11-09 の時点） | AssemblyAI・Soniox・Whisper から選ぶ（2026-12-31 に確認。11-09 の時点では AssemblyAI のキーが必須） | Gemini・GPT・Claude・Ollama | Docker Compose、MCP、iOS アプリ（ホスト版） |
 | zhouxiaoka/autoclip | 約 10,100 | MIT | v1.5.8（2026-11-02） | 作者の字幕、ローカル Whisper・SenseVoice、クラウド | 選べる（Ollama・LM Studio も） | Windows・macOS（Apple Silicon）のデスクトップ版、CLI、MCP |
 | ClipsAI/clipsai | 約 560 | MIT | 最終 push **2024-01-17** | WhisperX | （LLM ではなく書き起こしの分割） | Python ライブラリ |
 
@@ -33,7 +33,7 @@ sources:
 
 ### OpenShorts
 
-- 「The open-source OpusClip alternative」。自分で動かすなら無料・透かしなし、ホスト版は無料 20 分/月（透かし）、有料 $12/月から（README）
+- 「The open-source OpusClip alternative」。自分で動かすなら無料・透かしなし、ホスト版の無料は、最初の 1 本が 60 分まで、その後 20 分/月（透かし。2026-12-31 に確認。11-09 の時点では 20 分/月とだけ記録）、有料 $12/月から（README）
 - 手順（README の Technical Pipeline）: 取り込み → **faster-whisper で語単位の時刻** → **PySceneDetect で場面の切れ目** → Gemini が 3〜15 の場面を選ぶ（15〜60 秒）→ ffmpeg で切る → 縦にリフレーム（TRACK＝MediaPipe＋YOLOv8 の顔追跡、GENERAL＝ぼかし背景、SPLIT＝2 人を上下に積み字幕を継ぎ目に、**SCREENCAST＝画面の上に話者**）→ 字幕・フック文字 → 投稿
 - **選択のプロンプト**（gemini_worker.py、原文）:
   - 一次の採点:「THE 2-SECOND TEST is the main criterion: would the first 2 seconds of this moment force a cold viewer (no context) to keep watching? Windows that only work with prior context score low.」
@@ -56,8 +56,8 @@ sources:
 
 ### SupoClip
 
-- README の副題は OpusClip への悪態。自分で動かすなら「AGPL-3.0, unlimited usage on your own hardware」。ホスト版と iOS アプリもある
-- 書き起こしに **AssemblyAI の API キーが必須**、加えて LLM のキー（Google・OpenAI・Anthropic）か Ollama。選ぶのは「3–7 most clip-worthy segments」、各切り抜きに「hook, engagement, value, and shareability scores」
+- README の副題は OpusClip への悪態。**ライセンスは 2026-11-18〜19 に独自の「SupoClip Noncommercial Source License」1.1 に変わった**（2026-12-31 に確認。11-09 の時点では「AGPL-3.0, unlimited usage on your own hardware」）。非商用で自分で動かすことと、個人の作り手が自分の収益化した発信に使うことは許可なしでよい。会社・代理店・社内業務・受託・チームでの利用は書面の許可が要る。以前の版は、公開時のライセンスのまま。ホスト版と iOS アプリもある
+- 書き起こしは AssemblyAI・Soniox・Whisper から選べ、`TRANSCRIPTION_PROVIDER=whisper` なら AssemblyAI のキーは要らない（2026-12-31 に確認。11-09 の時点では AssemblyAI の API キーが必須）。加えて LLM のキー（Google・OpenAI・Anthropic）か Ollama。選ぶ本数の上限は動画の長さで増え、`MAX_CLIPS`（既定 10）まで（11-09 の時点では「3–7 most clip-worthy segments」）、各切り抜きに「hook, engagement, value, and shareability scores」
 - 「Performance loop — views, likes, comments and shares flow back from each platform and steer future clip selection toward what works for your audience」（投稿の反応を次の選択に戻す、と書く。効果の測定は書かれていない）
 
 ### AutoClip（zhouxiaoka）
@@ -90,7 +90,7 @@ sources:
 
 - **表現できるようになること**: 手元の講演・LT の録画から、縦型の切り抜き候補を手元で（素材を外に出さずに）作る。西尾の道具の選択の規則と並べて比べる。効く型: promo
 - **機械**: GPU を積んだ Windows のゲーミング PC。OpenShorts は Docker（ゲーミング PC の Windows の Docker Desktop＋WSL2。**Docker がゲーミング PC に入っているかは未確認、無ければ入れるかは西尾が決める**）。GPU は RTX 5080（VRAM の見込み: Whisper large-v3-turbo fp16 と検出のモデルで 8GB、README の記述）。ローカル LLM なら Ollama も要る（未導入。VRAM は 7〜8B モデルで数 GB、推測）
-- **費用・アカウント**: OpenShorts は自分で動かせば 0。選択に Gemini を使うなら **要: Gemini の API キー**（README は「< $0.01 per 10-min video」）。ローカル LLM ならキー不要。AI-Youtube-Shorts-Generator の local は **要: OpenAI か Gemini のキー**。SupoClip は **要: AssemblyAI のキー**。AutoClip はアプリ無料、分析に LLM のキーかローカル LLM
+- **費用・アカウント**: OpenShorts は自分で動かせば 0。選択に Gemini を使うなら **要: Gemini の API キー**（README は「< $0.01 per 10-min video」）。ローカル LLM ならキー不要。AI-Youtube-Shorts-Generator の local は **要: OpenAI か Gemini のキー**。SupoClip は Whisper を選べば AssemblyAI のキーは不要だが、会社の業務で使うには書面の許可が要る（2026-12-31 に確認。11-09 の時点では AssemblyAI のキーが必須）。AutoClip はアプリ無料、分析に LLM のキーかローカル LLM
 - **成熟度**: OpenShorts は毎日 commit、ただしホスト版の課金の変更も同じ repo に入る。AI-Youtube-Shorts-Generator のコードは 2026-06 から止まり気味。ClipsAI は止まっている
 - **最小の手順（OpenShorts、ゲーミング PC の WSL か PowerShell。README のまま。ローカル LLM の行は README の例）**:
   ```bash

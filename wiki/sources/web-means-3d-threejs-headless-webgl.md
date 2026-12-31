@@ -27,7 +27,7 @@ sources:
 
 ## 何の文献か
 
-- three.js: npm `three` の最新は **0.187.0（r187、2026-10-30）**、MIT。manual の「Tips」頁（GitHub の原稿）と `WebGLRenderer.js` の JSDoc。
+- three.js: npm `three` の最新は **0.188.0（r188、2026-12-21）**、MIT（2026-12-31 に確認。11-09 の時点では 0.187.0〈r187、2026-10-30〉）。r188 は `AmbientLight`・`HemisphereLight` が標準の材質に鏡面反射も足すなど**光の見え方が変わり**、`SSAOPass` などの後処理も削られた（Migration Guide）。下の手順の 0.187.0 から上げるときは絵を見比べる。manual の「Tips」頁（GitHub の原稿）と `WebGLRenderer.js` の JSDoc。
 - WebGL 1.0 仕様（Khronos）の「2.2 The Drawing Buffer」。公式サイトは Cloudflare の確認画面で止まったので回避せず、Khronos の GitHub にある仕様の原稿を読んだ。
 - Remotion の docs（「Using the GPU」「--gl flag」）と、Remotion が `--gl` の値を Chromium の起動フラグに変換するソース `open-browser.ts`。Remotion は three.js を撮る道具を作っている当事者で、GPU の有無で困った経験から書いている。
 - Chromium の `swiftshader.md`、Chrome の headless の docs。
@@ -39,7 +39,7 @@ sources:
 ### 時刻の純関数で描く
 
 - whaleyxbt の web-sims skill: 群れ・粒子・3D は Remotion でなく 1 枚の HTML（three.js）で `render(t)` を時刻の純関数にし、**状態のあるシミュレーションは読み込み時に一度だけ回す**（[[web-opus-whaleyxbt-claude-motion]]）。
-- Remotion の `<ThreeCanvas>`（`@remotion/three`、React Three Fiber の Canvas の包み）: 「React Three Fiber の `useFrame` でなく、Remotion の `useCurrentFrame` で宣言的にアニメを書かなければならない（must）。そうすればタイムラインを前後にスクラブでき、止められる」。**描画中は `frameloop` を `'never'` に上書きし、場面は `advance()` で必要なときだけ描き直す**。テクスチャを非同期に更新するなら `invalidate()` でなく `advance(performance.now())` で同期的に描き直してからコマを撮れ、と書く。
+- Remotion の `<ThreeCanvas>`（`@remotion/three`、React Three Fiber の Canvas の包み）: 「React Three Fiber の `useFrame` でなく、Remotion の `useCurrentFrame` で宣言的にアニメを書かなければならない（must）。そうすればタイムラインを前後にスクラブでき、止められる」。**描画中は `frameloop` を `'never'` に上書きし、場面は `advance()` で必要なときだけ描き直す**。three.js の物体を非同期のコールバックで直接変えたら、`useThree()` の **`invalidate()` を呼んでから** render handle を放せ、と書く。v4.0.550 からは場面が変わると React Three Fiber の側からも描き直しを要求できる（2026-12-31 に確認。11-09 の時点では逆に「`invalidate()` でなく `advance(performance.now())`」と書いていた）。
 - OpenFilm も `frame(t)` の中で three.js・WebGL を使ってよいとする（[[web-opus2-remotion-openfilm-manim-after-2026-09-22]]）。
 
 ### WebGL の描画バッファは消える（仕様と manual）
@@ -102,7 +102,7 @@ sources:
 ## Open Questions
 
 - WSL の中の Linux 版 Chrome で、WebGL が vGPU（NVIDIA）で動くか。WSL の docs は「ハードウェアで加速した OpenGL」と書くが、Chrome の GPU プロセスがそれを使うかは書いていない
-- Windows の headless Chrome で `--use-angle=d3d11` を付けるべきか、既定のままで GPU が使われるか。Remotion の docs は「デスクトップでは angle」とだけ書く
+- Windows の headless Chrome で `--use-angle=d3d11` を付けるべきか、既定のままで GPU が使われるか。Remotion の docs は「GPU で描くなら macOS と Windows では `angle`、Linux では `angle-egl`」と書く（2026-12-31 に確認）が、`--use-angle` の値（d3d11 など）は書いていない
 - `preserveDrawingBuffer: true` の性能の代価、`toDataURL` と `readPixels` のどちらが速いかは測っていない。WebCodecs で canvas から直接エンコードする経路（[[web-timesnap-timecut-hyperframes-webcodecs]]）との比較も無い
 - Remotion の「angle でメモリリーク、長い描画は分けよ」は Remotion の撮り方での話。西尾の 1 タブで全コマを撮る方式で同じことが起きるかは分からない
 - 物理・群れのシミュレーションを「読み込み時に一度回して状態を表に持つ」と、メモリは尺に比例する。どこまでの尺・粒子数で持つかの目安は文献に無い

@@ -31,13 +31,13 @@ sources:
 
 ### Klap（ZIGG SAS。利用規約の準拠法はフランス法）
 
-- **課金は切り抜き 1 本単位**:「Only pay for clips you generate」。Basic 100 本/月・Pro 300 本・Pro+ 1,000 本。月払い $29・$79・$189、年払い $174・$474・$1,134（月 $14.50・$39.50・$94.50）。「The length of your source video doesn't use up your plan, and a video can run up to 3 hours」。価格は「last updated on November 4, 2026」（pricing の FAQ）
-- 無料: 「try Klap free on 1 video」、プレビューと編集まで。「Downloading and posting clips needs a paid plan」
+- **課金は切り抜き 1 本単位**:「Only pay for clips you generate」。Basic 100 本/月・Pro 300 本・Pro+ 1,000 本。月払い $29・$59・$189、年払い $174・$354・$1,134（月 $14.50・$29.50・$94.50）（2026-12-31 に確認、ページの表示は「last updated on December 7, 2026」。11-09 の時点では Pro が月払い $79・年払い $474）。「The length of your source video doesn't use up your plan, and a video can run up to 3 hours」。価格は「last updated on November 4, 2026」（pricing の FAQ）
+- 無料: いまの価格ページは「Choose a plan to start creating clips」で、無料の試用の記述は無い（2026-12-31 に確認。11-09 の時点では「try Klap free on 1 video」、プレビューと編集まで）。「Downloading and posting clips needs a paid plan」
 - 全プランに「AI clipping, with a virality score, active-speaker reframing and animated captions」「99+ languages」（pricing の FAQ）。日本語を名指しした記述は価格ページにない
 - API は別料金: 「$0.44 per input video, $0.32 per short and $0.48 per export」。MCP サーバーもある
 - **中で何を使っているか**（プライバシーポリシー 2026-10-01、第 10 節、原文）:「RunPod hosts the open-source models we use to transcribe your videos (WhisperX) and to follow the people in them; OpenRouter, the model providers it routes to, and OpenAI receive your transcripts and clipping instructions to find the best moments, score them and write titles, emojis and translations; Google (Gemini) receives the video when it has no speech to transcribe.」。**書き起こし → LLM が書き起こしから選んで点を付ける**、話のない動画だけ Gemini が映像を見る
 - 同じ節:「contractors who help us improve Klap, for example by reviewing samples of video frames to improve our reframing」。動画のコマが外部の委託先に見られうる
-- 第 14 節:「Currently, while users are informed about AI processing, explicit consent before data sharing with third-party AI models is not obtained」（同意の仕組みは準備中と書く）
+- 第 14 節:「Currently, while users are informed about AI processing, explicit consent before data sharing with third-party AI models is not obtained」（同意の仕組みは準備中と書く）。2026-12-31 に確認した版（2026-12-10 更新）では、モバイルアプリは最初の動画の処理の前に明示の同意を求め、Web 版は同じ手順を追加中と書く
 - 保持: 「Content Data: until you delete it or your account, plus up to 30 days in our backups」
 - 利用規約（2024-07-25）の User Content は「You are responsible for ensuring that you have the necessary rights for any content you submit」の 1 文だけで、Klap に与えるライセンスの条文は見当たらなかった。準拠法はフランス法
 
@@ -72,7 +72,7 @@ sources:
 
 - **表現できるようになること**: OpusClip と同じ（長尺からの縦型の切り抜き候補）。3 社の見立てを並べられる
 - **機械**: どこでも（ブラウザ）
-- **費用・アカウント**: **要: アカウント**（西尾が決める）。試すだけなら Vizard の無料（60 分/月、720p）が一番軽い。Klap は 1 本だけ無料で、ダウンロードには有料
+- **費用・アカウント**: **要: アカウント**（西尾が決める）。試すだけなら Vizard の無料（60 分/月、720p）が一番軽い。Klap はプランを選ばないと切り抜きを作り始められない（2026-12-31 に確認。11-09 の時点では 1 本だけ無料）
 - **最小の手順**: OpusClip と同じ録画を Vizard の無料に上げ、出た切り抜きの開始・終了の時刻を [[web-edit-auto-opusclip]] の比較表に足す
 - **動いたと言える確かめ方**: 同じ録画から各サービスが選んだ区間の重なり（何本が同じ所を選んだか）。日本語の字幕の誤りの数
 - **所要の見込み（推測）**: 1 社 30 分

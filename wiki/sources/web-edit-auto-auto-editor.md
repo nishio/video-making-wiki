@@ -25,7 +25,7 @@ sources:
 ## 何の文献か
 
 - OSS の CLI の README・公式 docs（auto-editor.com）・GitHub のリリースノート・ソースコード。作者の文書で、切り方の良し悪しの測定は無い
-- repo: star 約 5,800、最終 push 2026-11-08、言語は Nim。最新リリースは **31.8.0（2026-10-30）**。その前は 31.7.2（10-03）、31.7.0（10-02）、31.6.0（09-06）と、月 1〜2 回出ている（GitHub API、2026-11-09）
+- repo: star 約 5,800、最終 push 2026-11-08、言語は Nim。最新リリースは **31.14.0（2026-12-30）**（2026-12-31 に確認。11-09 の時点では 31.8.0、2026-10-30。このページの記述と手順は 31.8.0 のもの）。31.11.0 と 31.12.0 で日本語の Parakeet のモデルの読み込みと文の抜けが直っている。その前は 31.7.2（10-03）、31.7.0（10-02）、31.6.0（09-06）と、月 1〜2 回出ている（GitHub API、2026-11-09）
 - 同じ作者の会社 Basswood-io が、GUI のアプリ版（App 6.3.0）とブラウザ版を有料で出している
 
 ## 書いてあること
@@ -89,7 +89,7 @@ sources:
   - `src/conductor.nim`: 「Timeline/project exports that draw from more than one source remain a paid feature」。素材 1 本のエディタ書き出しは対象外
   - `src/main.nim`: `add` action（別の動画・音楽を重ねる）はキーが要る
   - キーは `-k/--license-key` か環境変数 `AE_PRIVATE_LK`
-- 有料のアプリ版: 「One-time purchase ... Plans start at $23.99」。無料の評価は「6 exports up to 3200×1800」、時間制限なし。ブラウザ版は「The online editor does all the work locally in your browser. Your media never leaves your computer」（app.auto-editor.com、2026-11-09 時点）
+- 有料のアプリ版: 「One-time purchase ... Plans start at $29」（2026-12-31 に確認。11-09 の時点では $23.99）。Personal $29・Pro $75・Studio $179 で、**商用利用のライセンス（Commercial-use license）は Studio の項目にある**。更新は 3 年分。無料の評価は「a limited number of exports up to 3200×1800」（11-09 の時点では 6 回）、時間制限なし。ブラウザ版は「The online editor does all the work locally in your browser. Your media never leaves your computer」（app.auto-editor.com、2026-11-09 時点）
 
 ## この wiki への含意
 
