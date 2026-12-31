@@ -1,6 +1,6 @@
 ---
 type: source
-summary: Google の BudouX（Apache-2.0、Python・JavaScript・Java、最新 0.10.3＝2026-11-06）は、日本語の文を文節（改行してよい切れ目）に分ける約 15KB の機械学習モデル。外部の形態素解析を使わず、AdaBoost で字と字の間ごとに「切るか」を判定する。Chrome 119 以降の CSS `word-break: auto-phrase`（lang="ja"）は BudouX の C++ 移植を使う。字幕・テロップの改行を「語の途中で切らない」ための部品になる
+summary: Google の BudouX（Apache-2.0、Python・JavaScript・Java、最新 0.11.0＝2026-12-17）は、日本語の文を文節（改行してよい切れ目）に分ける約 15KB の機械学習モデル。外部の形態素解析を使わず、AdaBoost で字と字の間ごとに「切るか」を判定する。Chrome 119 以降の CSS `word-break: auto-phrase`（lang="ja"）は BudouX の C++ 移植を使う。字幕・テロップの改行を「語の途中で切らない」ための部品になる
 video_types: [any]
 url: https://github.com/google/budoux
 author: Google（BudouX）／Chrome 開発チーム（CSS の auto-phrase）
@@ -18,7 +18,7 @@ sources:
 ## 何の文献か
 
 - Google の GitHub の公開ソフト BudouX の README（公式ドキュメント）と、Chrome の開発者ブログの CSS の国際化機能の記事
-- ライセンス: **Apache-2.0**（LICENSE）。版: Python・npm とも **0.10.3（2026-11-06）**。10 月末から 3 回出ていて、更新が続いている（2026-11-09 時点の PyPI・npm）。Python は 3.11 以上（PyPI の requires_python）
+- ライセンス: **Apache-2.0**（LICENSE）。版: Python・npm とも **0.10.3（2026-11-06）**。10 月末から 3 回出ていて、更新が続いている（2026-11-09 時点の PyPI・npm）。2026-12-31 時点の最新は **0.11.0（2026-12-17）**。0.10.3 は、語の途中で切れる不具合のため日本語のモデルを 0.10.0 の重みに戻した版なので、0.10.1・0.10.2 は避ける。0.10.4 でモデルを学習し直していて、切れ目が 0.10.3 と同じかは見ていない。Python は 3.11 以上（PyPI の requires_python）
 
 ## 書いてあること
 
@@ -26,8 +26,8 @@ sources:
 - 学習済みのモデル: 日本語、簡体字中国語、繁体字中国語、タイ語。韓国語は空白で語を区切るので CSS の `word-break: keep-all` で足りる、と書く
 - 仕組み: 「BudouX uses the AdaBoost algorithm to segment a sentence into phrases by considering the task as a binary classification problem to predict whether to break or not between all characters.」特徴は前後の字、Unicode のブロック、その組み合わせ。モデルは特徴と重みの JSON
 - Python: `pip install budoux` → `parser = budoux.load_default_japanese_parser()` → `parser.parse('今日は天気です。')` が `['今日は', '天気です。']`
-- HTML: `parser.translate_html_string(...)` が `<span style="word-break: keep-all; overflow-wrap: anywhere;">` で包み、文節の間にゼロ幅スペース（U+200B）を入れる。「BudouX doesn't sanitize any inputs.」（HTML の消毒はしない）
-- CLI: `budoux 本日は晴天です。`（既定は日本語）、`-H` で HTML、`-l ja|zh-hans|zh-hant|th`、`-m` で自作モデル、`-d` で区切りの文字
+- HTML: `parser.translate_html_string(...)` が `<span style="word-break: keep-all; overflow-wrap: anywhere;">` で包み、文節の間にゼロ幅スペース（U+200B）を入れる。「BudouX doesn't sanitize any inputs.」（HTML の消毒はしない）。0.11.0 からは包み方が変わり、ブロック要素は `<span>` で包まずその要素に直接 style を付け、1 文節だけの入力は包まない（破壊的変更）
+- CLI: `budoux 本日は晴天です。`（既定は日本語）、`-H` で HTML、`-l ja|zh-hans|zh-hant|th`、`-m` で自作モデル、`-d` で複数の文を入れたときの、文と文の間の区切り（既定は `---`。文節の区切りではない）
 - 自作モデル: 文節を「▁」（U+2581）で区切った学習文から `scripts/encode_data.py` → `train.py` → `build_model.py`
 - JavaScript 版・Java 版もある。JavaScript 版は Web Components（`<budoux-ja>`）も持つ（README のリンク先。本文は読んでいない）
 
@@ -104,3 +104,5 @@ python3 wrap_ja.py script.txt 13 > cards.txt
 
 - CoderDojo Japan の DojoCast 第 36 回（2026-12-01）は、このページから「語の途中で切らない」という目標を得たが、BudouX は入れず、句読点と助詞の後で切る簡易な規則で代えた、とページに書いている（1 行 18 字・2 行まで）。どちらが良いかの比べは無い
 - 同ページの校正では、別の AI に字幕の全文を読ませて「語の途中の改行」も洗った。簡易な規則の取りこぼしを校正で拾う作り
+
+- 2026-12-31（原典との照合）: 版を 0.11.0 に更新し、破壊的変更と、避ける版を書き足した。下の手順の `budoux==0.10.3` は、手順を書いた時の版のまま

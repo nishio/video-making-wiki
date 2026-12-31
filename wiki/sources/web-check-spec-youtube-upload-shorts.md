@@ -1,6 +1,6 @@
 ---
 type: source
-summary: 2026-11-09 時点の YouTube 公式ヘルプが書く、アップロードの仕様（MP4・H.264 High・AAC か Opus・48 kHz・BT.709、1080p は 30fps 級で 8 Mbps・60fps 級で 12 Mbps を推奨）、上限（256 GB か 12 時間。未確認の口座は 15 分まで）、Shorts（2024-10-15 以降は正方形か縦長で 3 分以内が自動で Shorts、上げられるのは 1080p まで）、字幕ファイル（SRT・SBV・VTT・TTML・SCC など）、サムネイル（動画 3840×2160・Shorts 2160×3840 を推奨、Shorts の自作サムネイルは PC の Studio で確認済み口座のみ）
+summary: 2026-11-09 時点の YouTube 公式ヘルプが書く、アップロードの仕様（MP4・H.264 High・AAC か Opus・48 kHz・BT.709、1080p は 30fps 級で 8 Mbps・60fps 級で 12 Mbps を推奨）、上限（256 GB か 12 時間。未確認の口座は 15 分まで）、Shorts（2024-10-15 以降は正方形か縦長で 3 分以内が自動で Shorts、上げられるのは 1080p まで）、字幕ファイル（SRT・SBV・VTT・TTML・SCC など）、サムネイル（動画 3840×2160・Shorts 2160×3840 を推奨、Shorts の自作サムネイルは確認済み口座のみ、PC の Studio か Studio アプリから）
 video_types: [promo, talk]
 url: https://support.google.com/youtube/answer/1722171
 author: Google（YouTube ヘルプ）
@@ -60,8 +60,8 @@ sources:
 
 ### サムネイル（72431）
 
-- 推奨解像度: 動画 3840×2160、Shorts 2160×3840。最小は動画が幅 640、Shorts が高さ 640。JPG か PNG。上限は携帯から 2 MB、PC から 50 MB
-- 「Custom thumbnails for Shorts are currently only available to add in YouTube Studio on a computer. Your account must be verified」
+- 推奨解像度: 動画 3840×2160、Shorts 2160×3840。最小は動画が幅 640、Shorts が高さ 640。JPG か PNG。上限は携帯からも PC からも 50 MB（携帯からのポッドキャストのサムネイルは 10 MB）
+- Shorts の自作サムネイルは、PC の YouTube Studio と、携帯の YouTube Studio アプリから付けられる。口座の確認（verified）が要る（2026-12-31 のヘルプ）
 - 「Vertical videos with 16:9 custom thumbnails will be replaced by an auto-generated 4:5 thumbnail on the home, explore, and subscription pages」
 - 自作でなければ自動の候補から選ぶ（「Get suggestions」）
 
@@ -72,7 +72,7 @@ sources:
   - 音声の AAC 256k・48 kHz は推奨（ステレオ 384 kbps）より少し低い
   - `-movflags +faststart` は「moov atom at the front」に当たる（経験では X 用の版にだけ付けていた）
   - 縦長 4:5（1080×1350）や 9:16 で 3 分以内なら Shorts に分類される。[[exp-html-capture-pipeline]] の「60 秒以内」は古い（同ページの Updates に既記）
-- **promo**: Shorts の再生回数がループを数えるようになったので、ループする終わり方（[[exp-words-as-public-goods-video]]）は数字の上でも効きうる（数え方の変更で、視聴の質の話ではない）。Shorts のサムネイルを自作するには PC の Studio と確認済み口座が要る
+- **promo**: Shorts の再生回数がループを数えるようになったので、ループする終わり方（[[exp-words-as-public-goods-video]]）は数字の上でも効きうる（数え方の変更で、視聴の質の話ではない）。Shorts のサムネイルを自作するには YouTube Studio（PC かアプリ）と確認済み口座が要る
 - **talk**: 字幕は SRT で足りる（スタイルは無視される）。位置を指定したいなら VTT。内容と時間を正本で分けていた経験（[[exp-sutra-sync-subtitles]]）からは、正本→SRT/VTT の書き出しを一つ持てばよい
 - **embed**: YouTube は embed の配信先ではないが、Google Slides に動画を入れるとき YouTube から入れる経路がある（[[web-check-spec-powerpoint-keynote-google-slides-formats]]）
 
@@ -94,3 +94,7 @@ sources:
 - Shorts の上限 1080p はアプリからの記述（10059070）。Studio から 4K の縦長を上げた場合の扱いは書かれていない
 - ヘルプに更新日が無いので、いつの仕様かは取得日でしか言えない
 - 字幕の Videotron Lambda（.cap）を日本語向けと書くが、SRT で日本語に困ることがあるかは書かれていない（UTF-8 必須）
+
+## Updates
+
+- 2026-12-31（原典との照合）: サムネイルの容量と、Shorts の自作サムネイルの付け方を、いまの[ヘルプ](https://support.google.com/youtube/answer/72431)に合わせた

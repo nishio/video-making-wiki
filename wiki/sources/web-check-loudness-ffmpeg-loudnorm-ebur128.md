@@ -43,7 +43,7 @@ sources:
 - 仕組み: 「a specially designed loudness-tuned AGC followed by a transparent look-ahead true peak limiter」。AGC は目標の LRA の範囲を超えたときだけ動き、包絡はガウス核で平滑化。無音の判定には R128 の相対ゲートを使う。True Peak のリミッタは 192 kHz に上げ、100 ms の先読み
 - 例として「`-16.0 LUFS IL` with a maximum true peak of `-1.5 dBTP`, values which are within the AES streaming loudness recommendation」と書き、1 パスの例に **`ffmpeg -i in.wav -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48k out.wav`** を挙げている
 - 2 パス: 1 回目 `loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -f null -` で `input_i`・`input_tp`・`input_lra`・`input_thresh`・`target_offset` が JSON で出る。2 回目にそれを `measured_I=…:measured_LRA=…:measured_TP=…:measured_thresh=…:offset=…:linear=true:print_format=summary -ar 48k` で渡す
-- **ブログの 2 パスの例自体が `Normalization Type: Dynamic` で終わっている**（入力 LRA 18.06 LU > 目標 11 なので、上の条件で線形にならない）。作者は「For precise integrated loudness, always use dual-pass mode and supply the offset parameter」「Maximum true peak is always guaranteed」「LRA … is not guaranteed」と書いている
+- **ブログの 2 パスの例自体が `Normalization Type: Dynamic` で終わっている**（入力 LRA 18.06 LU > 目標 11 なので、上の条件で線形にならない）。作者は「For precise integrated loudness, always use dual-pass mode and supply the offset parameter」「Maximum true peak is always guaranteed」「Although it can target specific LRAs, this value is not guaranteed」と書いている
 
 ### ebur128（文書 20.10）
 
@@ -102,7 +102,7 @@ sources:
 
 - 経験の mix（democracy-river 英語版）が 1 パスだったか、出力の標本化周波数がいくつだったか。`ffprobe` と手順 1 で実物を測れば分かる（GPU を積んだ Windows のゲーミング PC から Mac の repo を読むなら Mac 側で）
 - 文書の「dynamic のときだけ 192 kHz」（現行文書・ソース）と、ffmpeg-normalize の CLI 文書の「EBU 正規化は入力を 192 kHz に変える」（[[web-check-loudness-ffmpeg-normalize]]）は言い方が違う。後者は dynamic に落ちる場合を含めた安全側の書き方か。実物で確かめる
-- `stats_file` がどの版から入ったかは確かめていない。9.0.2 で使えれば手順 2 の python は要らない
+- `stats_file` は FFmpeg の 8.1・9.0・9.1 のブランチのソースにある（8.0.1 には無い。下の実測）。これらの版なら手順 2 の python は要らない（動かしてはいない）
 - ナレーション＋BGM の mix で、線形のまま `LRA=11` を満たすか。満たさないなら LRA の目標を上げるのと dynamic を受け入れるのとどちらが良いか（R 128 は 1 分未満で LRA を使うなと書く。[[web-ebu-r128-itu-bs1770]]）
 - **2026-11-30 実測（正規化モードと符号化後のサンプルレート）**: FFmpeg 8.0.1 の 48 kHz 基準音では、`-ar` なしの dynamic は PCM で 192 kHz、内蔵 AAC で 96 kHz、linear は両方 48 kHz。2 パスでもピーク条件で dynamic に戻ったため、48 kHz 納品では `-af loudnorm=… -ar 48000` を使い、出力を `ffprobe` で確認する。測り方は `experiments/loudnorm-sample-rate/run.py`。2026-12-30 に別の素材（48 kHz のピンクノイズ、音量を 3 秒ごとに変える）で測り直しても同じで、`-ar` なしの 1 パス（dynamic）は PCM 192 kHz・AAC 96 kHz、2 パスで linear になったときは両方 48 kHz だった。
 - **2026-11-30 実測（測定 JSON の取り出し）**: FFmpeg 8.0.1 の `loudnorm` で `stats_file=stats.json` は未定義オプション扱いで終了コード 8、`print_format=json` は 2 パス目に必要な 5 項目を標準エラーに出した。この版の自動処理では標準エラーから JSON を取り出す。測り方は `experiments/loudnorm-stats-file/run.py`。
@@ -114,3 +114,5 @@ sources:
 - CoderDojo Japan の DojoCast 第 36 回（2026-12-01）が、このページの「loudnorm は条件を満たさないと黙って dynamic になる」から、書き出した後に測り直して差だけ足す作りにした、とページに書いている。目標は -16 LUFS、42 分の録画を約 3 分で仕上げた
 - 同ページ: **mp3 にすると平均が下がるので、mp3 も測る**（ポッドキャストは mp3 128 kbps）。この wiki の手順は mp4 の音しか測っていなかった。書き出す形ごとに測り直す
 - 同ページ: 雑音の除去・話者ごとの音量の差の打ち消しも含めて ffmpeg だけで Auphonic の作業を置き換え、過去の録音と Auphonic の書き出しの組（確かめ用 24 組）で、1 秒ごとの音量の相関は中央値 0.804、True Peak は全組 -1 dBTP 以下。この wiki では確かめていない
+
+- 2026-12-31（原典との照合）: `stats_file` の入った版を書き、作者のブログの引用を原文どおりにした。FFmpeg の最新の安定版は 9.1（2026-11-20）。入力の全体が 3 秒より短いときは、measured_* が無くても線形になる（`af_loudnorm.c` の読み）

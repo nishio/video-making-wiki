@@ -1,6 +1,6 @@
 ---
 type: source
-summary: スライドに動画を入れて流すときの形式と持ち方の公式記述（2026-11-09 時点）。PowerPoint は H.264＋AAC の .mp4 を推奨し、既定で埋め込み（リンクも可、ウェブ版は 256 MB まで）、動画に埋め込まれた字幕を表示でき、2505 以降で古い形式の対応を縮める。Keynote は QuickTime が扱える形式で、HEVC・ProRes を H.264 に変換する設定を持ち、ループと自動開始ができ、macOS 26.4 以降で字幕を表示できる。Google Slides は動画を YouTube か Drive から参照し（ファイルを抱え込まない）、Drive の再生は 1920×1080 まで、ループの記述は無い
+summary: スライドに動画を入れて流すときの形式と持ち方の公式記述（2026-11-09 時点）。PowerPoint は H.264＋AAC の .mp4 を推奨し、既定で埋め込み（リンクも可、ウェブ版は 256 MB まで）、動画に埋め込まれた字幕を表示でき、2505 以降で古い形式の対応を縮める。Keynote は QuickTime が扱える形式で、HEVC・ProRes を H.264 に変換する設定を持ち、ループと自動開始ができ、macOS 26.4 以降で字幕を表示できる。Google Slides は動画を YouTube か Drive から参照し（ファイルを抱え込まない）、Drive の再生は 1920×1080 まで、「Loop until stopped」でループできる
 video_types: [embed]
 url: https://support.microsoft.com/en-us/office/video-and-audio-file-formats-supported-in-powerpoint-d8b12450-26db-4c7b-a5c1-593d3418fb59
 author: Microsoft（PowerPoint サポート）／Apple（Keynote User Guide for Mac）／Google（Docs Editors Help、Google Drive Help）
@@ -38,7 +38,7 @@ sources:
 
 - 「Video and audio files must be in a format that QuickTime supports on your Mac」。だめなら iMovie・QuickTime Player・Compressor で .mov に
 - 既定ではクリックで再生。「You can set video or audio looping, or set the start time to make the media files play automatically when the slide appears」
-- YouTube と Vimeo のリンクを「web video」としてスライド内で再生できる（ネット接続が前提、推論）
+- YouTube と Vimeo のリンクを「web video」としてスライド内で再生できる（「You must be connected to the internet to play a video from the web」）
 - 「On macOS 26.4 or later, you can add subtitles to videos」（スライドショーで Closed Captions のボタン）
 - 形式の設定（Keynote > Settings > General の Adding Media）: 既定は元の形式のまま。「Optimize media for older devices」で HEVC・HEIC・ProRes を H.264・JPEG・PNG に変換、「Optimize media for iPhone, iPad, and Apple Vision Pro」で ProRes などを変換。元の形式のままだと「may not display on all devices」
 
@@ -53,7 +53,7 @@ sources:
 
 - **embed の書き出しは「H.264＋AAC の .mp4、1080p、30 か 60fps」で 3 つとも通る**（PowerPoint の推奨、Keynote は QuickTime が扱える、Drive は H.264＋AAC の MP4 を挙げ再生は 1080p まで）。経験の出力（ffprobe で 1920×1080・H.264/AAC を確かめていた。[[exp-sutra-sync-subtitles]]）はそのまま当てはまる
 - **4K や HEVC で書き出すと Google Slides（Drive）では 1080p で再生され、Keynote は変換の設定次第**。embed 用は 1080p の H.264 にしておくのが安全（推論）
-- **流しっぱなしの前提（[[embed]] の Updates）と再生の設定**: 流しっぱなしなら、PowerPoint は「Automatically」、Keynote は自動開始（start time）、Google Slides は「Play (automatically)」にする。ループさせたいなら Keynote が公式にループを持つ。PowerPoint と Google Slides は今回の公式ページでループを確かめられなかったので、**動画の中で必要な回数を繰り返して書き出す**方が依存が少ない（推論。[[exp-sutra-sync-subtitles]] は 3 回繰り返しを中に持っていた）
+- **流しっぱなしの前提（[[embed]] の Updates）と再生の設定**: 流しっぱなしなら、PowerPoint は「Automatically」、Keynote は自動開始（start time）、Google Slides は「Play (automatically)」にする。ループさせたいなら Keynote と Google Slides が公式にループを持つ。PowerPoint は公式ページでループを確かめられなかったので、**動画の中で必要な回数を繰り返して書き出す**方が依存が少ない（推論。[[exp-sutra-sync-subtitles]] は 3 回繰り返しを中に持っていた）
 - **会場で確実に流す**: PowerPoint は既定で埋め込み、Keynote はファイルを持つ、Google Slides は YouTube か Drive を参照するのでネットと権限に依存する（[[web-powerpoint-keynote-google-slides-video-playback]] の推測と同じ向き）
 - **字幕**: PowerPoint は動画に埋め込まれた字幕トラック、Keynote は macOS 26.4 以降で字幕。流しっぱなしの embed では、トラックの字幕を会場で表示させる操作に頼らず、焼き込みが確実（推論）
 - **音**: 3 つとも音量を下げる・消すことはできる（第 1 回のページ）。音量を揃えるのは書き出し時に（[[web-check-loudness-ffmpeg-loudnorm-ebur128]]）
@@ -75,6 +75,10 @@ sources:
 ## Open Questions
 
 - PowerPoint（現行版）の動画のループ・Rewind after Playing の公式記述を見つけられなかった（第 1 回と同じ）
-- Google Slides でループや開始・終了位置を設定できるか（現行ヘルプに記述なし）
+- Google Slides で開始・終了位置を設定できるか（読んだヘルプに記述なし。ループは「Loop until stopped」で可）
 - Keynote の「web video」はオフラインの会場で再生できない、は推論
 - PowerPoint の 2505 以降で非推奨になった形式の文の続きが取れていない
+
+## Updates
+
+- 2026-12-31（原典との照合）: Google Slides の動画には「Loop until stopped」がある（[ヘルプ](https://support.google.com/docs/answer/97447)）。11-09 の版に無かったのか、見落としたのかは分からない

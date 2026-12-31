@@ -1,6 +1,6 @@
 ---
 type: source
-summary: ffmpeg の loudnorm 2 パスを自動でやる Python の CLI「ffmpeg-normalize」（Werner Robitza、MIT ライセンス、v1.43.0 が 2026-10-14 に PyPI へ）。既定は EBU R128 の 2 パス・目標 −23 LUFS・LRA 7・TP −2、映像はコピー、出力は MKV と PCM。dynamic に黙って落ちるのを避ける `--keep-loudness-range-target` と `--auto-lower-loudness-target` を持ち、組み込みの preset `streaming-video` は −14 LUFS、`podcast` は −16 LUFS
+summary: ffmpeg の loudnorm 2 パスを自動でやる Python の CLI「ffmpeg-normalize」（Werner Robitza、MIT ライセンス、v1.47.10 が 2026-12-30 に PyPI へ）。既定は EBU R128 の 2 パス・目標 −23 LUFS・LRA 7・TP −2、映像はコピー、出力は MKV と PCM。dynamic に黙って落ちるのを避ける `--keep-loudness-range-target` と `--auto-lower-loudness-target` を持ち、組み込みの preset `streaming-video` は −14 LUFS、`podcast` は −16 LUFS
 video_types: [any]
 url: https://github.com/slhck/ffmpeg-normalize
 author: Werner Robitza（slhck）ほか 24 名の貢献者
@@ -44,7 +44,7 @@ sources:
 
 ### linear が dynamic に落ちる条件と回避（normalization-options）
 
-- 落ちるのは (1) 入力の LRA が目標の LRA より大きいとき、(2) 目標に上げると True Peak が上限を超えるとき、と書く。「At this time, the `loudnorm` filter in ffmpeg does not provide a way to force linear mode」
+- 落ちるのは (1) 入力の LRA が目標の LRA より大きいとき、(2) 目標に上げると True Peak が上限を超えるとき、と書く。loudnorm には線形を強制する手段が無い。1.47.0（2026-12-25）からは `--linear` があり、2 パス目に volume フィルタを使って全体を一定の量だけ上げ下げする（ピークが上限を超えるなら目標を自動で下げ、警告に出す）
 - 回避: `--keep-loudness-range-target`（目標 LRA を入力の LRA にする）、`--keep-lra-above-loudness-range-target`（入力が上回るときだけ）、`--auto-lower-loudness-target`（TP を超えないよう目標 I を自動で下げる）、`--lower-only`（上げない）
 - 推奨の組み合わせ: `ffmpeg-normalize input.wav --keep-loudness-range-target --auto-lower-loudness-target`
 - 線形の利点として「preserves the original dynamic range」「avoids potential artifacts or pumping effects」と書く（作者の説明。聴感の比較は示していない）
@@ -58,7 +58,7 @@ sources:
 
 ### 動かすのに要るもの
 
-- Python 3.10 以上と ffmpeg（「ffmpeg 7.x is recommended, although it works with 5.x and above」）。`pip3 install ffmpeg-normalize` か `uvx ffmpeg-normalize …`。ディストリのパッケージの ffmpeg は古いことが多いので静的ビルドを勧める
+- Python 3.11 以上と ffmpeg（3.10 なら 1.46.8 を使う）（「ffmpeg 7.x is recommended, although it works with 5.x and above」）。`pip3 install ffmpeg-normalize` か `uvx ffmpeg-normalize …`。ディストリのパッケージの ffmpeg は古いことが多いので静的ビルドを勧める
 - FAQ: 話し声には ffmpeg の `speechnorm` フィルタ（1 パス）も見よ、と書く
 
 ## この wiki への含意
@@ -94,3 +94,7 @@ sources:
 - `--auto-lower-loudness-target` で目標が下がった場合、−16 を狙って −17〜−18 になることがありうる。配信先で並んだときの差をどこまで許すか（西尾が決めること）
 - `streaming-video` preset の −14 の根拠を作者は書いていない
 - `-ar` の説明（EBU 正規化は 192 kHz に変える）と ffmpeg 本体のソース（線形なら上げない。[[web-check-loudness-ffmpeg-loudnorm-ebur128]]）の差。`-ar 48000` を常に付ければ実害はない
+
+## Updates
+
+- 2026-12-31（原典との照合）: 版を 1.47.10（Python 3.11 以上）に更新し、`--linear` を足した。下の手順のコマンドは 1.43.0 の時に書いたもの。`--linear` に替えると `ebu_pass2` が null になり、`normalization_type` での確かめ方は使えない（代わりは `--verify`）

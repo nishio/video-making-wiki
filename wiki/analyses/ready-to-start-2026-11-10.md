@@ -64,7 +64,7 @@ sources:
   ```bash
   mkdir -p ~/video-tools-trial/iris && cd ~/video-tools-trial/iris
   uv venv && . .venv/bin/activate && uv pip install iris-pse-detection==1.1.2 numpy
-  # 陽性対照: 全画面 5Hz・全画面 2Hz・左 20% だけ 5Hz の合成動画（ffmpeg -f lavfi … geq）を作り、それぞれ iris に通す
+  # 陽性対照: 全画面 5Hz・全画面 1Hz・左 20% だけ 5Hz の合成動画（ffmpeg -f lavfi … geq）を作り、それぞれ iris に通す
   # 本番: Mac から書き出し元を送る（scp <経文・真言の動画の作業場>/output/<アゲアゲ版>/<動画>.mp4 <ゲーミングPC>:~/video-tools-trial/iris/hype.mp4）
   ffprobe -v error -show_entries stream=r_frame_rate,avg_frame_rate,nb_frames hype.mp4   # CFR か確かめる
   iris hype.mp4 -j -o results/ ; echo "exit=$?"
@@ -378,7 +378,7 @@ sources:
 
 **開示**:
 - 合成音声（AivisSpeech・VOICEVOX）のナレーションを、YouTube で「AI use = Yes」にするか。YouTube が開示不要の例に挙げているのは「自分の声の複製」だけ（[[web-rights-youtube-genai-disclosure]]）。
-- Instagram・Facebook のリールに TTS の動画を出すときに、AI info を付けるか。Meta は「リアルな AI の声で語るリール」を、ラベルが要る例に挙げる。TikTok は、汎用の TTS ナレーションを開示不要と明記している。扱いが逆（[[web-rights-tiktok-meta-aigc-labels]]）。
+- Instagram・Facebook のリールに TTS の動画を出すときに、AI info を付けるか。Meta は「リアルな AI の声で語るリール」を、ラベルが要る例に挙げる（2026-11-09 の版。2026-12 からは写実的な画像も要ると報じられている）。TikTok は、汎用の TTS ナレーションを開示不要と明記している。扱いが逆（[[web-rights-tiktok-meta-aigc-labels]]）。
 - VOICEVOX の歌声の曲を、AI 生成の音楽として開示するか。
 - 画面・説明欄に焼き込む、モデル名・声の名前の定型文。
 - AI が書いたコードで描くモーションを名指しした規則は、どの配信先にも無い。YouTube は台本・インフォグラフィックの生成支援と字幕を開示不要としている。西尾の方式は対象外と読むのが自然（担当の読み）。
@@ -399,7 +399,7 @@ sources:
 - 自分の動画を Content ID で守るつもりがあるか。素材集の多くは、Content ID への登録を禁じている。
 
 **用途の禁止**:
-- 般若心経・Polis の系列で、政治・宗教の用途を禁じる素材と声を避けるか。対象は OpenTracks（旧 DOVA-SYNDROME）と、AivisSpeech の ACML の声（[[web-rights-cc-ofl-asset-license-checklist]]、[[web-means-sound-soundeffect-lab-maoudamashii-opentracks]]）。
+- 般若心経・Polis の系列で、政治・宗教の用途を禁じる素材と声を避けるか。対象は OpenTracks（旧 DOVA-SYNDROME。作曲者の許諾があれば可）と、AivisSpeech の ACML の声（[[web-rights-cc-ofl-asset-license-checklist]]、[[web-means-sound-soundeffect-lab-maoudamashii-opentracks]]）。
 
 **様式**:
 - アニメ OP のような様式を借りるとき、どこまで写すか。作風はアイデアで保護されないが、特定の作品の創作的表現が直接感じ取れれば侵害になりうる（文化庁 2024、[[web-rights-bunkacho-ai-copyright-style]]）。
@@ -513,3 +513,4 @@ sources:
 - 5・6 の「機械・必要なもの」に足りなかったこと（同ノートから）: Mac の Homebrew の ffmpeg には libass と drawtext が無い（ffmpeg-full を使う）。mp3 に書き出すなら mp3 も測る
 - 6 の「西尾が決めること」（YouTube に字幕ファイルを上げるか）について、同ノートは焼き込みと SRT の両方を出した
 
+- 2026-12-31（原典との照合）: 道具の版が進んだ。iris-pse-detection は 1.2.0、ffmpeg-normalize は 1.47.10、BudouX は 0.11.0（HTML の包み方が変わる）、stable-ts は開発が止まっている。手順の版は書いた時のまま残した。始める前に、それぞれの `web-check-*` の Updates を見る

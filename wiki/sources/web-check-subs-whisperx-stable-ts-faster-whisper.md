@@ -1,6 +1,6 @@
 ---
 type: source
-summary: Whisper 系で日本語の音声に語・字単位の時刻を付ける公開の道具 3 つ。faster-whisper（MIT、1.2.1＝2025-10-31）は word_timestamps を出す土台。WhisperX（BSD-2-Clause、3.8.6＝2026-05-25）は書き起こしの後に wav2vec2 の音素モデルで強制アライメントし、日本語は既定で jonatasgrosman/wav2vec2-large-xlsr-53-japanese を使う（字単位、空白なし言語として扱う）。stable-ts（MIT、2.19.1＝2025-08-16）は「既知の台本」を音声に合わせる align() と、SRT / VTT / ASS の書き出しを持つ。台本があるなら stable-ts の align か WhisperX の align に台本を渡すのが筋で、書き起こしの文字は使わない
+summary: Whisper 系で日本語の音声に語・字単位の時刻を付ける公開の道具 3 つ。faster-whisper（MIT、1.2.1＝2025-10-31）は word_timestamps を出す土台。WhisperX（BSD-2-Clause、3.8.6＝2026-05-25）は書き起こしの後に wav2vec2 の音素モデルで強制アライメントし、日本語は既定で jonatasgrosman/wav2vec2-large-xlsr-53-japanese を使う（字単位、空白なし言語として扱う）。stable-ts（MIT、2.19.1＝2025-08-16。2026-05-30 に開発が止まった）は「既知の台本」を音声に合わせる align() と、SRT / VTT / ASS の書き出しを持つ。台本があるなら stable-ts の align か WhisperX の align に台本を渡すのが筋で、書き起こしの文字は使わない
 video_types: [talk, embed, promo]
 url: https://github.com/m-bain/whisperX
 author: Max Bain ほか（WhisperX）／jianfch（stable-ts）／SYSTRAN（faster-whisper）
@@ -27,7 +27,7 @@ sources:
 |---|---|---|---|---|
 | faster-whisper | 1.2.1（2025-10-31） | MIT | ≥3.9 | Whisper を CTranslate2 で速く回す。`word_timestamps=True` で語の時刻 |
 | WhisperX | 3.8.6（2026-05-25。3.8.7rc1 が 2026-06-26） | BSD-2-Clause | 3.10〜3.13 | faster-whisper で書き起こし → VAD → wav2vec2 で強制アライメント → 任意で話者分離 |
-| stable-ts | 2.19.1（2025-08-16） | MIT | ≥3.8 | Whisper の時刻を安定させる、既知の文を音声に合わせる `align()`、SRT/VTT/ASS/TSV/JSON の書き出し |
+| stable-ts | 2.19.1（2025-08-16。開発は無期限停止） | MIT | ≥3.8 | Whisper の時刻を安定させる、既知の文を音声に合わせる `align()`、SRT/VTT/ASS/TSV/JSON の書き出し |
 
 ## 書いてあること
 
@@ -71,7 +71,7 @@ sources:
 - **機械**: ゲーミング PC の WSL（GPU）。CPU でも動く（`--device cpu --compute_type int8`）が遅い
 - **入れるもの**: stable-ts 2.19.1（＋faster-whisper 1.2.1 を使うなら `stable-ts[fw]`）、または whisperx 3.8.6。PyTorch は **RTX 5080（Blackwell）では CUDA 12.8 以上のビルドが要る**（WhisperX の README が CUDA 12.8 を指定。RTX 50 系の要件は推測）。費用 0、アカウント不要（話者分離を使わない限り）。モデルは初回に Hugging Face から自動で落ちる
 - **VRAM の見込み**: large-v3 / turbo の書き起こし＋wav2vec2 の整列で 4〜8GB（根拠: faster-whisper・WhisperX の README の数値から推測）。16GB で足りる
-- **成熟度**: WhisperX は 2026-06 まで更新が続く。stable-ts は 2025-08 が最新。faster-whisper は 2025-10
+- **成熟度**: WhisperX は 2026-06 まで更新が続く。stable-ts は PyPI の 2.19.1（2025-08-16）が最新で、2026-05-30 に開発の無期限停止を告げてリポジトリが読み取り専用になった（README「Development on this repository is indefinitely paused.」）。以後の修正は見込めないので、いまの版で動くかを先に確かめ、動かなければ WhisperX の align に替える。faster-whisper は 2025-10
 
 ### 最小の手順
 
@@ -114,3 +114,7 @@ EOF
 - 読経・真言のような、辞書に無い読み・反復の多い音声で整列が崩れないか（ASR の段で崩れた経験がある。[[exp-sutra-voicevox-singing]]）
 - 台本に数字・英字（「Opus 5.5」「LLM」）が混ざるとき、読みに直した台本で整列して、表示は元の表記に戻す、という二重の台本が要るか（[[exp-sutra-sync-subtitles]] の「表示の読みと発音を分ける」と同じ構造）
 - RTX 5080 と ctranslate2（faster-whisper）・PyTorch の組み合わせが WSL で素直に動くか
+
+## Updates
+
+- 2026-12-31（原典との照合）: stable-ts の開発停止を書き足した（GitHub の README と、リポジトリが archived であることを確かめた）

@@ -46,7 +46,7 @@ sources:
 ### Harding FPA（2026-11-09 時点の公式ページ）
 
 - 「compliance with international guidelines on Flashing and Spatial Patterns in Broadcast Video, including Ofcom, ITU, NAB-J and ISO」（NAB-J は日本民間放送連盟と読める）。2001 年から放送局・ポストプロダクション・規制当局が使っている、と書く
-- 手に入れ方（How to get a HardingFPA system）: 買う（sales@hardingfpa.com、電話）、**借りる**（HD-SDI のシステム、最短 1 週間）、**オンライン検査**（onlineflashtest.com / hardingtest.com、要登録）、QC の製品に組み込んだ提携先（Telestream Aurora、Venera）
+- 手に入れ方（How to get a HardingFPA system）: 買う（sales@hardingfpa.com、電話）、**借りる**（HardingFPA Desktop、英国内での使用のみ、最短 1 週間）、**オンライン検査**（onlineflashtest.com / hardingtest.com、要登録）、QC の製品に組み込んだ提携先（Telestream Aurora、Venera）
 - HardingFPA Desktop: 「Full perpetual licence with one time payment, and annual maintenance」か「Annual licence」。4K・8K・HDR は追加。「Current product version HardingFPA Desktop v6, containing Algorithm FPA v.3.5」「Available for 64-bit Windows and macOS」。**価格はページに無い**（問い合わせ）
 - 宣伝の主張: 「Physiologically defined analysis engine detects only genuine violations」、失敗箇所を色の「heat map」とフレームごとの表で示す、無料のビューアで結果を共有できる。英国 DPP（納品の技術規格）の認定機器、と書く
 - **hardingtest.com**（オンライン）: 「Online Test £30 Starting from」（自分でアップロード、平均 5 分）、「Manual Test £45 Starting from」（登録不要、落ちたら再検査無料、平均 10 分）。どちらも「Test using Ofcom / NAB / ITU-R BT.1702-3 Standards」。Netflix・BBC などのロゴを「Trusted By」に並べる（宣伝）
@@ -76,3 +76,7 @@ WCAG の Understanding は「動画は全画面で評価せよ」と書く（[[w
 - TRACE の新しい OSS（D2）が公開されたか。2026-11-09 時点のページには時期が書かれていない
 - epi-lens などの OSS の判定の中身・ライセンスは読んでいない
 - WCAG の「10 度の視野」と ITU の「画面の 25%」のどちらを西尾の動画の基準にするか（スマホの縦長全画面、会場の大画面で答えが変わる）
+
+## Updates
+
+- 2026-12-31（原典との照合）: 貸し出しは英国内での使用に限ることを足した。Online Test の £30 は 2 分未満からの長さ別の料金で、英国の VAT は別

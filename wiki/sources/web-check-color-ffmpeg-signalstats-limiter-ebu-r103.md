@@ -60,7 +60,7 @@ sources:
 
 - **ネット動画で効くのは「放送の範囲」より「色空間の札（タグ）」**。西尾の HTML の作り方は、canvas の PNG（sRGB・フルレンジの RGB）を ffmpeg で `-pix_fmt yuv420p` の H.264 にしている（[[exp-html-capture-pipeline]]）。このとき (1) どの行列で RGB→YUV にしたか、(2) 出力に BT.709 の札が付いているか、が配信先での色に効く。YouTube は札が無ければ BT.709 とみなすので、実際に BT.601 の行列で変換されていると色が少しずれる（推論。ffmpeg の既定の行列は文書に明記が無く、確かめていない）
 - 確かめ方は `ffprobe` の `color_space`・`color_primaries`・`color_transfer`・`color_range`。明示したいなら `-vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`（推測で組んだもの。GPU を積んだ Windows のゲーミング PC で確かめる）
-- **BRNG は「画面の何割が 16–235 の外か」の数字**。HTML で純白（#fff）・純黒（#000）を使うと、リミテッドレンジに変換された時点で 235・16 に収まるはずで、BRNG は出ないのが期待（推論）。出るなら変換か符号化の段ではみ出している。EBU は 1% を超えたら警告、と書く
+- **BRNG は「画面の何割が 16–235 の外か」の数字**。HTML で純白（#fff）・純黒（#000）を使うと、リミテッドレンジに変換された時点で 235・16 に収まるはずで、BRNG は出ないのが期待（推論）。出るなら変換か符号化の段ではみ出している。EBU の「1% を超えたら警告」は Preferred（8 bit で 5–246）を外れた画素の話で、BRNG の 16–235 とは範囲が違う
 - **limiter をかけるかどうか**: EBU は legaliser に慎重であれと書き、ネット配信では YouTube が自分でリミテッドに変換する。西尾の用途では「測って記録し、問題が出たら変換の設定を直す」で足り、limiter で切る場面は少ない（推論）
 - **閃光の検査との関係**: signalstats の YAVG・YDIF はコマごとの明るさとその変化。閃光の判定（[[web-motion-itu-r-bt1702-ofcom-nhk-minpo-flash-guidelines]]）の素朴な前段に使えるが、判定の基準そのものではない（判定の道具は閃光の担当のページ）
 - 型ごと: どの型にも共通（any）。embed で会場のプロジェクタに出すとき、PC の再生ソフトがリミテッドをフルとして扱うと黒が浮く・白が飛ぶ、という問題は放送の範囲の問題と同じ根（推測。会場での記録は無い）
@@ -91,6 +91,10 @@ sources:
 - ffmpeg が RGB の PNG を yuv420p にするときの既定の行列（BT.601 か BT.709 か）と札の有無。経験の書き出し（`-f image2pipe … -pix_fmt yuv420p`）で実物を ffprobe すれば分かる
 - YouTube のヘルプの冒頭の「Content Manager のパートナー向け」の注が、Color Space の節まで含むのか。一般の上げ手にも同じ扱いだと読んだが、確かめていない
 - X・Instagram・TikTok が色空間の札をどう扱うかの公式記述は見つけていない
-- BRNG（16–235 の外）と EBU の Preferred（5–246）は基準が違う。EBU に合わせるなら YMIN < 5 か YMAX > 246 のコマを数える
+- BRNG（16–235 の外）と EBU の Preferred（5–246）は基準が違う。EBU に合わせるなら、5–246 の外の画素が画面の 1% を超えるコマを数える（YMIN・YMAX は 1 画素でも動くので、候補を絞るところまで）。EBU は Y だけでなく RGB の各成分も対象にし、測る前にフィルタを通す
 - **2026-11-30 実測（RGB→YUV の行列とレンジ）**: FFmpeg 8.0.1・タグなし RGB PNG → H.264 4:2:0 の色票では、既定の黒／白／赤の Y は 16／235／81 で BT.601 指定と一致し、BT.709・limited は 16／235／63、BT.709・full は 0／255／54。BT.709 limited にそろえるには `scale=out_color_matrix=bt709:out_range=tv` と出力の対応するタグを指定し、`ffprobe` で確認する。この版では符号化時の `-colorspace bt709 -color_range tv` も同じ YUV 値になり、符号化済み映像への `h264_metadata` はタグだけを変えた。入力の原色と伝達特性が既に BT.709 なら `setparams=color_primaries=bt709:color_trc=bt709` で明示できる。SDR BT.2020 の色票を BT.709 に変換する場合は `colorspace=iall=bt2020:irange=tv:all=bt709:range=tv:format=yuv420p:fast=0` で原色・伝達特性も変換し、高彩度色が公称範囲を越える場合があったため符号値を別途確認する。測り方は `experiments/color-conversion/run.py`。2026-12-30 に別に書いた手順（単色の RGB PNG 5 色、320×240 と 1920×1080、FFmpeg 8.0.1）で測り直しても、既定は両方の大きさで BT.601 の指定と同じ値（赤の Y が 81、BT.709 なら 63）で、色空間とレンジのタグは付かなかった。
 - **2026-11-30 実測（BRNG と輝度の許容範囲）**: FFmpeg 8.0.1・8 bit、色差が中点の合成コマでは、Y=8 または 240 の画素を面積 6.25% 入れると `BRNG=0.0625` で、5〜246 の外にある Y は 0%。5〜246 の外が 1% を超えるかを輝度で検査するなら、`YMIN<5` または `YMAX>246` で候補を絞り、Y 平面で画素の割合を数える。Y=4 または 247 の画素が 3.125% の対照も測った。色差の判定は別途必要。測り方は `experiments/luma-range-check/run.py`。
+
+## Updates
+
+- 2026-12-31（原典との照合）: EBU の 1% が 5–246 の外の画素の話であることを、BRNG の説明と Open Questions に書き分けた

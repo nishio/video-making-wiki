@@ -19,7 +19,7 @@ sources:
 - **ffmpeg-filters の公式文書**（ffmpeg.org、2026-11-09 時点。ページは開発版の文書で、GPU を積んだ Windows のゲーミング PC の ffmpeg 9.0.1（Gyan の full build。[[exp-gaming-pc-ffmpeg-measurement-and-delivery]]）と細部が違いうる。手元では `ffmpeg -h filter=<名前>` で確かめる）
 - 閃光の検査そのものを行うフィルタは ffmpeg に**無い**。近いのは次の 2 つ:
   - **signalstats**: 「Evaluate various visual metrics that assist in determining issues associated with the digitization of analog video media.」フレームごとに `YAVG`（Y の平均、0〜255）などをメタデータに出す
-  - **photosensitivity**: 「Reduce various flashes in video, so to help users with epilepsy.」閃光を**減らす（書き換える）**フィルタ。オプションは `frames`（既定 30）、`threshold`（既定 1、小さいほど厳しい）、`skip`、`bypass`、`blend`（閾値を超えたフレームを、0 なら直前の採用フレームの複製、1 なら閾値までの混合に）。文書には判定の基準（どの規格か）も、検出結果の数値の出し方も書いていない
+  - **photosensitivity**: 「Reduce various flashes in video, so to help users with epilepsy.」閃光を**減らす（書き換える）**フィルタ。オプションは `frames`（既定 30）、`threshold`（既定 1、小さいほど厳しい）、`skip`、`bypass`、`blend`（9.1 から。9.0 系には無い。既定 1。閾値を超えたフレームを、0 なら直前の採用フレームの複製、1 なら閾値までの混合に）。文書には判定の基準（どの規格か）も、検出結果の数値の出し方も書いていない
 - 下の「画素ごとの近似」は、ITU-R BT.1702 と WCAG 2.x の定義（相対輝度の差 0.1、暗い側 0.8 未満、画面の 25% ／ 10 度の視野の 25%、1 秒に 3 回を超える閃光）を、本ページで numpy の手順に直したもの。**規格の正式な測定手順でも、IRIS・Harding FPA の再現でもない**
 
 ## 書いてあること（文書と定義から）
@@ -140,3 +140,7 @@ for r in csv.DictReader(open('hype_flash.csv')):
 - **2026-11-30 実測（部分的な明暗の面積と縮小）**: FFmpeg 8.0.1 の `scale=…:flags=area` を使った 768×432 の合成画像対で、幅 1 px の白線 320 px は 192×108 への縮小後、相対輝度差 0.1 以上の画素が 0 になった。384×216 では元画像に換算すると 640 px と過大に出た。細い発光部分の面積は原寸で測り、縮小像は候補区間の確認に使う。測り方は `experiments/local-flash-downscale/run.py`。
 - **2026-11-30 実測（photosensitivity の書き換え数と版）**: FFmpeg 8.0.1 の 60 コマの白黒合成入力（30 fps、`frames=30`）で、左 1/8 の変化は `threshold=0.5/1/2` で各 54／47／27 コマを変更し、全画面の変化はいずれも 57 コマを変更した。原画を維持する検査経路では `bypass=1` を指定すると全画素が一致した。この版では `blend` は未定義。規格との対応は未検証。測り方は `experiments/photosensitivity-filter/run.py`。
 - **2026-11-30 実測（片方向の輝度変化の計数）**: FFmpeg 8.0.1 で書き出した 30 fps の合成素材を線形相対輝度に戻し、隣接コマの差が 0.20 を超える箇所を数えた。1 秒で 4 段階明るくなる例は片方向 4・往復 0、明暗が交互の例は片方向 4・往復 2。片方向の場面転換を見る近似列には、相対輝度差の絶対値で数えた回数を使う。規格への適合判定は未実施。測り方は `experiments/one-way-luma-changes/run.py`。
+
+## Updates
+
+- 2026-12-31（原典との照合）: `blend` が 9.1 からであることを書いた。photosensitivity はソースでは、コマを格子に分けた差の合計を独自の閾値と比べていて、規格名は出てこない。結果はメタデータ `lavfi.photosensitivity.badness` に出る。上の 2Hz の合成動画は自前の計数の対照用で、IRIS の陰性の対照には使わない（[[web-check-flash-ea-iris]]）

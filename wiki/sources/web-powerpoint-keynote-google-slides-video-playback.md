@@ -37,7 +37,7 @@ sources:
 |---|---|---|---|
 | 既定の始まり方 | **In Click Sequence**: スライドの次の段へ進む操作（クリック、スペース、右矢印など）で再生 | 「Start movie on click」にチェックでクリックで開始、外すとスライドが出たら自動 | **Play (on click)**: スライドを送る操作で再生。「これが既定」 |
 | ほかの始まり方 | **Automatically**（前にアニメーションの段があればそれが先）、**When Clicked On**（動画そのものをクリックしたときだけ） | 「Play movie across slides」で複数スライドをまたいで流し続ける | **Play (automatically)**、**Play (manual)**（動画そのものをクリックしたとき。「以前はこれが既定だった」） |
-| ループ | 音声の説明に **Loop until Stopped**（Play/Pause を押すまで繰り返す）。動画の Loop until Stopped は現行の公式ページでは確かめられなかった（コミュニティ Q&A では Video Options にあるとされる） | **Repeat → Loop**（連続ループ）、**Loop Back and Forth**（順再生の後に逆再生）。「**次へ進むまで**繰り返す」と書く | 現行のヘルプには動画のループの記述が無い |
+| ループ | 音声の説明に **Loop until Stopped**（Play/Pause を押すまで繰り返す）。動画の Loop until Stopped は現行の公式ページでは確かめられなかった（コミュニティ Q&A では Video Options にあるとされる） | **Repeat → Loop**（連続ループ）、**Loop Back and Forth**（順再生の後に逆再生）。「**次へ進むまで**繰り返す」と書く | **Loop until stopped**（Format options の Video playback。2026-12-31 のヘルプで確認） |
 | トリミング | **Trim Video**: 開始（緑）と終了（赤）の印を動かす。コマ送りボタンあり。ウェブから挿入した動画はトリミングできない | Edit Movie の Trim スライダ | 現行のヘルプには記述が無い（第三者の手引きは開始・終了位置を設定できると書く。未確認） |
 | 音 | 音量（Volume）。音声にはフェードの長さ（Fade Duration） | 音量スライダ | 発表中に **m** で消音の切り替え（ショートカット一覧） |
 | 動画の出どころ | 埋め込み（ファイルが大きくなる）か、リンク（小さいが切れうる。同じフォルダに置け）。推奨は H.264 + AAC の .mp4。ウェブ版は 256 MB まで | ファイルを置く | **YouTube・URL・Google Drive** から。共有された発表で再生するには、発表者に動画ファイルの権限が要る |
@@ -93,3 +93,7 @@ sources:
 - ループと一時停止のどちらが聴衆の理解に良いかは、どの文献にも無い。Rosling の実演の分析（[[web-roslingifier-data-presentations]]）は「止める・遅くする・巻き戻す」の実例だが、比較実験ではない
 - Duarte の slide:ology 本文と Tufte のモノグラフ本体は読んでいない。動画やアニメーションの埋め込みについて、付録ページと論説の要約以上のことが書いてあるかは未確認
 - 動画を埋め込んだ発表ファイルを会場で再生して失敗した経験は、この wiki にまだ無い
+
+## Updates
+
+- 2026-12-31（原典との照合）: Google Slides の動画のループを足した（[[web-check-spec-powerpoint-keynote-google-slides-formats]]）

@@ -1,6 +1,6 @@
 ---
 type: source
-summary: 2026-11-09 時点で読めた X・Instagram・TikTok・LinkedIn・Bluesky の動画の公式仕様。X はヘルプ（2026-10-12 更新）でウェブからのアップロードを 1920×1200・40fps・25 Mbps まで、無料は 140 秒・512MB、60 秒以下はループと書き、開発者文書は 60fps まで・既定で 20 分・8GB と書いて食い違う。Instagram と TikTok の利用者向けヘルプは JS で本文が取れず、開発者向け API の仕様（Reels 23–60fps・3 秒〜15 分・300MB、TikTok 23–60fps・最大 4GB）と広告仕様で代えた。LinkedIn は 15 分・5GB・10–60fps・1:2.4〜2.4:1（ヘルプは 2 年前の更新）。Bluesky は公式ブログで 60 秒（2024-09）、以後の引き上げは二次情報
+summary: 2026-11-09 時点で読めた X・Instagram・TikTok・LinkedIn・Bluesky の動画の公式仕様。X はヘルプ（2026-10-12 更新）でウェブからのアップロードを 1920×1200・40fps・25 Mbps まで、無料は 140 秒・512MB、60 秒以下はループと書き、開発者文書は 60fps まで・既定で 20 分・512MB と書き、長さとコマ数が食い違う。Instagram と TikTok の利用者向けヘルプは JS で本文が取れず、開発者向け API の仕様（Reels 23–60fps・3 秒〜15 分・300MB、TikTok 23–60fps・最大 4GB）と広告仕様で代えた。LinkedIn は 15 分・5GB・10–60fps・1:2.4〜2.4:1（ヘルプは 2 年前の更新）。Bluesky は公式アプリのソースと lexicon で 10 分・300MB（2024-09 の公式ブログの 60 秒は古い）
 video_types: [promo]
 url: https://help.x.com/en/using-x/x-videos
 author: X Corp.／Meta（Instagram Graph API、Meta 広告ガイド）／TikTok（for Developers、Ads Help）／LinkedIn（ヘルプ、Microsoft Learn の API 文書、広告ページ）／Bluesky Social
@@ -48,10 +48,10 @@ sources:
   - 自動再生は既定でオン（設定で切れる）。字幕は端末の音を切ると見える、iOS・Android はタイムラインで自動表示（字幕ファイルの付いた動画の話）
   - 通常の投稿でカバー（サムネイル）を選ぶ方法は書かれていない
 - **API の Best practices**（docs.x.com）:
-  - 既定の口座: Post の動画は「0.5 seconds–20 minutes」「8 GB」。Premium／認証済み: 125 分・16 GB。「Post-video caps match the X app」と書く
+  - 既定の口座: Post の動画は「0.5 seconds–20 minutes」「512 MB」。Premium／認証済み: 6 時間・16 GB（2026-12-31 確認）。「Post-video caps match the X app」と書く
   - 推奨: H.264 High、30 か 60 FPS、1280×720（横）・720×1280（縦）・720×720、映像 5,000 kbps 以上、AAC LC 128 kbps 以上。「Subscribed users can upload a 1080p video and get 1080p playback. Unsubscribed users can upload a 720p video and get a 720p playback」
   - 必須: 60 FPS 以下、32×32〜1280×1024、縦横比 1:3〜3:1、画素比 1:1、**YUV 4:2:0 のみ**、AAC-LC（HE-AAC 不可）、モノかステレオ、open GOP 不可、プログレッシブ
-  - 字幕: media_category に `subtitles`、media_type に `text/srt` と `text/vtt`（API で字幕ファイルを付ける経路）
+  - 字幕: media_category に `subtitles`、media_type の一覧には `text/srt` と `text/vtt` があるが、Best practices は「SRT only」・1 MB まで。SRT で渡す（API で字幕ファイルを付ける経路）
 
 ### Instagram（Meta）
 
@@ -70,7 +70,7 @@ sources:
 
 ### LinkedIn
 
-- **ヘルプ「Video sharing troubleshooting」**（Last updated: 2 years ago）: MP4・MOV・AVI・WEBM・MKV など。最大 5 GB・最小 75 KB、**最長 15 分**、最短 3 秒（PC）・2 秒（アプリ）、256×144〜4096×2304、**1:2.4〜2.4:1**、**10〜60 fps**、192 kbps〜30 Mbps。端（上下左右）に重要な要素を置かない（安全域は画像のみ）
+- **ヘルプ「Video sharing troubleshooting」**（Last updated: 2 years ago）: MP4・MOV・AVI・WEBM・MKV など（別のヘルプ a564109 の表は MP4・MOV・WEBM・MKV だけで、WEBM と MKV は一部の端末のみ。MP4 か MOV が無難）。最大 5 GB・最小 75 KB、**最長 15 分**、最短 3 秒（PC）・2 秒（アプリ）、256×144〜4096×2304、**1:2.4〜2.4:1**、**10〜60 fps**、192 kbps〜30 Mbps。端（上下左右）に重要な要素を置かない（安全域は画像のみ）
 - **Videos API**（ms.date 2026-02-12）: 3 秒〜30 分、75 KB〜500 MB、MP4（広告を含む API の仕様）。字幕ファイル 1 本、**英語のみ**、`"format": "SRT"`。サムネイルを上げられ、上げなければ自動生成
 - 広告の FAQ: 4:5・9:16・16:9・1:1、3 秒〜30 分、75KB〜500MB、「videos autoplay without sound」なので字幕を強く勧める
 
@@ -78,7 +78,7 @@ sources:
 
 - **公式ブログ**（2024-09-11）: 1 投稿に 1 本、「Videos can be up to 60 seconds long」、.mp4・.mpeg・.webm・.mov、自動再生は既定でオン、字幕を付けられる、1 日 25 本／10 GB
 - **開発者文書**: メール確認済みの口座のみ、1 日の上限あり、aspectRatio を埋め込みに付ける。数値の上限は書いていない
-- **二次情報**: MacRumors（2025-03-11）は v1.99 で 3 分に、OpenTweet（2026-10-10 確認と記す）は lexicon と公式アプリのソースを根拠に 10 分・300 MB・字幕は VTT を 20 本まで（各 20,000 バイト）と書く。**原典（lexicon）は今回取得できていない**
+- **二次情報**: MacRumors（2025-03-11）は v1.99 で 3 分に、OpenTweet（2026-10-10 確認と記す）は lexicon と公式アプリのソースを根拠に 10 分・300 MB・字幕は VTT を 20 本まで（各 20,000 バイト）と書く。2026-12-31 に一次資料で確認: 公式アプリのソース（`src/lib/constants.ts`）は 10 分・300 MB、lexicon は 300 MB・mp4・字幕は VTT を 20 本まで（各 20,000 バイト）
 
 ## この wiki への含意
 
@@ -87,7 +87,7 @@ sources:
 - **X の長さ**: ヘルプの無料 140 秒と API の既定 20 分が食い違う（API は「match the X app」と書く）。西尾の X 用（47〜87 秒）はどちらでも収まる
 - **最初のコマがカバーになる**: Instagram（thumb_offset の既定 0）と TikTok（未指定なら最初のコマ）は API でそう書く。X は通常投稿のカバーの記述が無い。経験の「最初のコマにサムネイルを焼き込む」（[[exp-html-capture-pipeline]]）は TikTok・Instagram の API 経由でも同じ考え方が効き、API ならカバーのコマを指定し直せる
 - **セーフゾーン**: Meta のリール広告は下 35%・上 14%・左右 6%（[[promo]] の表の「下 35%」と同じ出典の系列）。西尾の下端の進捗バーは、この範囲に入る
-- **字幕ファイル**: X（API）は SRT/VTT、LinkedIn（API）は SRT・英語のみ、Bluesky は VTT（二次）、YouTube は SRT/VTT など（[[web-check-spec-youtube-upload-shorts]]）。日本語の字幕ファイルを付けられることが公式に読めたのは X の API と YouTube だけ。無音で見られる面では焼き込み字幕が確実（[[promo]]）
+- **字幕ファイル**: X（API）は SRT、LinkedIn（API）は SRT・英語のみ、Bluesky は VTT（lexicon）、YouTube は SRT/VTT など（[[web-check-spec-youtube-upload-shorts]]）。日本語の字幕ファイルを付けられることが公式に読めたのは X の API・YouTube・Bluesky。無音で見られる面では焼き込み字幕が確実（[[promo]]）
 - **縦横比**: 4:5 は X（ヘルプの範囲内）、LinkedIn（1:2.4〜）、Instagram（API の範囲内、推奨は 9:16）、YouTube（Shorts に分類）で通る。TikTok は API の範囲（画素数の制限のみ）で通るが、推奨は 9:16
 
 ## 着手の仕方（未検証。ゲーミング PC で確かめる）
@@ -109,6 +109,10 @@ sources:
 
 - Instagram・TikTok の利用者向けヘルプが読めず、アプリから上げるときの上限（長さ・サイズ）は API・広告の仕様からの推定にとどまる
 - X のヘルプ（無料 140 秒・40fps）と API（既定 20 分・60fps）のどちらが実際の UI の制限か。上げて確かめるしかない
-- Bluesky の現行の上限（3 分か 10 分か、100MB か 300MB か）は原典未確認
+- （解決、2026-12-31）Bluesky の現行の上限は 10 分・300MB。公式アプリのソースと lexicon で確認
 - 各社が再生時に音量を正規化するか、色空間の札をどう扱うかは公式の記述を見つけていない
 - LinkedIn のヘルプは「2 years ago」の更新で、API（30 分・500MB）とも違う
+
+## Updates
+
+- 2026-12-31（原典との照合）: X の開発者文書の容量（8GB → 512MB）と Premium の長さ、Bluesky の上限を、いまの一次資料に合わせた。TikTok の仕様は数値が同じまま [Media Requirements](https://developers.tiktok.com/doc/content-posting-api-media-requirements)（2026-12-16 更新）へ移っている

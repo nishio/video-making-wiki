@@ -24,7 +24,7 @@ sources:
 
 C2PA（Coalition for Content Provenance and Authenticity）の仕様を実装した公式の道具 c2patool の README と docs（GitHub、Apache-2.0）、Rust の SDK c2pa-rs の対応形式表、CAI のオープンソース文書の信頼リストのページ、Adobe Content Authenticity（Beta）のヘルプ、配信先の公式ヘルプ。仕様そのもの（C2PA Specification 2.x）は読んでいない。
 
-版: c2patool は 2026-09 に c2pa-rs の monorepo から独立した repo に戻った（README「v0.27.15 以前は c2pa-rs の Releases に `c2patool-vX.Y.Z` で」）。独立後の最新は **v0.28.6（2026-11-06）**、v0.28.0 が 2026-09-22。月に数回出ている。c2pa-rs は c2pa-v0.91.11（2026-11-04）。
+版: c2patool は 2026-09 に c2pa-rs の monorepo から独立した repo に戻った（README「v0.27.15 以前は c2pa-rs の Releases に `c2patool-vX.Y.Z` で」）。2026-12-31 時点の最新は **v0.29.1（2026-12-11）**（このページの手順は 0.28.6 で書いた）、v0.28.0 が 2026-09-22。月に数回出ている。c2pa-rs は c2pa-v0.91.11（2026-11-04）。
 
 ## 書いてあること
 
@@ -62,7 +62,7 @@ C2PA（Coalition for Content Provenance and Authenticity）の仕様を実装し
 ### Adobe Content Authenticity（Beta、ヘルプの更新日 2025-09-02）
 
 - 無料の Web アプリで、自分の名前・SNS アカウント・生成 AI の学習の希望を付けて「署名」できる（デスクトップのみ）
-- **対象は JPG と PNG だけ**（50 ファイルまで、1 つ 20MB まで、256×256 以上、RGB）。動画は対象外と書いている
+- **対象は JPG と PNG だけ**（50 ファイルまで、1 つ 20MB まで、256×256 以上、RGB）。動画は挙がっていない（書いてあるのは JPG と PNG だけ）
 - 付けた情報はファイルと Adobe の公開クラウドに保存され、「埋め込みメタデータ・見えない透かし・デジタル指紋で、**C2PA に対応しないプラットフォームがメタデータを消しても**つながりが残る」と書いている
 
 ### 配信先が C2PA をどう扱うか（各社の公式ヘルプ）
@@ -125,3 +125,7 @@ C2PA（Coalition for Content Provenance and Authenticity）の仕様を実装し
 - 個人が C2PA trust list に辿れる証明書を得る方法と費用（CAI の文書には適合プログラムの話だけ）
 - IPTC digitalSourceType の各値の正確な定義（cv.iptc.org の語彙ページは読んでいない）
 - Premiere Pro・Media Encoder の書き出しで動画に C2PA を付ける機能（Adobe のヘルプが Access Denied で、保存版も無く読めなかった）
+
+## Updates
+
+- 2026-12-31（原典との照合）: 最新の版を書いた。0.29 で動きが変わったかは見ていない

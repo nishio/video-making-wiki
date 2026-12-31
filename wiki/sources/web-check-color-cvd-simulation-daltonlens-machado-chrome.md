@@ -50,7 +50,7 @@ sources:
 - 模擬は 1 回の 3×3 行列の積（Eq. 1）。強さ 1.0（2 色覚に当たる）の行列（Table 1、行は出力の R, G, B）:
   - Protan: `0.152286 1.052583 -0.204868 / 0.114503 0.786281 0.099216 / -0.003882 -0.048116 1.051998`
   - Deutan: `0.367322 0.860646 -0.227968 / 0.280085 0.672501 0.047413 / -0.011820 0.042940 0.968881`
-  - Tritan: `1.255528 -0.076749 -0.178779 / -0.078411 0.930809 0.147602 / 0.004733 0.691367 0.303900`
+  - Tritan: `1.255528 -0.076749 -0.178779 / -0.078411 0.930809 0.147602 / 0.004733 0.691367 0.303900`（T 型の全欠損は、論文がモデル化を控えると書いている。DaltonLens の引用による。論文の本文は未読）
 - 中間の強さは近い 2 行列を線形補間してよい、と書く。行列を線形 RGB にかけるかガンマのままかは、補助ページの Tutorial には書かれていない（DaltonLens の追記の論点）
 
 ### Chrome DevTools と Puppeteer
@@ -89,7 +89,7 @@ sources:
     # 並べて 1 枚に
     ffmpeg -i f_12_5.png -i sim_protan.png -i sim_deutan.png -i sim_tritan.png -filter_complex "[0][1][2][3]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0" cvd_grid.png
     ```
-    `-m auto` は README の既定（手法を自動で選ぶ）。T 型に Brettel が選ばれるかは手元で確かめる
+    `-m auto` は README の既定（手法を自動で選ぶ）。ソースでは、T 型は Brettel 1997、P 型・D 型は強さ 1 で Viénot 1999、1 未満で Machado 2009 を選ぶ
   - B（capture.mjs に足す。推測で補ったコード）:
     ```js
     for (const t of ['none','protanopia','deuteranopia','tritanopia','achromatopsia']) {
@@ -106,5 +106,9 @@ sources:
 - Chrome の模擬が `toDataURL` に乗らないかは推論のまま
 - DaltonLens の「Machado は 2 色覚で低評価」は当事者の reddit での反応の集計で、統制した実験ではない
 - 模擬は平均的な観察者のもの。西尾の動画を当事者に見てもらった記録は wiki に無い
-- DaltonLens-Python の `auto` がどの手法を選ぶかは README に明記が無い
+- （解決、2026-12-31）DaltonLens-Python の `auto` がどの手法を選ぶかは README に無いが、[ソース](https://github.com/DaltonLens/DaltonLens-Python/blob/master/daltonlens/simulate.py)に書いてある。T 型は Brettel 1997、P 型・D 型は強さ 1 で Viénot 1999、1 未満で Machado 2009（master を見た。PyPI の 0.1.5 とは突き合わせていない）
 - **2026-11-30 実測（色覚シミュレーションを画像に残す）**: Chromium Headless Shell 156.0.8078.4 の 4 色の canvas で、CDP の `Emulation.setEmulatedVisionDeficiency` を none／deuteranopia／protanopia にすると、`toDataURL()` の内容は全条件で一致し、`Page.captureScreenshot` の PNG は 3 条件で異なった。表示のシミュレーションを残すときはページを撮影する。測り方は `experiments/chromium-color-vision/run.py`。
+
+## Updates
+
+- 2026-12-31（原典との照合）: `auto` が選ぶ手法と、Machado の T 型の限界を書き足した
