@@ -109,6 +109,6 @@ sources:
 | 真言言えるかな？【中ボス慈救咒・ラスボス火界咒】 | https://youtu.be/KLWEdhb-Ajk | [[exp-sutra-hype-editions]] | 真言言えるかな |
 | 般若心経のカノン｜Heart Sutra Canon | https://www.youtube.com/watch?v=zLO-0EyS_CM | [[exp-sutra-songs-on-music]] | カノン v2（2026-11-08 公開・3:22、同ページの Updates） |
 | 般若心経のカノン(Heart Sutra Canon) | https://youtu.be/KjvsBlcZVtk | [[exp-sutra-songs-on-music]] | v1（2026-09-27 公開）と思われるが未確認 |
-| 般若心経 | https://www.youtube.com/watch?v=Y9366zKpRRI | 未確認 | どの版か分からない。上の表で YouTube に出ているとあるのは般若心経の解説版（[[exp-sutra-sync-subtitles]]）だが、この URL との対応は確かめていない |
+| 般若心経 | https://www.youtube.com/watch?v=Y9366zKpRRI | [[exp-sutra-sync-subtitles]] | 解説版（同期解説、107 秒、2026-08-12 公開）。長さと、説明欄の「9 画面」が制作の記録と一致する |
 
 - Open Questions の「公開した4本」は、この 6 本に読み替える。事例紹介 [[nishio-works]] に載せた（西尾「なんで？のせていいよ」）
