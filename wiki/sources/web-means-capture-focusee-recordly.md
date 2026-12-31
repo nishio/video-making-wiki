@@ -29,7 +29,7 @@ sources:
 - 「Auto zoom follows clicks and typing sections to emphasize key actions ... no manual keyframing needed」。カーソルに合わせた 3D の傾き（3D Motion）。既存の動画を読み込んで効果を付けることもできる。iOS・Android を USB で繋いで録れる
 - 「Is FocuSee available on Mac and Windows? Yes」。動作環境は Windows 10 以降、macOS 10.15 以降（12.3 以上で最適）、RAM 8GB 以上
 - **試用**: 「FocuSee offers a free trial that allows you to explore standard features and export one high-quality video in up to 4K resolution for free. Some advanced AI-powered features require a subscription and credits to use」
-- **料金（2026-11-09 の表示）**: Standard 年 $49.99（元値表示 $179.99）、月 $19.99。Advanced 年 $79.99（年 3,600 クレジット）、月 $24.99（月 300 クレジット）、買い切り $199.99（2.x の永続利用、1,000 クレジットは 1 年有効、最大 5 台）。どの版も 4K・60fps、透かしの除去あり。AI の字幕・無音除去・声の補正・アバターはクレジットを消費
+- **料金（2026-11-09 の表示）**: Standard 年 $49.99（元値表示 $179.99）、月 $19.99。Advanced 年 $79.99（年 3,600 クレジット）、月 $24.99（月 300 クレジット）、買い切り $199.99（2.x の永続利用、1,000 クレジットは 1 年有効、最大 5 台）〔2026-12-31 は $299.99、3.x の永続利用〕。どの版も 4K・60fps、透かしの除去あり。AI の字幕・無音除去・声の補正・アバターはクレジットを消費
 - 買い切りは「use the current version (e.g. Version 2) forever, but upgrading to the next major version (e.g. Version 3) comes at an additional upgrade cost」。返金は年・買い切り 60 日、月 7 日（使った AI クレジットの分は引く）
 - 有効化は「sign up and log into your account using the email you entered when purchasing」
 
@@ -69,3 +69,7 @@ sources:
 - FocuSee の AI 機能の処理場所（端末かクラウドか）とデータの扱い
 - Recordly の「zoom suggestions」の根拠がクリックかカーソルの動きか（README は「based on cursor activity」とだけ書く）
 - 両者とも、Playwright で CDP から動かした操作に自動ズームが付くか（OS の入力が起きないので付かないはず。推測）
+
+## Updates
+
+- 2026-12-31（原典との照合）: FocuSee の買い切りは $299.99 になり、対象は 3.x。年 $49.99・$79.99、月 $19.99・$24.99 は同じ。Recordly は v2.0.0 が 2026-12-12 に出た（上の記述は v1.4.0 のもの）。画面が作り直され、録画中にズームの印を付けるキー（Windows は Ctrl+Alt+Z）、字幕の SRT・VTT の書き出し、動画をリンクで共有する機能（クラウドに上がる）が入った（[リリースノート](https://github.com/webadderallorg/Recordly/releases/tag/v2.0.0)、使っていない）

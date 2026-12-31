@@ -57,9 +57,9 @@ sources:
 | 2D/3D | Blender の `-b -P`（bpy）、Grease Pencil | 光線追跡の質感、立体の文字、手描きの 2D アニメ | promo、talk | gWin | 無料。作ったものは作者のもの | 5.2.3 LTS。5.0 と 4.3 で API が変わった | [[web-means-3d-blender-bpy-cli]]、[[web-means-3d-blender-grease-pencil]] |
 | 人物・声 | ユーザー辞書（VOICEVOX・AivisSpeech）の repo 管理 | 読み違いの直しを台本と一緒に版管理する | talk、embed | gWin | 無料 | AivisSpeech はモーラの pitch と長さを無視する | [[web-means-voice-voicevox-aivisspeech-user-dictionary]] |
 | 人物・声 | Style-Bert-VITS2、GPT-SoVITS、Qwen3-TTS | 自分の声の学習・ゼロショット、別の声質 | any | gW | SBV2 は AGPL、GPT-SoVITS は MIT、Qwen3-TTS は Apache-2.0 | SBV2 は 2025-08 から更新なし、GPT-SoVITS は V5（2026-10） | [[web-means-voice-style-bert-vits2]]、[[web-means-voice-gpt-sovits]]、[[web-means-voice-fish-qwen3-sarashina-kokoro]] |
-| 人物・声 | COEIROINK | 別の声 | any | gWin | クレジット必須 | v2.13.0 | [[web-means-voice-coeiroink-terms]] |
+| 人物・声 | COEIROINK | 別の声 | any | gWin | クレジット必須 | v2.15.1（2026-12-15） | [[web-means-voice-coeiroink-terms]] |
 | 人物・声 | 商用 TTS（Google Chirp 3 HD の yomigana、Azure、ElevenLabs、OpenAI） | 読みとアクセントを台本に書ける（Google だけ） | any | どこでも（API） | 要アカウント・課金。OpenAI の tts-1 系は 2027-01-06 に終了 | — | [[web-means-voice-google-azure-openai-elevenlabs-tts]] |
-| 人物・声 | 声の複製（ElevenLabs、Google、ローカル） | 本人の声のナレーション | any | API か gW | 同意・本人確認の条件がそれぞれ違う | — | [[web-means-voice-elevenlabs-google-openai-voice-clone-consent]] |
+| 人物・声 | 声の複製（ElevenLabs、Google、ローカル） | 本人の声のナレーション | any | API か gW | 同意・本人確認の条件がそれぞれ違う。Google は Instant Custom Voice の新規の申請を終え、Gemini 3.8 TTS に移った | — | [[web-means-voice-elevenlabs-google-openai-voice-clone-consent]] |
 | 人物・声 | 口の同期（LatentSync 1.5、MuseTalk）、音声駆動の人物（InfiniteTalk、LongCat-Video-Avatar） | 既存の映像の口を直す、台詞の音声で顔ごと動かす | promo、talk | gW、GPU 要（LatentSync 1.5 で 8GB） | MuseTalk は MIT、Wav2Lip は商用禁止 | — | [[web-means-voice-latentsync-musetalk-lipsync]] |
 | 人物・声 | アバター（HeyGen、Live2D） | 撮影なしで本人が話す動画 | talk | API | Live2D は売上 1,000 万円が境で、企業の活動は非営利と認めない | — | [[web-means-voice-heygen-live2d-avatar]] |
 | 音 | ACE-Step 1.5 | 尺と BPM を指定したオリジナルの曲を手元で作る | promo、talk、embed | gW、GPU 要（12〜16GB 帯） | 重みは MIT、生成物の商用可 | 2026-02 | [[web-means-sound-ace-step-yue2-diffrhythm]] |
@@ -180,7 +180,7 @@ sources:
 
 - 「実物の収録」の分野に、**撮った素材の編集を AI にさせる手段**を足す（22 ページ、横断は [[ai-editing]]）。
   - 自動カット: auto-editor 31.8.0（無音・動きで荒切りし、Premiere・Resolve の XML を出す。ゲーミング PC の WSL、0 円、[[web-edit-auto-auto-editor]]）
-  - テキストで編集: Premiere（日本語に対応）、Resolve Studio の IntelliScript（台本から荒つなぎ、$236）。Descript は日本語に使えない（[[web-edit-text-davinci-resolve-intelliscript-studio]]、[[web-edit-text-descript-underlord]]）
+  - テキストで編集: Premiere（日本語に対応）、Resolve Studio の IntelliScript（台本から荒つなぎ、$295）。Descript は日本語に使えない（[[web-edit-text-davinci-resolve-intelliscript-studio]]、[[web-edit-text-descript-underlord]]）
   - 切り抜き: OpusClip など商用と OpenShorts などの OSS。どれも「文字起こし → LLM が区間を選ぶ」（[[web-edit-auto-opusclip]]、[[web-edit-auto-openshorts-ai-youtube-shorts-generator-supoclip-autoclip]]）
   - LLM のエージェント: OTIO で編集ソフトに渡す、ffmpeg で切り貼り、Resolve Studio 21.1 の組み込み MCP、video-use などの skill（[[web-edit-agent-opentimelineio-edl-fcpxml]]、[[web-edit-agent-video-use-and-claude-code-editing-examples]]）
 - 増える表現: 講演・LT の録画を詰めた版、長い録画からの切り抜き、編集ソフトで直せる下書きのタイムライン。ペース・筋・ショット選びは研究で人に及ばない（[[web-edit-research-timeline-bench-medit-bench]]）

@@ -91,8 +91,8 @@ sources:
 ## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何が表現できるようになるか**: 読みとアクセントを台本と一緒に版管理したナレーション。効く型は talk・embed（流しっぱなしで読み違いを話し手が補えない embed で特に効く）
-- **機械**: ゲーミング PC の Windows。入れるもの: **なし**（AivisSpeech Engine 1.2.0 は GPU を積んだ Windows のゲーミング PC に既に入っている。[[exp-qualia-video]]）。VOICEVOX でも試すなら Engine 0.26.1 の配布版（費用 0、クレジット必須）。アカウント不要
-- **成熟度**: VOICEVOX Engine は 2026-10-31 に 0.26.1、更新が続いている。AivisSpeech Engine は 1.2.0（2026-04-30）以後リリースは dev のみ、push は 2026-10-31
+- **機械**: ゲーミング PC の Windows。入れるもの: **なし**（AivisSpeech Engine 1.2.0 は GPU を積んだ Windows のゲーミング PC に既に入っている。[[exp-qualia-video]]。読みの推定が大きく変わった 1.3 系を先に試すなら、頁末の Updates）。VOICEVOX でも試すなら Engine 0.26.1 の配布版（費用 0、クレジット必須）。アカウント不要
+- **成熟度**: 2026-12-31 時点の最新は VOICEVOX Engine 0.27.0（2026-12-26）、AivisSpeech Engine 1.3.1（2026-12-04）。どちらも更新が続いている
 - **最小の手順**（PowerShell。エンドポイントは README から、PowerShell の書き方は推測）:
   ```powershell
   Start-Process '<AivisSpeech Engine 1.2.0 の置き場>\run.exe' -WindowStyle Hidden
@@ -119,3 +119,10 @@ sources:
 - AivisSpeech の「複合語や英単語は辞書が効かないことがある」がどの程度の頻度か（実測なし）
 - VOICEVOX core（C API）の辞書の扱い（[[exp-gaming-pc-tts-and-singing]] の経路で辞書が使えるか）
 - `accent_type` の値をどう決めるか。辞書（NHK アクセント辞典など）を引くのか、耳で決めるのか。tdmelodic の説明は読んでいない
+
+## Updates
+
+- 2026-12-31（原典との照合）: AivisSpeech Engine 1.3.0（2026-11-29）で、日本語の読みの推定が作り直された。[リリースノート](https://github.com/Aivis-Project/AivisSpeech-Engine/releases/tag/1.3.0)は、読み間違いが 1.2.0 の約半分（社内の測定で、読みの誤り率 1.25% → 0.64%）、文脈で読みが変わる語（「人気」「上手」など）の読み分け、日付・数字・英単語の正規化の改善を挙げる。作り手の測定で、ここでは試していない
+  - 同じ台本でも読みとアクセントが変わりうる。前に作った動画の一部だけを焼き直すときは 1.2.0 のまま使い、新しい動画から 1.3 系にするのが安全（推測）
+  - エディタ 1.3.0（2026-12-05）には、ユーザー辞書の読み込みと書き出し、複数のアクセント句を持つ語の登録が入った
+  - 「複合語や英単語に関しては、単語の優先度にかかわらず、辞書への登録内容が反映されないことがあります」は、いまの README にも残っている。モーラの pitch と長さを無視する点も変わらない

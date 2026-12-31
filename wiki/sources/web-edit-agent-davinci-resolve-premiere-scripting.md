@@ -1,6 +1,6 @@
 ---
 type: source
-summary: 編集ソフトを外のプログラム（エージェント）から動かす口。DaVinci Resolve の scripting API（README v21.0.4）は Python/Lua で timeline の作成・区間を指定した追加・マーカー・書き出しまでできるが、外部のプロセスからの接続は Studio（$236）だけ。21.1（2026-09-08）で Studio に Claude Code などとつなぐ組み込みの MCP サーバーが入り、外部からの scripting は Studio の機能と明記された（業界誌の記事による。Blackmagic の一次資料は未読）。Premiere は UXP（JavaScript、Premiere の中で動くプラグイン）が正式になり、CEP は 2027-12 に新規受付停止・2028-12 に既定で無効・2029-12 に同梱終了と Adobe が公表した。ExtendScript はこの移行の対象外で終了日は無い
+summary: 編集ソフトを外のプログラム（エージェント）から動かす口。DaVinci Resolve の scripting API（README v21.0.4）は Python/Lua で timeline の作成・区間を指定した追加・マーカー・書き出しまでできるが、外部のプロセスからの接続は Studio（$295、2026-12-31 の表示）だけ。21.1（2026-09-08）で Studio に Claude Code などとつなぐ組み込みの MCP サーバーが入り、外部からの scripting は Studio の機能と明記された（業界誌の記事による。Blackmagic の一次資料は未読）。Premiere は UXP（JavaScript、Premiere の中で動くプラグイン）が正式になり、CEP は 2027-12 に新規受付停止・2028-12 に既定で無効・2029-12 に同梱終了と Adobe が公表した。ExtendScript はこの移行の対象外で終了日は無い
 video_types: [any]
 url: https://extremraym.com/cloud/resolve-scripting-doc/
 author: Blackmagic Design（Resolve の scripting README。X-Raym による写し）／Adobe（Premiere UXP の docs・Developer Blog・Developer Forums・release notes）
@@ -96,7 +96,7 @@ Blackmagic の一次資料（21.1 の release notes・Reference Manual）は今�
 
 ## 費用・アカウント・利用条件
 
-- Resolve: 無料版は手で OTIO/EDL/FCPXML を読み込めるが、エージェントから外部スクリプトで動かすには **Studio $236（買い切り。要: 購入、西尾が決める）**。21.1 からは無料版で Python のスクリプト自体が動かないという報告（MCP の README）。外部スクリプトの許可を「Local」にすると、ローカルの別プロセスから Resolve を操作できるようになる
+- Resolve: 無料版は手で OTIO/EDL/FCPXML を読み込めるが、エージェントから外部スクリプトで動かすには **Studio $295（2026-12-31 の表示。買い切り。要: 購入、西尾が決める）**。21.1 からは無料版で Python のスクリプト自体が動かないという報告（MCP の README）。外部スクリプトの許可を「Local」にすると、ローカルの別プロセスから Resolve を操作できるようになる
 - Premiere: Creative Cloud の契約（要: アカウント・費用）。UXP のプラグインは開発者モード（UXP Developer Tool）で読み込むか、Marketplace・社内配布。CEP の拡張は 2028-12 から既定で無効
 - どちらもローカルで動き、素材を外に送らない（API 自体は）。Studio の AI 機能（IntelliSearch など）が外に送るかは README に記述なし
 
@@ -110,7 +110,7 @@ Blackmagic の一次資料（21.1 の release notes・Reference Manual）は今�
 ## 着手の仕方（未検証。ゲーミング PC で確かめる）
 
 - **何ができるようになるか**: LLM が書いた区間の一覧から、Resolve の timeline を API で組み、OTIO と mp4 で書き出す。効く型: promo・talk（収録の組み立て）
-- **機械**: ゲーミング PC の Windows（Resolve は Windows アプリ。WSL からは Windows の python.exe を呼ぶ形になる見込み、推測）。入れるもの: DaVinci Resolve 21（無料版で手の読み込み、Studio で API）。**要: Studio の購入 $236（西尾が決める）**。外部スクリプトの許可を Preferences > General > External scripting using = Local
+- **機械**: ゲーミング PC の Windows（Resolve は Windows アプリ。WSL からは Windows の python.exe を呼ぶ形になる見込み、推測）。入れるもの: DaVinci Resolve 21（無料版で手の読み込み、Studio で API）。**要: Studio の購入 $295（2026-12-31 の表示。西尾が決める）**。外部スクリプトの許可を Preferences > General > External scripting using = Local
 - **別の道（Studio 21.1 以上）**: File > Setup AI Assistants で Claude Code を組み込みの MCP につなぎ、「cuts.json の区間で timeline を作って」と頼む（業界誌の記述による。手順は manual で確かめる）。下の Python は、MCP に頼らず再現できる形を残すための版
 - **成熟度**: README は 21.0.4（2026-07-24）。21.1 で無料版の Python が外れたという報告。Studio なら API は 15 系から続く
 - **最小の手順**（Windows の PowerShell。README の環境変数と例を元にし、clipInfo の組み方は README の表から。区間はコマ数）:
@@ -145,3 +145,6 @@ Blackmagic の一次資料（21.1 の release notes・Reference Manual）は今�
 - Premiere の UXP から外のプロセスと話す正規の方法（UXP の networking で WebSocket のクライアントになる、が MCP の形）。Adobe が外部からの操作をどう位置づけているかの文書は見つからなかった
 - Resolve・Premiere の文字起こしの日本語の精度
 
+## Updates
+
+- 2026-12-31（原典との照合）: 製品ページの Studio の価格は $295（11-09 の $236 は割引の表示）。上の「価格（製品ページ、2026-11-09）」は当時の値

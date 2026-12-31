@@ -54,13 +54,14 @@ sources:
 | Gemini 3.8 Flash TTS（Preview の表記）2026-12-31 まで | なし | 入力 $0.50 / 100 万テキストトークン、出力 $9.00 / 100 万音声トークン |
 | 同 2027-01-01 から | なし | 入力 $1.00、出力 $18.00 |
 | Gemini 3.8 Flash-Lite TTS 2026 年中 | なし | 入力 $0.50、出力 $6.00 |
+| 同 2027-01-01 から | なし | 入力 $1.00、出力 $12.00 |
 | Chirp 3: HD | 100 万文字 | $30 / 100 万文字 |
-| Instant custom voice | なし | $60 / 100 万文字 |
+| Instant custom voice（新規の申請は終了） | なし | $60 / 100 万文字 |
 | Neural2 | 100 万文字 | $16 / 100 万文字 |
 | WaveNet・Standard | 400 万文字 | $4 / 100 万文字 |
 | Studio | 100 万文字 | $160 / 100 万文字 |
 
-- 「Audio tokens correspond to 25 tokens per second of audio」。Gemini 3.8 Flash TTS の 2026 年の単価なら 1 分の音声の出力は 1,500 トークンで約 $0.0135（担当の計算）
+- 「Audio tokens correspond to 25 tokens per second of audio」。Gemini 3.8 Flash TTS の 2026 年の単価なら 1 分の音声の出力は 1,500 トークンで約 $0.0135、2027-01-01 からは約 $0.027（担当の計算）
 - [[exp-gaming-pc-tts-and-singing]] によれば Gemini 3.8 Flash TTS の全クリップに SynthID が入る
 
 ### Azure AI Speech
@@ -102,7 +103,7 @@ sources:
 - **日本語の読みを台本で決めたいなら Google の yomigana が最も表現力がある**（読みとアクセント核を 1 つの記法で、語ごとにインラインで）。[[web-means-voice-voicevox-aivisspeech-user-dictionary]] の AquesTalk 風記法（VOICEVOX）と同じ発想で、台本の speech 欄に `<phoneme>` を書けば [[exp-sutra-sync-subtitles]] の「音声への入力（speech）」欄をそのまま SSML にできる（推測）
 - Gemini-TTS と OpenAI は指示文だけで、読みを決定論的に固定する手段が書かれていない。[[exp-qualia-h3-live2d-gaming-pc]] の「生成モデルは語・発音・数値のような離散的な記号を誤る」の向きで、記号の正しさが要る talk・embed のナレーションでは**台本の書き換え（かなに開く）＋耳の検査**が要る
 - **開示**: OpenAI は利用ポリシーで「AI-generated and not a human voice」の明示を求める（TTS ガイド）。[[exp-qualia-video]] が義務でなくても「本人・公式の音声ではない」と書いたのと同じ向き
-- 価格の桁: 10 分のナレーション（日本語で約 3,000 文字と仮定、担当の推測）は Chirp 3 HD で約 $0.09、Gemini 3.8 Flash TTS（2026 年）で約 $0.14（出力のみ）。ローカルの AivisSpeech は 0。費用は選定の決め手にならず、決め手は読みの直しやすさ・声・規約
+- 価格の桁: 10 分のナレーション（日本語で約 3,000 文字と仮定、担当の推測）は Chirp 3 HD で約 $0.09、Gemini 3.8 Flash TTS で約 $0.14（2026 年）、約 $0.27（2027-01-01 から）（出力のみ）。ローカルの AivisSpeech は 0。費用は選定の決め手にならず、決め手は読みの直しやすさ・声・規約
 - 型: すべて any。商用 TTS は GPU を積んだ Windows のゲーミング PC を使わずどこからでも呼べる（API キーは西尾が決める）
 
 ## 着手の仕方（未検証。ゲーミング PC で確かめる）
@@ -131,3 +132,7 @@ sources:
 - ElevenLabs の日本語で alias 辞書がどこまで効くか、Eleven v4 の IPA が日本語にどう効くか
 - Azure の現在の単価（JavaScript の価格表を取れなかった）
 - 4 社の日本語の声の質を同じ原稿で聴き比べた記録は無い
+
+## Updates
+
+- 2026-12-31（原典との照合）: Gemini 3.8 TTS の単価は 2027-01-01 から 2 倍になる（上の表に Flash-Lite の 2027 年分を足した）。Gemini 3.1 Flash TTS（Preview）は 2027-02-28、Gemini 2.5 Flash Lite TTS（Preview）は 2027-01-28、Gemini 2.5 の Flash TTS と Pro TTS は 2027-06-15 に終わる。OpenAI の `tts-1`・`tts-1-hd`・`gpt-4o-mini-tts` の終了日は 2027-01-06 のまま（[廃止の一覧](https://platform.openai.com/docs/deprecations)）。Google の声の複製は [[web-means-voice-elevenlabs-google-openai-voice-clone-consent]] の Updates

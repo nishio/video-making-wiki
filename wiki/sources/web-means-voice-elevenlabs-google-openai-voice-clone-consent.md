@@ -1,6 +1,6 @@
 ---
 type: source
-summary: 自分の声を複製するときの各社の同意・本人確認の仕組み（2026-11-09 時点の公式ドキュメント）。ElevenLabs の Instant Voice Clone は権利と同意の確認だけ、Professional Voice Clone は本人の声だけ・声の照合で検証・30 分〜3 時間の音声。Google の Instant Custom Voice は許可制で、決められた同意文（日本語あり）を同じ環境で録音する。OpenAI の録音からの声は対象顧客限定。ローカルの OSS（GPT-SoVITS・Style-Bert-VITS2・Irodori）には同意の仕組みが無く、Fish のライセンスは同意の無い実在の人の声の模倣を禁じる
+summary: 自分の声を複製するときの各社の同意・本人確認の仕組み（2026-11-09 時点の公式ドキュメント）。ElevenLabs の Instant Voice Clone は権利と同意の確認だけ、Professional Voice Clone は本人の声だけ・声の照合で検証・30 分〜3 時間の音声。Google の Instant Custom Voice は新しい申請を受け付けておらず（2026-12-31 確認）、代わりは Gemini 3.8 TTS の voice replication（Preview、同意文の録音が要る）。OpenAI の録音からの声は対象顧客限定。ローカルの OSS（GPT-SoVITS・Style-Bert-VITS2・Irodori）には同意の仕組みが無く、Fish のライセンスは同意の無い実在の人の声の模倣を禁じる
 video_types: [talk, embed, promo]
 url: https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning
 author: ElevenLabs、Google Cloud、OpenAI、Fish Audio、各 OSS の開発者（公式ドキュメント・ライセンス本文）
@@ -51,6 +51,8 @@ sources:
 
 ### Google Cloud: Chirp 3 Instant Custom Voice（Instant Custom Voice ページ）
 
+**2026-12-31 時点で、新しい申請はできない。** 「You can no longer request access to Chirp 3: Instant Custom Voice. Instead, use voice replication with Gemini 3.8 TTS」。この節の下の箇条書きは 2026-11-09 の版で、後継の条件は頁末の Updates。
+
 - 「Access to Instant Custom Voice is restricted to allow-listed users. To request access, contact a member of the sales」
 - **同意の録音が必須**: 言語ごとに決められた同意文を読み、10 秒以内の単一チャンネルの音声にする。日本語の同意文は「**私はこの音声の所有者であり、Googleがこの音声を使用して音声合成 モデルを作成することを承認します。**」。「You can't use a custom consent script instead of the default」
 - 参照音声は 10 秒以内（10 秒に近いほどよい）、雑音なし、**同意と参照を同じ環境で録る**
@@ -90,8 +92,8 @@ sources:
 - **何が表現できるようになるか**: 西尾本人の声のナレーション。型は talk・embed・promo
 - **機械と選び方**:
   - ローカル（費用 0、アカウント不要）: GPT-SoVITS（ゲーミング PC の WSL、参照 3〜10 秒でゼロショット、[[web-means-voice-gpt-sovits]]）か Irodori-TTS v4.1-Small（GPU を積んだ Windows のゲーミング PC、既に動いた実績あり、参照の束 30 秒、[[exp-gaming-pc-tts-and-singing]]）
-  - 商用: ElevenLabs IVC（**要: アカウント、Starter $6/月**、1〜2 分の録音）、PVC（**要: Creator $22/月**、30 分〜3 時間の録音、本人の声の検証）、Google Instant Custom Voice（**要: 許可の申請**）
-- **成熟度**: ElevenLabs のドキュメント・ポリシーは 2026-10 に更新。Google の Instant Custom Voice は許可制のまま
+  - 商用: ElevenLabs IVC（**要: アカウント、Starter $6/月**、1〜2 分の録音）、PVC（**要: Creator $22/月**、30 分〜3 時間の録音、本人の声の検証）、Google の Gemini 3.8 TTS の voice replication（**要: Google Cloud の project と課金**、参照 60 秒と同意文の録音、Preview）
+- **成熟度**: ElevenLabs のドキュメント・ポリシーは 2026-10 に更新。Google の Instant Custom Voice は新規の申請を終えた（2026-12-31 確認）
 - **最小の手順**（ローカル、Irodori の既存の環境を使う場合。コマンドの細部は [[exp-gaming-pc-tts-and-singing]] の記録と Irodori の README で確かめる）:
   1. 西尾が静かな部屋で、[[exp-qualia-video]] の比較用原稿のうち 30 秒ぶんを読み、48 kHz の WAV で録る（録る・使うの判断は西尾）
   2. 同じ場所に `CONSENT.md`（録音日、本人、使う範囲＝自分の動画のナレーション、第三者に渡さない）を置く
@@ -106,3 +108,12 @@ sources:
 - Azure Personal Voice の同意の要件（未読）
 - 本人の声の複製で作ったナレーションに、本人の録音でないことの開示が要るか（各社の規約は AI であることの開示を求めるが、本人の声の場合の扱いは書いていない）
 - 日本の法務省の解釈指針の原典は未読（[[exp-gaming-pc-tts-and-singing]] の記述のみ）
+
+## Updates
+
+- 2026-12-31（原典との照合）: Google の Instant Custom Voice は新しい申請を受け付けていない。後継は Gemini 3.8 TTS の voice replication（Preview。[公式の頁](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/text-to-speech/voice-replication)、2026-12-23 更新）。条件が違う:
+  - 録音は 2 本。参照は 60 秒（長いほどよい）、もう 1 本は同意文を一字一句読んだもの。どちらも同じ成人の話者、24 kHz・16 bit・モノラルの WAV
+  - 日本語の同意文は「私はこの音声の所有者であり、Google Cloud を利用して私の音声の合成モデルを作成することに同意しました。」。上の節の文とは別なので、前に録った同意は使い回せない見込み
+  - 声を Google に置く形（最後に使ってから 1 年で消える）と、置かずに鍵だけ受け取る形（7 日で切れる）を選べる
+  - 頁には許可の申請の記述が無い。実際に使えるかは試していない
+- 2026-12-31: ElevenLabs の PVC の録音の目安は「30 minutes」以上、できれば「2+ hours」。OpenAI の録音からの声は、いまも対象の顧客だけ

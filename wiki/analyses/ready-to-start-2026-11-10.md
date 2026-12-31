@@ -266,7 +266,7 @@ sources:
 ## 7. 読み辞書を repo で管理する（AivisSpeech）
 
 - **何をするか**:
-  - 既に入っている AivisSpeech Engine 1.2.0 で、読みを直したい語を辞書に登録する。
+  - 既に入っている AivisSpeech Engine 1.2.0 で、読みを直したい語を辞書に登録する。1.3.0（2026-11-29）で読みの推定が作り直されたので、先に 1.3 系で同じ台本の読みを出し、まだ残る語だけを登録する方が少なくて済む見込み（未実測。[[web-means-voice-voicevox-aivisspeech-user-dictionary]] の Updates）。
   - `GET /user_dict` を `user_dict.json` に書き出して、repo に置く。
   - 合成のスクリプトに `POST /import_user_dict?override=true` を足す。
 - **増える表現手段**: 読み違いの直しを、台本と一緒に版管理できる。流しっぱなしの embed では、読み違いを話し手がその場で補えない。

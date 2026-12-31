@@ -98,7 +98,7 @@ GitHub の検索（「davinci resolve mcp」「premiere mcp」「ffmpeg mcp」�
 ## 費用・アカウント・利用条件
 
 - OSS の MCP 自体は MIT（Video Jungle の MCP は LICENSE なし）。無料
-- 動かす先の費用: Resolve Studio $236（Resolve 系の多く）、Premiere は Creative Cloud、FCP は Mac の有料アプリ、ChatCut・Kapwing・Video Jungle はアカウントとクレジット（**要: アカウント・費用、西尾が決める**）。クラウドの 3 つは素材を先方に上げる。規約（素材の扱い・AI 学習への利用）は**今回読んでいない**
+- 動かす先の費用: Resolve Studio $295（2026-12-31 の表示。Resolve 系の多く）、Premiere は Creative Cloud、FCP は Mac の有料アプリ、ChatCut・Kapwing・Video Jungle はアカウントとクレジット（**要: アカウント・費用、西尾が決める**）。クラウドの 3 つは素材を先方に上げる。規約（素材の扱い・AI 学習への利用）は**今回読んでいない**
 - テレメトリ: hetpatel-11 の Premiere MCP は既定で匿名の利用統計を送る（止め方あり）。会社の機械で使うかは西尾が決めること（[[web-means-3d-blender-bpy-cli]] の blender-mcp と同じ論点）
 - 「CEP の debug setting を有効にする」（hetpatel-11）は Premiere の署名のない拡張を読む設定。Premiere の CEP は 2028-12 に既定で無効になる（[[web-edit-agent-davinci-resolve-premiere-scripting]]）
 

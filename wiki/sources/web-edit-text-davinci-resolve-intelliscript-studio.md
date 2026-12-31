@@ -1,6 +1,6 @@
 ---
 type: source
-summary: DaVinci Resolve（Blackmagic Design）の AI 編集機能を、公式の製品ページ（Resolve 21、2026-11-09 時点）と New Features Guide（20＝2025-04、21＝2026-04）で読んだもの。文字起こしとテキストベース編集、台本（.txt・Final Draft）と文字起こしを照合して荒つなぎを作る IntelliScript、無音の削除（IntelliCut）、話者に合わせたマルチカムの自動切替（SmartSwitch）、Smart Reframe、21 の IntelliSearch と「既存の字幕・文字起こしを取り込んで時刻を検出」。AI 機能の多くは有料の Studio（$236、表示は 20% 引き）だけで、日本語の文字起こしは Studio の拡張言語パック。端末で動き、アップロードしない作り
+summary: DaVinci Resolve（Blackmagic Design）の AI 編集機能を、公式の製品ページ（Resolve 21、2026-11-09 時点）と New Features Guide（20＝2025-04、21＝2026-04）で読んだもの。文字起こしとテキストベース編集、台本（.txt・Final Draft）と文字起こしを照合して荒つなぎを作る IntelliScript、無音の削除（IntelliCut）、話者に合わせたマルチカムの自動切替（SmartSwitch）、Smart Reframe、21 の IntelliSearch と「既存の字幕・文字起こしを取り込んで時刻を検出」。AI 機能の多くは有料の Studio（$295。2026-11-09 の $236 は 20% 引きの表示だった）だけで、日本語の文字起こしは Studio の拡張言語パック。端末で動き、アップロードしない作り
 video_types: [talk, promo, embed]
 url: https://www.blackmagicdesign.com/products/davinciresolve/whatsnew
 author: Blackmagic Design（製品ページ、DaVinci Resolve 20／21 New Features Guide）
@@ -78,7 +78,7 @@ sources:
 
 - **何が表現できるようになるか**: 台本どおりに話した収録（講演の練習・解説のナレーション付き画面収録）を、台本から自動で荒つなぎし、無音を詰め、台本の文字を正にした字幕を語の時刻付きで焼く。効く型: talk（台本のある解説）、embed（流しっぱなしの短い解説）、promo（縦の切り抜き）
 - **機械**: **ゲーミング PC の Windows**（RTX 5080。Neural Engine は GPU）。Mac（Apple Silicon）も可。Linux 版もあるが WSL での GPU 利用は未確認なので Windows 側を推す（推測）
-- **入れるもの・費用・アカウント**: DaVinci Resolve 21（無料）と **Studio（$236 の表示、要: 購入。西尾が決める）**。AI 編集機能の試しには Studio が要る。拡張の文字起こし言語と IntelliSearch のモデルは Extras Download Manager から
+- **入れるもの・費用・アカウント**: DaVinci Resolve 21（無料）と **Studio（$295、2026-12-31 の表示。要: 購入。西尾が決める）**。AI 編集機能の試しには Studio が要る。拡張の文字起こし言語と IntelliSearch のモデルは Extras Download Manager から
 - **成熟度**: 21.1 が製品ページの表示。20（2025）→ 21（2026）と年 1 回の大きな版
 - **最小の手順（GUI。Guide のメニュー名から）**:
   1. Resolve Studio を入れる → DaVinci Resolve > Extras Download Manager → Extended Transcription Language Support をダウンロード → Project Settings > Subtitles and Transcription で「Enable Extended Language Support」、言語を Japanese
@@ -94,7 +94,11 @@ sources:
 ## Open Questions
 
 - 日本語で IntelliScript の照合（アドリブの許容）と語の時刻の検出がどれだけ合うか。公式は日本語での精度を書いていない
-- Studio の通常価格と、表示の 20% 引きの期間
+- ~~Studio の通常価格と、表示の 20% 引きの期間~~ → 2026-12-31 の表示は $295 で、割引の表示は無い（下の Updates）
 - 拡張言語パックの日本語が beta に入るか（「some of these languages are still in beta」とだけ書き、どれかは書いていない）
 - Resolve 20 の「AI Audio Assistant」の一次資料（Reference Manual の該当章）
 - EULA に AI 機能・生成物（AI Speech Generator の声）の条件があるか
+
+## Updates
+
+- 2026-12-31（原典との照合）: 製品ページの Studio の価格は $295。11-09 に見た $236 は 20% 引きの期間の表示で、いまは割引の表示が無い

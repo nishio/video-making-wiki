@@ -92,7 +92,7 @@ sources:
 ## 費用・アカウント・利用条件
 
 - OTIO・各アダプタ: Apache-2.0、無料、アカウント不要。README: 「Nothing in the license file or this project grants any right to use Pixar or any other contributor's trade names」
-- 読む側: DaVinci Resolve は無料版でも OTIO を手で読み込める（API で読ませるのは Studio、$236。[[web-edit-agent-davinci-resolve-premiere-scripting]]）。Premiere は Creative Cloud の契約（西尾は Mac で 25.0 を使った記録がある。26.0 以上でないと OTIO を読まない）。Final Cut Pro は Mac の有料アプリ
+- 読む側: DaVinci Resolve は無料版でも OTIO を手で読み込める（API で読ませるのは Studio、$295。[[web-edit-agent-davinci-resolve-premiere-scripting]]）。Premiere は Creative Cloud の契約（西尾は Mac で 25.0 を使った記録がある。26.0 以上でないと OTIO を読まない）。Final Cut Pro は Mac の有料アプリ
 - 素材は手元に残り、形式自体はどこにも送らない
 
 ## この wiki への含意
